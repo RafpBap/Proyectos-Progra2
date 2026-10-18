@@ -120,6 +120,22 @@ int leerEntero(const string& mensaje, int minimo, int maximo) {
 	}
 }
 
+int leerOpcionMenu() {
+	while (true) {
+		cout << "Opcion: ";
+		string entrada;
+		getline(cin, entrada);
+		stringstream conversor(entrada);
+		int opcion;
+		char sobrante;
+		if (conversor >> opcion && !(conversor >> sobrante) &&
+			((opcion >= 1 && opcion <= 6) || opcion == 7)) {
+			return opcion;
+		}
+		cout << "Ingresa un numero entre 1 y 6.\n";
+	}
+}
+
 string leerTexto(const string& mensaje) {
 	cout << mensaje;
 	string texto;
@@ -277,6 +293,32 @@ void mostrarTopTres(const vector<Pokemon>& pokemones) {
 	imprimirTabla(fuertes);
 }
 
+bool desbloquearCharmaKneider(vector<Pokemon>& pokemones) {
+	for (size_t i = 0; i < pokemones.size(); ++i) {
+		if (pokemones[i].nombre == "Victor67Kneider") {
+			return false;
+		}
+	}
+
+	Pokemon especial;
+	especial.numero = 151;
+	especial.nombre = "Victor67Kneider";
+	especial.tipo1 = "Omni";
+	especial.tipo2 = "Omni";
+	especial.hp = 999;
+	especial.ataque = 999;
+	especial.defensa = 999;
+	especial.ataqueEspecial = 999;
+	especial.defensaEspecial = 999;
+	especial.velocidad = 999;
+	especial.total = especial.hp + especial.ataque + especial.defensa +
+		especial.ataqueEspecial + especial.defensaEspecial + especial.velocidad;
+	especial.generacion = 1;
+	especial.legendario = true;
+	pokemones.push_back(especial);
+	return true;
+}
+
 const Pokemon* buscarPorNumero(const vector<Pokemon>& pokemones, int numero) {
 	for (size_t i = 0; i < pokemones.size(); ++i) {
 		if (pokemones[i].numero == numero) {
@@ -287,8 +329,8 @@ const Pokemon* buscarPorNumero(const vector<Pokemon>& pokemones, int numero) {
 }
 
 void comparar(const vector<Pokemon>& pokemones) {
-	int numero1 = leerEntero("Numero Pokedex del primer Pokemon: ", 1, 150);
-	int numero2 = leerEntero("Numero Pokedex del segundo Pokemon: ", 1, 150);
+	int numero1 = leerEntero("Numero Pokedex del primer Pokemon: ", 1, 151);
+	int numero2 = leerEntero("Numero Pokedex del segundo Pokemon: ", 1, 151);
 	const Pokemon* primero = buscarPorNumero(pokemones, numero1);
 	const Pokemon* segundo = buscarPorNumero(pokemones, numero2);
 
@@ -344,7 +386,7 @@ int main() {
 			 << "4. Comparar dos Pokemon\n"
 			 << "5. Ver Top 3 fuertes y debiles\n"
 			 << "6. Salir\n";
-		int opcion = leerEntero("Opcion: ", 1, 6);
+		int opcion = leerOpcionMenu();
 		limpiarTerminal();
 		if (opcion == 1) {
 			imprimirTabla(pokemones);
@@ -356,6 +398,12 @@ int main() {
 			comparar(pokemones);
 		} else if (opcion == 5) {
 			mostrarTopTres(pokemones);
+		} else if (opcion == 7) {
+			if (desbloquearCharmaKneider(pokemones)) {
+				cout << "Victor67Kneider ha sido desbloqueado y agregado a la Pokedex.\n";
+			} else {
+				cout << "Victor67Kneider ya esta desbloqueado.\n";
+			}
 		} else {
 			break;
 		}
