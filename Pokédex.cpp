@@ -186,10 +186,39 @@ void filtrar(const vector<Pokemon>& pokemones) {
 	int campo = leerEntero("Campo para filtrar: ", 1, 13) - 1;
 	vector<Pokemon> resultados;
 
-	if (campo <= 2 || campo == 12) {
+	if (campo == 0) {
 		string consulta = minusculas(leerTexto("Texto a buscar (puede ser parcial): "));
 		for (size_t i = 0; i < pokemones.size(); ++i) {
 			if (minusculas(valorTexto(pokemones[i], campo)).find(consulta) != string::npos) {
+				resultados.push_back(pokemones[i]);
+			}
+		}
+	} else if (campo == 1 || campo == 2) {
+		vector<string> opciones;
+		for (size_t i = 0; i < pokemones.size(); ++i) {
+			string tipo = valorTexto(pokemones[i], campo);
+			if (find(opciones.begin(), opciones.end(), tipo) == opciones.end()) {
+				opciones.push_back(tipo);
+			}
+		}
+		sort(opciones.begin(), opciones.end(), [](const string& a, const string& b) {
+			return minusculas(a) < minusculas(b);
+		});
+		for (size_t i = 0; i < opciones.size(); ++i) {
+			cout << i + 1 << ". " << (opciones[i].empty() ? "Sin tipo secundario" : opciones[i]) << "\n";
+		}
+		int seleccion = leerEntero("Elige un tipo: ", 1, static_cast<int>(opciones.size())) - 1;
+		for (size_t i = 0; i < pokemones.size(); ++i) {
+			if (valorTexto(pokemones[i], campo) == opciones[seleccion]) {
+				resultados.push_back(pokemones[i]);
+			}
+		}
+	} else if (campo == 12) {
+		cout << "1. Legendario\n2. No legendario\n";
+		int seleccion = leerEntero("Elige una opcion: ", 1, 2);
+		bool buscarLegendario = seleccion == 1;
+		for (size_t i = 0; i < pokemones.size(); ++i) {
+			if (pokemones[i].legendario == buscarLegendario) {
 				resultados.push_back(pokemones[i]);
 			}
 		}
