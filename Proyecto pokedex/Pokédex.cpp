@@ -257,6 +257,26 @@ void ordenar(const vector<Pokemon>& pokemones) {
 	imprimirTabla(ordenados);
 }
 
+void mostrarTopTres(const vector<Pokemon>& pokemones) {
+	vector<Pokemon> ordenados = pokemones;
+	stable_sort(ordenados.begin(), ordenados.end(), [](const Pokemon& a, const Pokemon& b) {
+		return a.total < b.total;
+	});
+
+	size_t cantidad = min(static_cast<size_t>(3), ordenados.size());
+	vector<Pokemon> debiles;
+	vector<Pokemon> fuertes;
+	for (size_t i = 0; i < cantidad; ++i) {
+		debiles.push_back(ordenados[i]);
+		fuertes.push_back(ordenados[ordenados.size() - 1 - i]);
+	}
+
+	cout << "Top 3 Pokemon mas debiles (menor Total):\n";
+	imprimirTabla(debiles);
+	cout << "\nTop 3 Pokemon mas fuertes (mayor Total):\n";
+	imprimirTabla(fuertes);
+}
+
 const Pokemon* buscarPorNumero(const vector<Pokemon>& pokemones, int numero) {
 	for (size_t i = 0; i < pokemones.size(); ++i) {
 		if (pokemones[i].numero == numero) {
@@ -322,8 +342,9 @@ int main() {
 			 << "2. Filtrar por campo\n"
 			 << "3. Ordenar por campo\n"
 			 << "4. Comparar dos Pokemon\n"
-			 << "5. Salir\n";
-		int opcion = leerEntero("Opcion: ", 1, 5);
+			 << "5. Ver Top 3 fuertes y debiles\n"
+			 << "6. Salir\n";
+		int opcion = leerEntero("Opcion: ", 1, 6);
 		limpiarTerminal();
 		if (opcion == 1) {
 			imprimirTabla(pokemones);
@@ -333,6 +354,8 @@ int main() {
 			ordenar(pokemones);
 		} else if (opcion == 4) {
 			comparar(pokemones);
+		} else if (opcion == 5) {
+			mostrarTopTres(pokemones);
 		} else {
 			break;
 		}
