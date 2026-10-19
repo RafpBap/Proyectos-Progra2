@@ -1,21 +1,24 @@
-#include <algorithm>
 #include <cctype>
 #include <cstdlib>
+#include <cstring>
 #include <fstream>
 #include <iomanip>
 #include <iostream>
 #include <limits>
-#include <sstream>
-#include <string>
-#include <vector>
 
 using namespace std;
 
+const int TAM_NOMBRE = 50;
+const int TAM_TIPO = 20;
+const int CANT_CAMPOS = 13;
+const int TAM_CAMPO_CSV = 256;
+const int TAM_LINEA_CSV = 4096;
+
 struct Pokemon {
 	int numero;
-	string nombre;
-	string tipo1;
-	string tipo2;
+	char nombre[TAM_NOMBRE];
+	char tipo1[TAM_TIPO];
+	char tipo2[TAM_TIPO];
 	int total;
 	int hp;
 	int ataque;
@@ -27,93 +30,240 @@ struct Pokemon {
 	bool legendario;
 };
 
-const vector<string> nombresCampos = {
+const char* nombresCampos[CANT_CAMPOS] = {
 	"Nombre", "Tipo 1", "Tipo 2", "Numero Pokedex", "Total", "HP",
 	"Ataque", "Defensa", "Ataque especial", "Defensa especial",
 	"Velocidad", "Generacion", "Legendario"
 };
 
-vector<string> separarCSV(const string& linea) {
-	vector<string> campos;
-	string campo;
+bool copiarTexto(char* destino, int capacidad, const char* origen) {
+	int longitud = static_cast<int>(strlen(origen));
+	if (longitud >= capacidad) {
+		return false;
+	}
+	strcpy(destino, origen);
+	return true;
+}
+
+bool convertirEntero(const char* texto, int& valor) {
+	char* final;
+	long resultado = strtol(texto, &final, 10);
+	while (*final != '\0' && isspace(static_cast<unsigned char>(*final))) {
+		++final;
+	}
+	if (texto == final || *final != '\0' ||
+		resultado < numeric_limits<int>::min() ||
+		resultado > numeric_limits<int>::max()) {
+		return false;
+	}
+	valor = static_cast<int>(resultado);
+	return true;
+}
+
+bool separarCSV(const char* linea, char campos[CANT_CAMPOS][TAM_CAMPO_CSV]) {
+	int indiceCampo = 0;
+	int indiceCaracter = 0;
 	bool entreComillas = false;
 
-	for (size_t i = 0; i < linea.size(); ++i) {
+	for (int i = 0; linea[i] != '\0'; ++i) {
 		char caracter = linea[i];
 		if (caracter == '"') {
-			if (entreComillas && i + 1 < linea.size() && linea[i + 1] == '"') {
-				campo += '"';
+			if (entreComillas && linea[i + 1] == '"') {
+				if (indiceCaracter >= TAM_CAMPO_CSV - 1) {
+					return false;
+				}
+				campos[indiceCampo][indiceCaracter++] = '"';
 				++i;
 			} else {
 				entreComillas = !entreComillas;
 			}
 		} else if (caracter == ',' && !entreComillas) {
-			campos.push_back(campo);
-			campo.clear();
+			if (indiceCampo >= CANT_CAMPOS - 1) {
+				return false;
+			}
+			campos[indiceCampo][indiceCaracter] = '\0';
+			++indiceCampo;
+			indiceCaracter = 0;
 		} else {
-			campo += caracter;
+			if (indiceCaracter >= TAM_CAMPO_CSV - 1) {
+				return false;
+			}
+			campos[indiceCampo][indiceCaracter++] = caracter;
 		}
 	}
-	campos.push_back(campo);
-	return campos;
+
+	if (entreComillas) {
+		return false;
+	}
+	campos[indiceCampo][indiceCaracter] = '\0';
+	return indiceCampo == CANT_CAMPOS - 1;
 }
 
-bool cargarPokemon(const string& ruta, vector<Pokemon>& pokemones) {
-	ifstream archivo(ruta.c_str());
+bool convertirRegistro(const char campos[CANT_CAMPOS][TAM_CAMPO_CSV], Pokemon& pokemon) {
+	pokemon = Pokemon();
+	if (!convertirEntero(campos[0], pokemon.numero) ||
+		!copiarTexto(pokemon.nombre, TAM_NOMBRE, campos[1]) ||
+		!copiarTexto(pokemon.tipo1, TAM_TIPO, campos[2]) ||
+		!copiarTexto(pokemon.tipo2, TAM_TIPO, campos[3]) ||
+		!convertirEntero(campos[4], pokemon.total) ||
+		!convertirEntero(campos[5], pokemon.hp) ||
+		!convertirEntero(campos[6], pokemon.ataque) ||
+		!convertirEntero(campos[7], pokemon.defensa) ||
+		!convertirEntero(campos[8], pokemon.ataqueEspecial) ||
+		!convertirEntero(campos[9], pokemon.defensaEspecial) ||
+		!convertirEntero(campos[10], pokemon.velocidad) ||
+		!convertirEntero(campos[11], pokemon.generacion)) {
+		return false;
+	}
+	pokemon.legendario = strcmp(campos[12], "True") == 0 ||
+		strcmp(campos[12], "true") == 0;
+	return true;
+}
+
+bool ampliarCapacidad(Pokemon*& pokemones, int& capacidad, int necesaria,
+		int cantidadUsada) {
+	if (necesaria <= capacidad) {
+		return true;
+	}
+
+	int nuevaCapacidad = capacidad > 0 ? capacidad : 16;
+	while (nuevaCapacidad < necesaria) {
+		if (nuevaCapacidad > numeric_limits<int>::max() / 2) {
+			nuevaCapacidad = necesaria;
+			break;
+		}
+		nuevaCapacidad *= 2;
+	}
+
+	Pokemon* nuevosPokemones = new Pokemon[nuevaCapacidad];
+	for (int i = 0; i < cantidadUsada; ++i) {
+		nuevosPokemones[i] = pokemones[i];
+	}
+	delete[] pokemones;
+	pokemones = nuevosPokemones;
+	capacidad = nuevaCapacidad;
+	return true;
+}
+
+bool cargarPokemon(const char* ruta, Pokemon*& pokemones, int& cantidad, int& capacidad) {
+	ifstream archivo(ruta);
 	if (!archivo.is_open()) {
 		return false;
 	}
 
-	string linea;
-	getline(archivo, linea);
-	while (getline(archivo, linea)) {
-		if (!linea.empty() && linea[linea.size() - 1] == '\r') {
-			linea.erase(linea.size() - 1);
-		}
-		vector<string> campos = separarCSV(linea);
-		if (campos.size() != 13) {
-			continue;
+	char linea[TAM_LINEA_CSV];
+	archivo.getline(linea, TAM_LINEA_CSV);
+	while (archivo.getline(linea, TAM_LINEA_CSV)) {
+		int longitud = static_cast<int>(strlen(linea));
+		if (longitud > 0 && linea[longitud - 1] == '\r') {
+			linea[longitud - 1] = '\0';
 		}
 
-		try {
-			Pokemon pokemon;
-			pokemon.numero = stoi(campos[0]);
-			pokemon.nombre = campos[1];
-			pokemon.tipo1 = campos[2];
-			pokemon.tipo2 = campos[3];
-			pokemon.total = stoi(campos[4]);
-			pokemon.hp = stoi(campos[5]);
-			pokemon.ataque = stoi(campos[6]);
-			pokemon.defensa = stoi(campos[7]);
-			pokemon.ataqueEspecial = stoi(campos[8]);
-			pokemon.defensaEspecial = stoi(campos[9]);
-			pokemon.velocidad = stoi(campos[10]);
-			pokemon.generacion = stoi(campos[11]);
-			pokemon.legendario = campos[12] == "True" || campos[12] == "true";
-			pokemones.push_back(pokemon);
-		} catch (const exception&) {
+		char campos[CANT_CAMPOS][TAM_CAMPO_CSV] = {};
+		Pokemon pokemon;
+		if (!separarCSV(linea, campos) || !convertirRegistro(campos, pokemon)) {
 			continue;
 		}
+		ampliarCapacidad(pokemones, capacidad, cantidad + 1, cantidad);
+		pokemones[cantidad] = pokemon;
+		++cantidad;
+	}
+	return !archivo.bad();
+}
+
+bool guardarArchivoBinario(const char* ruta, Pokemon* pokemones, int cantidad) {
+	ofstream archivo(ruta, ios::binary | ios::out | ios::trunc);
+	if (!archivo.is_open()) {
+		return false;
+	}
+
+	for (int i = 0; i < cantidad; ++i) {
+		streamoff desplazamiento = static_cast<streamoff>(i) *
+			static_cast<streamoff>(sizeof(Pokemon));
+		archivo.seekp(desplazamiento, ios::beg);
+		archivo.write(reinterpret_cast<char*>(&pokemones[i]), sizeof(Pokemon));
+		if (!archivo) {
+			return false;
+		}
+	}
+	return archivo.good();
+}
+
+bool leerPokemonBinarioPorIndice(const char* ruta, int indice, Pokemon& pokemon) {
+	ifstream archivo(ruta, ios::binary | ios::in);
+	if (!archivo.is_open()) {
+		return false;
+	}
+
+	streamoff desplazamiento = static_cast<streamoff>(indice) *
+		static_cast<streamoff>(sizeof(Pokemon));
+	archivo.seekg(desplazamiento, ios::beg);
+	if (!archivo) {
+		return false;
+	}
+	archivo.read(reinterpret_cast<char*>(&pokemon), sizeof(Pokemon));
+	return archivo.gcount() == static_cast<streamsize>(sizeof(Pokemon));
+}
+
+int compararTexto(const char* primero, const char* segundo) {
+	int i = 0;
+	while (primero[i] != '\0' && segundo[i] != '\0') {
+		int caracter1 = tolower(static_cast<unsigned char>(primero[i]));
+		int caracter2 = tolower(static_cast<unsigned char>(segundo[i]));
+		if (caracter1 < caracter2) {
+			return -1;
+		}
+		if (caracter1 > caracter2) {
+			return 1;
+		}
+		++i;
+	}
+	if (primero[i] == segundo[i]) {
+		return 0;
+	}
+	return primero[i] == '\0' ? -1 : 1;
+}
+
+bool contieneTexto(const char* texto, const char* consulta) {
+	int longitudTexto = static_cast<int>(strlen(texto));
+	int longitudConsulta = static_cast<int>(strlen(consulta));
+	if (longitudConsulta == 0) {
+		return true;
+	}
+	for (int i = 0; i <= longitudTexto - longitudConsulta; ++i) {
+		int j = 0;
+		while (j < longitudConsulta &&
+			tolower(static_cast<unsigned char>(texto[i + j])) ==
+			tolower(static_cast<unsigned char>(consulta[j]))) {
+			++j;
+		}
+		if (j == longitudConsulta) {
+			return true;
+		}
+	}
+	return false;
+}
+
+bool leerLinea(const char* mensaje, char* destino, int capacidad) {
+	cout << mensaje;
+	cin.getline(destino, capacidad);
+	if (cin.fail()) {
+		cin.clear();
+		cin.ignore(numeric_limits<streamsize>::max(), '\n');
+		cout << "La entrada es demasiado larga.\n";
+		return false;
 	}
 	return true;
 }
 
-string minusculas(string texto) {
-	transform(texto.begin(), texto.end(), texto.begin(), [](unsigned char caracter) {
-		return static_cast<char>(tolower(caracter));
-	});
-	return texto;
-}
-
-int leerEntero(const string& mensaje, int minimo, int maximo) {
+int leerEntero(const char* mensaje, int minimo, int maximo) {
+	char entrada[128];
 	while (true) {
-		cout << mensaje;
-		string entrada;
-		getline(cin, entrada);
-		stringstream conversor(entrada);
+		if (!leerLinea(mensaje, entrada, 128)) {
+			continue;
+		}
 		int valor;
-		char sobrante;
-		if (conversor >> valor && !(conversor >> sobrante) && valor >= minimo && valor <= maximo) {
+		if (convertirEntero(entrada, valor) && valor >= minimo && valor <= maximo) {
 			return valor;
 		}
 		cout << "Ingresa un numero entre " << minimo << " y " << maximo << ".\n";
@@ -121,26 +271,7 @@ int leerEntero(const string& mensaje, int minimo, int maximo) {
 }
 
 int leerOpcionMenu() {
-	while (true) {
-		cout << "Opcion: ";
-		string entrada;
-		getline(cin, entrada);
-		stringstream conversor(entrada);
-		int opcion;
-		char sobrante;
-		if (conversor >> opcion && !(conversor >> sobrante) &&
-			((opcion >= 1 && opcion <= 6) || opcion == 7)) {
-			return opcion;
-		}
-		cout << "Ingresa un numero entre 1 y 6.\n";
-	}
-}
-
-string leerTexto(const string& mensaje) {
-	cout << mensaje;
-	string texto;
-	getline(cin, texto);
-	return texto;
+	return leerEntero("Opcion: ", 1, 8);
 }
 
 void limpiarTerminal() {
@@ -161,7 +292,7 @@ int valorNumerico(const Pokemon& pokemon, int campo) {
 	}
 }
 
-string valorTexto(const Pokemon& pokemon, int campo) {
+const char* valorTexto(const Pokemon& pokemon, int campo) {
 	switch (campo) {
 		case 0: return pokemon.nombre;
 		case 1: return pokemon.tipo1;
@@ -170,141 +301,192 @@ string valorTexto(const Pokemon& pokemon, int campo) {
 	}
 }
 
+int compararCampo(const Pokemon& primero, const Pokemon& segundo, int campo) {
+	if (campo <= 2 || campo == 12) {
+		return compararTexto(valorTexto(primero, campo), valorTexto(segundo, campo));
+	}
+	int valor1 = valorNumerico(primero, campo);
+	int valor2 = valorNumerico(segundo, campo);
+	if (valor1 < valor2) {
+		return -1;
+	}
+	return valor1 > valor2 ? 1 : 0;
+}
+
 void mostrarCampos() {
-	for (size_t i = 0; i < nombresCampos.size(); ++i) {
+	for (int i = 0; i < CANT_CAMPOS; ++i) {
 		cout << i + 1 << ". " << nombresCampos[i] << "\n";
 	}
 }
 
-void imprimirTabla(const vector<Pokemon>& pokemones) {
+void imprimirTabla(const Pokemon* pokemones, int cantidad) {
 	cout << left << setw(6) << "Nro" << setw(16) << "Nombre" << setw(12) << "Tipo 1"
 		 << setw(12) << "Tipo 2" << right << setw(7) << "Total" << setw(6) << "HP"
 		 << setw(9) << "Ataque" << setw(10) << "Defensa" << setw(10) << "Atq.Esp"
 		 << setw(10) << "Def.Esp" << setw(10) << "Velocidad" << setw(6) << "Gen"
 		 << setw(12) << "Legendario" << "\n";
-	cout << string(126, '-') << "\n";
+	cout << "------------------------------------------------------------------------------------------------------------------------------\n";
 
-	for (size_t i = 0; i < pokemones.size(); ++i) {
-		const Pokemon& p = pokemones[i];
-		cout << left << setw(6) << p.numero << setw(16) << p.nombre
-			 << setw(12) << (p.tipo1.empty() ? "-" : p.tipo1)
-			 << setw(12) << (p.tipo2.empty() ? "-" : p.tipo2)
-			 << right << setw(7) << p.total << setw(6) << p.hp << setw(9) << p.ataque
-			 << setw(10) << p.defensa << setw(10) << p.ataqueEspecial
-			 << setw(10) << p.defensaEspecial << setw(10) << p.velocidad
-			 << setw(6) << p.generacion << setw(12) << (p.legendario ? "Si" : "No") << "\n";
+	for (int i = 0; i < cantidad; ++i) {
+		const Pokemon& pokemon = pokemones[i];
+		cout << left << setw(6) << pokemon.numero << setw(16) << pokemon.nombre
+			 << setw(12) << (pokemon.tipo1[0] == '\0' ? "-" : pokemon.tipo1)
+			 << setw(12) << (pokemon.tipo2[0] == '\0' ? "-" : pokemon.tipo2)
+			 << right << setw(7) << pokemon.total << setw(6) << pokemon.hp
+			 << setw(9) << pokemon.ataque << setw(10) << pokemon.defensa
+			 << setw(10) << pokemon.ataqueEspecial << setw(10) << pokemon.defensaEspecial
+			 << setw(10) << pokemon.velocidad << setw(6) << pokemon.generacion
+			 << setw(12) << (pokemon.legendario ? "Si" : "No") << "\n";
 	}
-	cout << "Resultados: " << pokemones.size() << "\n";
+	cout << "Resultados: " << cantidad << "\n";
 }
 
-void filtrar(const vector<Pokemon>& pokemones) {
+void ordenarTipos(char (*opciones)[TAM_TIPO], int cantidad) {
+	for (int i = 0; i < cantidad - 1; ++i) {
+		for (int j = 0; j < cantidad - i - 1; ++j) {
+			if (compararTexto(opciones[j], opciones[j + 1]) > 0) {
+				char temporal[TAM_TIPO];
+				strcpy(temporal, opciones[j]);
+				strcpy(opciones[j], opciones[j + 1]);
+				strcpy(opciones[j + 1], temporal);
+			}
+		}
+	}
+}
+
+void filtrar(const Pokemon* pokemones, int cantidad) {
 	mostrarCampos();
-	int campo = leerEntero("Campo para filtrar: ", 1, 13) - 1;
-	vector<Pokemon> resultados;
+	int campo = leerEntero("Campo para filtrar: ", 1, CANT_CAMPOS) - 1;
+	Pokemon* resultados = new Pokemon[cantidad];
+	int cantidadResultados = 0;
 
 	if (campo == 0) {
-		string consulta = minusculas(leerTexto("Texto a buscar (puede ser parcial): "));
-		for (size_t i = 0; i < pokemones.size(); ++i) {
-			if (minusculas(valorTexto(pokemones[i], campo)).find(consulta) != string::npos) {
-				resultados.push_back(pokemones[i]);
+		char consulta[128];
+		while (!leerLinea("Texto a buscar (puede ser parcial): ", consulta, 128)) {
+		}
+		for (int i = 0; i < cantidad; ++i) {
+			if (contieneTexto(pokemones[i].nombre, consulta)) {
+				resultados[cantidadResultados++] = pokemones[i];
 			}
 		}
 	} else if (campo == 1 || campo == 2) {
-		vector<string> opciones;
-		for (size_t i = 0; i < pokemones.size(); ++i) {
-			string tipo = valorTexto(pokemones[i], campo);
-			if (find(opciones.begin(), opciones.end(), tipo) == opciones.end()) {
-				opciones.push_back(tipo);
+		char (*opciones)[TAM_TIPO] = new char[cantidad][TAM_TIPO];
+		int cantidadOpciones = 0;
+		for (int i = 0; i < cantidad; ++i) {
+			const char* tipo = valorTexto(pokemones[i], campo);
+			int j = 0;
+			while (j < cantidadOpciones && strcmp(opciones[j], tipo) != 0) {
+				++j;
+			}
+			if (j == cantidadOpciones) {
+				strcpy(opciones[cantidadOpciones], tipo);
+				++cantidadOpciones;
 			}
 		}
-		sort(opciones.begin(), opciones.end(), [](const string& a, const string& b) {
-			return minusculas(a) < minusculas(b);
-		});
-		for (size_t i = 0; i < opciones.size(); ++i) {
-			cout << i + 1 << ". " << (opciones[i].empty() ? "Sin tipo secundario" : opciones[i]) << "\n";
+		ordenarTipos(opciones, cantidadOpciones);
+		for (int i = 0; i < cantidadOpciones; ++i) {
+			cout << i + 1 << ". "
+				 << (opciones[i][0] == '\0' ? "Sin tipo secundario" : opciones[i]) << "\n";
 		}
-		int seleccion = leerEntero("Elige un tipo: ", 1, static_cast<int>(opciones.size())) - 1;
-		for (size_t i = 0; i < pokemones.size(); ++i) {
-			if (valorTexto(pokemones[i], campo) == opciones[seleccion]) {
-				resultados.push_back(pokemones[i]);
+		int seleccion = leerEntero("Elige un tipo: ", 1, cantidadOpciones) - 1;
+		for (int i = 0; i < cantidad; ++i) {
+			if (strcmp(valorTexto(pokemones[i], campo), opciones[seleccion]) == 0) {
+				resultados[cantidadResultados++] = pokemones[i];
 			}
 		}
+		delete[] opciones;
 	} else if (campo == 12) {
 		cout << "1. Legendario\n2. No legendario\n";
-		int seleccion = leerEntero("Elige una opcion: ", 1, 2);
-		bool buscarLegendario = seleccion == 1;
-		for (size_t i = 0; i < pokemones.size(); ++i) {
+		bool buscarLegendario = leerEntero("Elige una opcion: ", 1, 2) == 1;
+		for (int i = 0; i < cantidad; ++i) {
 			if (pokemones[i].legendario == buscarLegendario) {
-				resultados.push_back(pokemones[i]);
+				resultados[cantidadResultados++] = pokemones[i];
 			}
 		}
 	} else {
 		cout << "Usa el mismo minimo y maximo para buscar un valor exacto.\n";
 		int minimo = leerEntero("Valor minimo: ", 0, 10000);
 		int maximo = leerEntero("Valor maximo: ", minimo, 10000);
-		for (size_t i = 0; i < pokemones.size(); ++i) {
+		for (int i = 0; i < cantidad; ++i) {
 			int valor = valorNumerico(pokemones[i], campo);
 			if (valor >= minimo && valor <= maximo) {
-				resultados.push_back(pokemones[i]);
+				resultados[cantidadResultados++] = pokemones[i];
 			}
 		}
 	}
-	imprimirTabla(resultados);
+	imprimirTabla(resultados, cantidadResultados);
+	delete[] resultados;
 }
 
-void ordenar(const vector<Pokemon>& pokemones) {
+void ordenar(const Pokemon* pokemones, int cantidad) {
 	mostrarCampos();
-	int campo = leerEntero("Ordenar por campo: ", 1, 13) - 1;
+	int campo = leerEntero("Ordenar por campo: ", 1, CANT_CAMPOS) - 1;
 	int direccion = leerEntero("1. Menor a mayor / A-Z\n2. Mayor a menor / Z-A\nOpcion: ", 1, 2);
-	vector<Pokemon> ordenados = pokemones;
-
-	stable_sort(ordenados.begin(), ordenados.end(), [campo, direccion](const Pokemon& a, const Pokemon& b) {
-		bool menor;
-		if (campo <= 2 || campo == 12) {
-			menor = minusculas(valorTexto(a, campo)) < minusculas(valorTexto(b, campo));
-		} else {
-			menor = valorNumerico(a, campo) < valorNumerico(b, campo);
-		}
-		return direccion == 1 ? menor : !menor &&
-			(campo <= 2 || campo == 12
-				? minusculas(valorTexto(a, campo)) != minusculas(valorTexto(b, campo))
-				: valorNumerico(a, campo) != valorNumerico(b, campo));
-	});
-	imprimirTabla(ordenados);
-}
-
-void mostrarTopTres(const vector<Pokemon>& pokemones) {
-	vector<Pokemon> ordenados = pokemones;
-	stable_sort(ordenados.begin(), ordenados.end(), [](const Pokemon& a, const Pokemon& b) {
-		return a.total < b.total;
-	});
-
-	size_t cantidad = min(static_cast<size_t>(3), ordenados.size());
-	vector<Pokemon> debiles;
-	vector<Pokemon> fuertes;
-	for (size_t i = 0; i < cantidad; ++i) {
-		debiles.push_back(ordenados[i]);
-		fuertes.push_back(ordenados[ordenados.size() - 1 - i]);
+	Pokemon* ordenados = new Pokemon[cantidad];
+	for (int i = 0; i < cantidad; ++i) {
+		ordenados[i] = pokemones[i];
 	}
 
-	cout << "Top 3 Pokemon mas debiles (menor Total):\n";
-	imprimirTabla(debiles);
-	cout << "\nTop 3 Pokemon mas fuertes (mayor Total):\n";
-	imprimirTabla(fuertes);
+	for (int i = 0; i < cantidad - 1; ++i) {
+		for (int j = 0; j < cantidad - i - 1; ++j) {
+			int comparacion = compararCampo(ordenados[j], ordenados[j + 1], campo);
+			if ((direccion == 1 && comparacion > 0) ||
+				(direccion == 2 && comparacion < 0)) {
+				Pokemon temporal = ordenados[j];
+				ordenados[j] = ordenados[j + 1];
+				ordenados[j + 1] = temporal;
+			}
+		}
+	}
+	imprimirTabla(ordenados, cantidad);
+	delete[] ordenados;
 }
 
-bool desbloquearCharmaKneider(vector<Pokemon>& pokemones) {
-	for (size_t i = 0; i < pokemones.size(); ++i) {
-		if (pokemones[i].nombre == "Victor67Kneider") {
+void mostrarTopTres(const Pokemon* pokemones, int cantidad) {
+	Pokemon* ordenados = new Pokemon[cantidad];
+	for (int i = 0; i < cantidad; ++i) {
+		ordenados[i] = pokemones[i];
+	}
+	for (int i = 0; i < cantidad - 1; ++i) {
+		for (int j = 0; j < cantidad - i - 1; ++j) {
+			if (ordenados[j].total > ordenados[j + 1].total) {
+				Pokemon temporal = ordenados[j];
+				ordenados[j] = ordenados[j + 1];
+				ordenados[j + 1] = temporal;
+			}
+		}
+	}
+
+	int cantidadTop = cantidad < 3 ? cantidad : 3;
+	Pokemon* seleccion = new Pokemon[cantidadTop];
+	for (int i = 0; i < cantidadTop; ++i) {
+		seleccion[i] = ordenados[i];
+	}
+	cout << "Top 3 Pokemon mas debiles (menor Total):\n";
+	imprimirTabla(seleccion, cantidadTop);
+	for (int i = 0; i < cantidadTop; ++i) {
+		seleccion[i] = ordenados[cantidad - 1 - i];
+	}
+	cout << "\nTop 3 Pokemon mas fuertes (mayor Total):\n";
+	imprimirTabla(seleccion, cantidadTop);
+	delete[] seleccion;
+	delete[] ordenados;
+}
+
+bool desbloquearCharmaKneider(Pokemon*& pokemones, int& cantidad, int& capacidad) {
+	for (int i = 0; i < cantidad; ++i) {
+		if (strcmp(pokemones[i].nombre, "Victor67Kneider") == 0) {
+			cout << "Victor67Kneider ya esta desbloqueado.\n";
+			imprimirTabla(&pokemones[i], 1);
 			return false;
 		}
 	}
 
-	Pokemon especial;
+	Pokemon especial = {};
 	especial.numero = 151;
-	especial.nombre = "Victor67Kneider";
-	especial.tipo1 = "Omni";
-	especial.tipo2 = "Omni";
+	strcpy(especial.nombre, "Victor67Kneider");
+	strcpy(especial.tipo1, "Omni");
+	strcpy(especial.tipo2, "Omni");
 	especial.hp = 999;
 	especial.ataque = 999;
 	especial.defensa = 999;
@@ -315,12 +497,15 @@ bool desbloquearCharmaKneider(vector<Pokemon>& pokemones) {
 		especial.ataqueEspecial + especial.defensaEspecial + especial.velocidad;
 	especial.generacion = 1;
 	especial.legendario = true;
-	pokemones.push_back(especial);
+
+	ampliarCapacidad(pokemones, capacidad, cantidad + 1, cantidad);
+	pokemones[cantidad] = especial;
+	++cantidad;
 	return true;
 }
 
-const Pokemon* buscarPorNumero(const vector<Pokemon>& pokemones, int numero) {
-	for (size_t i = 0; i < pokemones.size(); ++i) {
+const Pokemon* buscarPorNumero(const Pokemon* pokemones, int cantidad, int numero) {
+	for (int i = 0; i < cantidad; ++i) {
 		if (pokemones[i].numero == numero) {
 			return &pokemones[i];
 		}
@@ -328,24 +513,24 @@ const Pokemon* buscarPorNumero(const vector<Pokemon>& pokemones, int numero) {
 	return NULL;
 }
 
-void comparar(const vector<Pokemon>& pokemones) {
+void comparar(const Pokemon* pokemones, int cantidad) {
 	int numero1 = leerEntero("Numero Pokedex del primer Pokemon: ", 1, 151);
 	int numero2 = leerEntero("Numero Pokedex del segundo Pokemon: ", 1, 151);
-	const Pokemon* primero = buscarPorNumero(pokemones, numero1);
-	const Pokemon* segundo = buscarPorNumero(pokemones, numero2);
+	const Pokemon* primero = buscarPorNumero(pokemones, cantidad, numero1);
+	const Pokemon* segundo = buscarPorNumero(pokemones, cantidad, numero2);
 
 	if (primero == NULL || segundo == NULL) {
-		cout << "No se encontro uno de los Pokemon en el CSV.\n";
+		cout << "No se encontro uno de los Pokemon en el archivo cargado.\n";
 		return;
 	}
 
-	vector<Pokemon> seleccion;
-	seleccion.push_back(*primero);
-	seleccion.push_back(*segundo);
-	imprimirTabla(seleccion);
+	Pokemon seleccion[2];
+	seleccion[0] = *primero;
+	seleccion[1] = *segundo;
+	imprimirTabla(seleccion, 2);
 	cout << "Comparacion de stats (gana el valor mas alto):\n";
 	const int camposStats[] = {4, 5, 6, 7, 8, 9, 10};
-	for (size_t i = 0; i < sizeof(camposStats) / sizeof(camposStats[0]); ++i) {
+	for (int i = 0; i < 7; ++i) {
 		int campo = camposStats[i];
 		int valor1 = valorNumerico(*primero, campo);
 		int valor2 = valorNumerico(*segundo, campo);
@@ -360,56 +545,91 @@ void comparar(const vector<Pokemon>& pokemones) {
 	}
 }
 
+void consultarBinario(const char* ruta, int cantidad) {
+	int indice = leerEntero("Indice del Pokemon en el archivo (comienza en 1): ", 1, cantidad) - 1;
+	Pokemon pokemon;
+	if (!leerPokemonBinarioPorIndice(ruta, indice, pokemon)) {
+		cout << "No se pudo leer el registro solicitado del archivo binario.\n";
+		return;
+	}
+	cout << "Registro leido directamente del archivo binario:\n";
+	imprimirTabla(&pokemon, 1);
+}
+
 int main() {
-	vector<Pokemon> pokemones;
-	string ruta = "pokemon_150_registros.csv";
-	if (!cargarPokemon(ruta, pokemones)) {
+	Pokemon* pokemones = new Pokemon[16];
+	int cantidad = 0;
+	int capacidad = 16;
+	char ruta[512] = "pokemon_150_registros.csv";
+	const char* rutaBinaria = "pokemon_150_registros.bin";
+
+	if (!cargarPokemon(ruta, pokemones, cantidad, capacidad)) {
 		cout << "No encontre " << ruta << " en la carpeta actual.\n";
-		ruta = leerTexto("Escribe la ruta del archivo CSV: ");
-		if (!cargarPokemon(ruta, pokemones)) {
-			cout << "No se pudo abrir el archivo.\n";
+		if (!leerLinea("Escribe la ruta del archivo CSV: ", ruta, 512) ||
+			!cargarPokemon(ruta, pokemones, cantidad, capacidad)) {
+			cout << "No se pudo abrir o leer el archivo CSV.\n";
+			delete[] pokemones;
 			return 1;
 		}
 	}
-	if (pokemones.empty()) {
+	if (cantidad == 0) {
 		cout << "El CSV no contiene registros validos.\n";
+		delete[] pokemones;
+		return 1;
+	}
+	if (!guardarArchivoBinario(rutaBinaria, pokemones, cantidad)) {
+		cout << "No se pudo crear o escribir el archivo binario "
+			 << rutaBinaria << ".\n";
+		delete[] pokemones;
 		return 1;
 	}
 
-	while (true) {
+	bool salir = false;
+	while (!salir) {
 		limpiarTerminal();
-		cout << "Se cargaron " << pokemones.size() << " Pokemon.\n";
+		cout << "Se cargaron " << cantidad << " Pokemon.\n";
 		cout << "\n--- POKEDEX ---\n"
 			 << "1. Mostrar todos\n"
 			 << "2. Filtrar por campo\n"
 			 << "3. Ordenar por campo\n"
 			 << "4. Comparar dos Pokemon\n"
 			 << "5. Ver Top 3 fuertes y debiles\n"
-			 << "6. Salir\n";
+			 << "6. Leer Pokemon por indice desde el archivo binario\n"
+			 << "7. Salir\n";
 		int opcion = leerOpcionMenu();
 		limpiarTerminal();
 		if (opcion == 1) {
-			imprimirTabla(pokemones);
+			imprimirTabla(pokemones, cantidad);
 		} else if (opcion == 2) {
-			filtrar(pokemones);
+			filtrar(pokemones, cantidad);
 		} else if (opcion == 3) {
-			ordenar(pokemones);
+			ordenar(pokemones, cantidad);
 		} else if (opcion == 4) {
-			comparar(pokemones);
+			comparar(pokemones, cantidad);
 		} else if (opcion == 5) {
-			mostrarTopTres(pokemones);
+			mostrarTopTres(pokemones, cantidad);
+		} else if (opcion == 6) {
+			consultarBinario(rutaBinaria, cantidad);
 		} else if (opcion == 7) {
-			if (desbloquearCharmaKneider(pokemones)) {
-				cout << "Victor67Kneider ha sido desbloqueado y agregado a la Pokedex.\n";
-			} else {
-				cout << "Victor67Kneider ya esta desbloqueado.\n";
+			salir = true;
+		} else if (opcion == 8) {
+			if (desbloquearCharmaKneider(pokemones, cantidad, capacidad)) {
+				if (guardarArchivoBinario(rutaBinaria, pokemones, cantidad)) {
+					cout << "Victor67Kneider se ha desbloqueado y agregado a la Pokedex:\n";
+					imprimirTabla(&pokemones[cantidad - 1], 1);
+				} else {
+					cout << "Victor67Kneider se agrego a la Pokedex, pero no se pudo "
+							"actualizar el archivo binario.\n";
+				}
 			}
-		} else {
-			break;
 		}
-		cout << "\nPresiona Enter para volver al menu...";
-		string pausa;
-		getline(cin, pausa);
+
+		if (!salir) {
+			char pausa[2];
+			leerLinea("\nPresiona Enter para volver al menu...", pausa, 2);
+		}
 	}
+
+	delete[] pokemones;
 	return 0;
 }
