@@ -22,12 +22,12 @@ pruebas/salida.txt    Salida real del programa ejecutado con esa entrada
 
 Requiere un compilador con soporte de C++11 (`std::to_string`, `nullptr`).
 
-```bash
-g++ -std=c++11 -Wall -Wextra -o proyecto Proyecto.cpp
-./proyecto
-```
+En Windows (MinGW), `Proyecto.cpp` está guardado en UTF-8 y `normalizarTexto` busca secuencias UTF-8 (`á`, `ñ`, ...). Para mostrar los acentos en la consola Windows, compila los literales para Windows-1252. Desde la raíz del repositorio, cierra `proyecto.exe` si está abierto y ejecuta:
 
-En Windows (MinGW) el ejecutable es `proyecto.exe`. `Proyecto.cpp` está guardado en UTF-8 y `normalizarTexto` busca secuencias UTF-8 (`á`, `ñ`, ...). En ejecución, `setlocale(LC_ALL, "")` usa la locale configurada en Windows (que puede ser Windows-1252); la consola se configura para UTF-8.
+```powershell
+g++ -std=c++11 -Wall -Wextra -finput-charset=UTF-8 -fexec-charset=CP1252 "Proyecto 1\Proyecto.cpp" -o "Proyecto 1\proyecto.exe"
+& ".\Proyecto 1\proyecto.exe"
+```
 
 Para reproducir las pruebas:
 

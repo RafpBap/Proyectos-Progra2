@@ -1963,14 +1963,31 @@ void menuOrdenes(SistemaTaller* s) {
 }
 
 int main() {
+    // El fuente es UTF-8; MinGW convierte sus literales a CP1252 al compilar.
+#ifdef _WIN32
+    if (setlocale(LC_ALL, ".1252") == nullptr) {
+#else
     if (setlocale(LC_ALL, "") == nullptr) {
+#endif
         cerr << "ERROR: No fue posible configurar la locale del sistema.\n";
         return 1;
     }
 #ifdef _WIN32
-    if (GetConsoleCP() != 0 &&
-        (!SetConsoleCP(CP_UTF8) || !SetConsoleOutputCP(CP_UTF8))) {
-        cerr << "ERROR: No fue posible configurar la consola para UTF-8.\n";
+    HANDLE entrada = GetStdHandle(STD_INPUT_HANDLE);
+    DWORD modoEntrada;
+    if (entrada != INVALID_HANDLE_VALUE &&
+        GetConsoleMode(entrada, &modoEntrada) &&
+        !SetConsoleCP(1252)) {
+        cerr << "ERROR: No fue posible configurar la entrada de consola para Windows-1252.\n";
+        return 1;
+    }
+
+    HANDLE salida = GetStdHandle(STD_OUTPUT_HANDLE);
+    DWORD modoSalida;
+    if (salida != INVALID_HANDLE_VALUE &&
+        GetConsoleMode(salida, &modoSalida) &&
+        !SetConsoleOutputCP(1252)) {
+        cerr << "ERROR: No fue posible configurar la salida de consola para Windows-1252.\n";
         return 1;
     }
 #endif
