@@ -27,7 +27,7 @@ g++ -std=c++11 -Wall -Wextra -o proyecto Proyecto.cpp
 ./proyecto
 ```
 
-En Windows (MinGW) el ejecutable es `proyecto.exe`. Si los acentos se ven mal, ejecute `chcp 65001` antes. El archivo debe estar guardado en UTF-8, porque `normalizarTexto` busca secuencias UTF-8 (`á`, `ñ`, ...).
+En Windows (MinGW) el ejecutable es `proyecto.exe`. `Proyecto.cpp` está guardado en UTF-8 y `normalizarTexto` busca secuencias UTF-8 (`á`, `ñ`, ...). En ejecución, `setlocale(LC_ALL, "")` usa la locale configurada en Windows (que puede ser Windows-1252); la consola se configura para UTF-8.
 
 Para reproducir las pruebas:
 
@@ -45,7 +45,6 @@ Menú principal:
 2. **Mecánicos**: registrar, buscar por ID y listar, mostrando cuántas órdenes abiertas tiene cada uno.
 3. **Inventario**: registrar repuestos, buscar (ID, código, nombre), registrar entradas, cambiar precio, eliminar y listar con alerta `BAJO STOCK`.
 4. **Órdenes de servicio**: abrir, agregar y quitar repuestos, cerrar, anular, ver detalle y listar por estado o por vehículo.
-5. **Aporte adicional**: espacio reservado para el módulo del compañero.
 
 ### Reglas de negocio principales
 
@@ -99,7 +98,6 @@ El archivo tiene dos capas, indicadas con comentarios:
 Esta separación permite:
 
 - Probar la lógica sin menús, o reemplazar la consola por otra interfaz sin tocar las reglas.
-- Agregar módulos (como el del compañero) conectándolos desde el menú sin modificar la lógica.
 - Mantener las reglas en un solo lugar. Los menús repiten algunas comprobaciones solo para dar un mensaje más específico; la decisión final siempre la toma la lógica (por ejemplo, `abrirOrden` vuelve a verificar todo).
 
 ## Documentación de funciones

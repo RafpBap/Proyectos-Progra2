@@ -7,7 +7,6 @@
 2. Gestión de mecánicos
 3. Inventario de repuestos
 4. Órdenes de servicio
-5. Aporte adicional del compañero
 0. Salir
 Seleccione una opción: Entrada inválida. Escriba un número entero.
 Seleccione una opción: Opción inválida.
@@ -20,7 +19,6 @@ Seleccione una opción: Opción inválida.
 2. Gestión de mecánicos
 3. Inventario de repuestos
 4. Órdenes de servicio
-5. Aporte adicional del compañero
 0. Salir
 Seleccione una opción: 
 --- GESTIÓN DE VEHÍCULOS ---
@@ -32,7 +30,7 @@ Seleccione una opción:
 0. Volver
 Opción: Placa (6-7 caracteres): Marca: Modelo: Año (1950-2027): Nombre del propietario: Cédula/RIF del propietario: Teléfono del propietario: Kilometraje inicial: ¿Confirma guardar el vehículo AB123CD? (S/N): Vehículo registrado correctamente.
 Vehículo #1 | AB123CD | Toyota Corolla | Año 2018 | 45000 km
-  Propietario: Maria Perez | Cédula/RIF: V-12345678 | Teléfono: 0414-1111111 | Registro: 2026-10-22
+  Propietario: Maria Perez | Cédula/RIF: V-12345678 | Teléfono: 0414-1111111 | Registro: 2026-10-23
 
 --- GESTIÓN DE VEHÍCULOS ---
 1. Registrar
@@ -81,7 +79,7 @@ No se pudo completar el registro.
 0. Volver
 Opción: Placa (6-7 caracteres): Marca: Modelo: Año (1950-2027): Nombre del propietario: Cédula/RIF del propietario: Teléfono del propietario: Kilometraje inicial: ¿Confirma guardar el vehículo XY789ZA? (S/N): Vehículo registrado correctamente.
 Vehículo #2 | XY789ZA | Chevrolet Aveo | Año 2015 | 80000 km
-  Propietario: Jose Gomez | Cédula/RIF: V-22222222 | Teléfono: 0412-2222222 | Registro: 2026-10-22
+  Propietario: Jose Gomez | Cédula/RIF: V-22222222 | Teléfono: 0412-2222222 | Registro: 2026-10-23
 
 --- GESTIÓN DE VEHÍCULOS ---
 1. Registrar
@@ -92,7 +90,7 @@ Vehículo #2 | XY789ZA | Chevrolet Aveo | Año 2015 | 80000 km
 0. Volver
 Opción: Placa (6-7 caracteres): Marca: Modelo: Año (1950-2027): Nombre del propietario: Cédula/RIF del propietario: Teléfono del propietario: Kilometraje inicial: ¿Confirma guardar el vehículo KL456MN? (S/N): Vehículo registrado correctamente.
 Vehículo #3 | KL456MN | Ford Fiesta | Año 2012 | 120000 km
-  Propietario: Luis Rojas | Cédula/RIF: V-33333333 | Teléfono: 0416-3333333 | Registro: 2026-10-22
+  Propietario: Luis Rojas | Cédula/RIF: V-33333333 | Teléfono: 0416-3333333 | Registro: 2026-10-23
 
 --- GESTIÓN DE VEHÍCULOS ---
 1. Registrar
@@ -103,7 +101,7 @@ Vehículo #3 | KL456MN | Ford Fiesta | Año 2012 | 120000 km
 0. Volver
 Opción: Placa (6-7 caracteres): Marca: Modelo: Año (1950-2027): Nombre del propietario: Cédula/RIF del propietario: Teléfono del propietario: Kilometraje inicial: ¿Confirma guardar el vehículo PQ321RS? (S/N): Vehículo registrado correctamente.
 Vehículo #4 | PQ321RS | Honda Civic | Año 2020 | 15000 km
-  Propietario: Ana Diaz | Cédula/RIF: V-44444444 | Teléfono: 0424-4444444 | Registro: 2026-10-22
+  Propietario: Ana Diaz | Cédula/RIF: V-44444444 | Teléfono: 0424-4444444 | Registro: 2026-10-23
 
 --- GESTIÓN DE VEHÍCULOS ---
 1. Registrar
@@ -114,7 +112,7 @@ Vehículo #4 | PQ321RS | Honda Civic | Año 2020 | 15000 km
 0. Volver
 Opción: Placa (6-7 caracteres): Marca: Modelo: Año (1950-2027): Nombre del propietario: Cédula/RIF del propietario: Teléfono del propietario: Kilometraje inicial: ¿Confirma guardar el vehículo TU654VW? (S/N): Vehículo registrado correctamente.
 Vehículo #5 | TU654VW | Hyundai Accent | Año 2019 | 30000 km
-  Propietario: Maria Lopez | Cédula/RIF: V-55555555 | Teléfono: 0426-5555555 | Registro: 2026-10-22
+  Propietario: Maria Lopez | Cédula/RIF: V-55555555 | Teléfono: 0426-5555555 | Registro: 2026-10-23
 
 --- GESTIÓN DE VEHÍCULOS ---
 1. Registrar
@@ -152,7 +150,7 @@ Total de vehículos: 1
 0. Volver
 Opción: Buscar vehículo por: 1) ID  2) Placa  3) Propietario
 Opción: Placa exacta: Vehículo #2 | XY789ZA | Chevrolet Aveo | Año 2015 | 80000 km
-  Propietario: Jose Gomez | Cédula/RIF: V-22222222 | Teléfono: 0412-2222222 | Registro: 2026-10-22
+  Propietario: Jose Gomez | Cédula/RIF: V-22222222 | Teléfono: 0412-2222222 | Registro: 2026-10-23
 
 --- GESTIÓN DE VEHÍCULOS ---
 1. Registrar
@@ -164,7 +162,7 @@ Opción: Placa exacta: Vehículo #2 | XY789ZA | Chevrolet Aveo | Año 2015 | 800
 Opción: ID de vehículo a actualizar: Actualizando XY789ZA - Chevrolet Aveo.
 Marca: Modelo: Año (1950-2027): Nombre del propietario: Cédula/RIF del propietario: Teléfono del propietario: ¿Confirma actualizar el vehículo XY789ZA? (S/N): Vehículo actualizado.
 Vehículo #2 | XY789ZA | Chevrolet Aveo | Año 2016 | 80000 km
-  Propietario: Jose Gomez | Cédula/RIF: V-22222222 | Teléfono: 0412-2222222 | Registro: 2026-10-22
+  Propietario: Jose Gomez | Cédula/RIF: V-22222222 | Teléfono: 0412-2222222 | Registro: 2026-10-23
 
 --- GESTIÓN DE VEHÍCULOS ---
 1. Registrar
@@ -191,7 +189,6 @@ Opción:
 2. Gestión de mecánicos
 3. Inventario de repuestos
 4. Órdenes de servicio
-5. Aporte adicional del compañero
 0. Salir
 Seleccione una opción: 
 --- GESTIÓN DE MECÁNICOS ---
@@ -252,7 +249,6 @@ Opción:
 2. Gestión de mecánicos
 3. Inventario de repuestos
 4. Órdenes de servicio
-5. Aporte adicional del compañero
 0. Salir
 Seleccione una opción: 
 --- INVENTARIO DE REPUESTOS ---
@@ -411,7 +407,6 @@ Opción:
 2. Gestión de mecánicos
 3. Inventario de repuestos
 4. Órdenes de servicio
-5. Aporte adicional del compañero
 0. Salir
 Seleccione una opción: 
 --- ÓRDENES DE SERVICIO ---
@@ -590,7 +585,7 @@ Opción: ID de vehículo: ID de mecánico: Descripción de la falla: Kilometraje
 0. Volver
 Opción: ID de orden: 
 ================ ORDEN DE SERVICIO #1 ================
-Estado: ABIERTA | Apertura: 2026-10-22
+Estado: ABIERTA | Apertura: 2026-10-23
 Vehículo: AB123CD - Toyota Corolla (46000 km)
 Dueño: Maria Perez
 Mecánico: Carlos Mendoza (MOTOR)
@@ -621,7 +616,6 @@ Opción:
 2. Gestión de mecánicos
 3. Inventario de repuestos
 4. Órdenes de servicio
-5. Aporte adicional del compañero
 0. Salir
 Seleccione una opción: 
 --- INVENTARIO DE REPUESTOS ---
@@ -651,7 +645,6 @@ Opción:
 2. Gestión de mecánicos
 3. Inventario de repuestos
 4. Órdenes de servicio
-5. Aporte adicional del compañero
 0. Salir
 Seleccione una opción: 
 --- ÓRDENES DE SERVICIO ---
@@ -687,7 +680,7 @@ Opción: ID de orden: ID de repuesto: Cantidad (> 0): Se agregaron 2 unidades de
 0. Volver
 Opción: ID de orden: 
 ================ ORDEN DE SERVICIO #2 ================
-Estado: ABIERTA | Apertura: 2026-10-22
+Estado: ABIERTA | Apertura: 2026-10-23
 Vehículo: XY789ZA - Chevrolet Aveo (80500 km)
 Dueño: Jose Gomez
 Mecánico: Carlos Mendoza (MOTOR)
@@ -710,7 +703,7 @@ TOTAL:        105.00
 0. Volver
 Opción: ID de orden: 
 ================ ORDEN DE SERVICIO #1 ================
-Estado: ABIERTA | Apertura: 2026-10-22
+Estado: ABIERTA | Apertura: 2026-10-23
 Vehículo: AB123CD - Toyota Corolla (46000 km)
 Dueño: Maria Perez
 Mecánico: Carlos Mendoza (MOTOR)
@@ -768,7 +761,7 @@ Opción: ID de orden a cerrar: Monto de mano de obra (>= 0): ERROR: La orden deb
 Opción: ID de orden a cerrar: Monto de mano de obra (>= 0): ¿Confirma cerrar la orden #1? (S/N): Orden #1 cerrada.
 
 ================ ORDEN DE SERVICIO #1 ================
-Estado: CERRADA | Apertura: 2026-10-22 | Cierre: 2026-10-22
+Estado: CERRADA | Apertura: 2026-10-23 | Cierre: 2026-10-23
 Vehículo: AB123CD - Toyota Corolla (46000 km)
 Dueño: Maria Perez
 Mecánico: Carlos Mendoza (MOTOR)
@@ -847,12 +840,12 @@ Opción: ID de vehículo: ID de mecánico: Descripción de la falla: Kilometraje
 Opción: 1) Todas  2) ABIERTAS  3) CERRADAS  4) ANULADAS
 5) Historial de un vehículo
 Filtro: Orden   Estado        Apertura    Vehículo   Mecánico               Total
-1       CERRADA       2026-10-22  AB123CD     Carlos Mendoza          119.50
-2       ANULADA       2026-10-22  XY789ZA     Carlos Mendoza          105.00
-3       ABIERTA       2026-10-22  KL456MN     Carlos Mendoza          0.00
-4       ABIERTA       2026-10-22  PQ321RS     Pedro Salas             0.00
-5       ABIERTA       2026-10-22  TU654VW     Pedro Salas             0.00
-6       ABIERTA       2026-10-22  XY789ZA     Carlos Mendoza          0.00
+1       CERRADA       2026-10-23  AB123CD     Carlos Mendoza          119.50
+2       ANULADA       2026-10-23  XY789ZA     Carlos Mendoza          105.00
+3       ABIERTA       2026-10-23  KL456MN     Carlos Mendoza          0.00
+4       ABIERTA       2026-10-23  PQ321RS     Pedro Salas             0.00
+5       ABIERTA       2026-10-23  TU654VW     Pedro Salas             0.00
+6       ABIERTA       2026-10-23  XY789ZA     Carlos Mendoza          0.00
 
 --- ÓRDENES DE SERVICIO ---
 1. Abrir orden
@@ -866,10 +859,10 @@ Filtro: Orden   Estado        Apertura    Vehículo   Mecánico               To
 Opción: 1) Todas  2) ABIERTAS  3) CERRADAS  4) ANULADAS
 5) Historial de un vehículo
 Filtro: Orden   Estado        Apertura    Vehículo   Mecánico               Total
-3       ABIERTA       2026-10-22  KL456MN     Carlos Mendoza          0.00
-4       ABIERTA       2026-10-22  PQ321RS     Pedro Salas             0.00
-5       ABIERTA       2026-10-22  TU654VW     Pedro Salas             0.00
-6       ABIERTA       2026-10-22  XY789ZA     Carlos Mendoza          0.00
+3       ABIERTA       2026-10-23  KL456MN     Carlos Mendoza          0.00
+4       ABIERTA       2026-10-23  PQ321RS     Pedro Salas             0.00
+5       ABIERTA       2026-10-23  TU654VW     Pedro Salas             0.00
+6       ABIERTA       2026-10-23  XY789ZA     Carlos Mendoza          0.00
 
 --- ÓRDENES DE SERVICIO ---
 1. Abrir orden
@@ -883,7 +876,7 @@ Filtro: Orden   Estado        Apertura    Vehículo   Mecánico               To
 Opción: 1) Todas  2) ABIERTAS  3) CERRADAS  4) ANULADAS
 5) Historial de un vehículo
 Filtro: Orden   Estado        Apertura    Vehículo   Mecánico               Total
-1       CERRADA       2026-10-22  AB123CD     Carlos Mendoza          119.50
+1       CERRADA       2026-10-23  AB123CD     Carlos Mendoza          119.50
 
 --- ÓRDENES DE SERVICIO ---
 1. Abrir orden
@@ -897,7 +890,7 @@ Filtro: Orden   Estado        Apertura    Vehículo   Mecánico               To
 Opción: 1) Todas  2) ABIERTAS  3) CERRADAS  4) ANULADAS
 5) Historial de un vehículo
 Filtro: Orden   Estado        Apertura    Vehículo   Mecánico               Total
-2       ANULADA       2026-10-22  XY789ZA     Carlos Mendoza          105.00
+2       ANULADA       2026-10-23  XY789ZA     Carlos Mendoza          105.00
 
 --- ÓRDENES DE SERVICIO ---
 1. Abrir orden
@@ -911,7 +904,7 @@ Filtro: Orden   Estado        Apertura    Vehículo   Mecánico               To
 Opción: 1) Todas  2) ABIERTAS  3) CERRADAS  4) ANULADAS
 5) Historial de un vehículo
 Filtro: ID de vehículo: Orden   Estado        Apertura    Vehículo   Mecánico               Total
-1       CERRADA       2026-10-22  AB123CD     Carlos Mendoza          119.50
+1       CERRADA       2026-10-23  AB123CD     Carlos Mendoza          119.50
 
 --- ÓRDENES DE SERVICIO ---
 1. Abrir orden
@@ -942,7 +935,6 @@ Opción:
 2. Gestión de mecánicos
 3. Inventario de repuestos
 4. Órdenes de servicio
-5. Aporte adicional del compañero
 0. Salir
 Seleccione una opción: 
 --- GESTIÓN DE VEHÍCULOS ---
@@ -970,7 +962,6 @@ Opción:
 2. Gestión de mecánicos
 3. Inventario de repuestos
 4. Órdenes de servicio
-5. Aporte adicional del compañero
 0. Salir
 Seleccione una opción: 
 --- INVENTARIO DE REPUESTOS ---
@@ -1014,7 +1005,6 @@ Opción:
 2. Gestión de mecánicos
 3. Inventario de repuestos
 4. Órdenes de servicio
-5. Aporte adicional del compañero
 0. Salir
 Seleccione una opción: 
 --- INVENTARIO DE REPUESTOS ---
@@ -1048,7 +1038,6 @@ Opción:
 2. Gestión de mecánicos
 3. Inventario de repuestos
 4. Órdenes de servicio
-5. Aporte adicional del compañero
 0. Salir
 Seleccione una opción: 
 --- GESTIÓN DE MECÁNICOS ---
@@ -1074,7 +1063,6 @@ Opción:
 2. Gestión de mecánicos
 3. Inventario de repuestos
 4. Órdenes de servicio
-5. Aporte adicional del compañero
 0. Salir
 Seleccione una opción: 
 --- GESTIÓN DE VEHÍCULOS ---
@@ -1108,11 +1096,8 @@ Opción:
 2. Gestión de mecánicos
 3. Inventario de repuestos
 4. Órdenes de servicio
-5. Aporte adicional del compañero
 0. Salir
-Seleccione una opción: 
-Este espacio queda reservado para el módulo adicional de tu compañero.
-Puede implementar aquí sus funciones y reemplazar este mensaje.
+Seleccione una opción: Opción inválida.
 
 ============================================
    SISTEMA DE GESTIÓN DE TALLER MECÁNICO
@@ -1122,7 +1107,6 @@ Puede implementar aquí sus funciones y reemplazar este mensaje.
 2. Gestión de mecánicos
 3. Inventario de repuestos
 4. Órdenes de servicio
-5. Aporte adicional del compañero
 0. Salir
 Seleccione una opción: ¿Confirma salir del programa (los datos en memoria se perderán)? (S/N): 
 ============================================
@@ -1133,6 +1117,5 @@ Seleccione una opción: ¿Confirma salir del programa (los datos en memoria se p
 2. Gestión de mecánicos
 3. Inventario de repuestos
 4. Órdenes de servicio
-5. Aporte adicional del compañero
 0. Salir
 Seleccione una opción: ¿Confirma salir del programa (los datos en memoria se perderán)? (S/N): Memoria liberada. Hasta luego.

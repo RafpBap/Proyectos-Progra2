@@ -1,5 +1,6 @@
 #include <cctype>
 #include <climits>
+#include <clocale>
 #include <cmath>
 #include <cstring>
 #include <ctime>
@@ -9,6 +10,10 @@
 #include <sstream>
 #include <string>
 #include <utility>
+
+#ifdef _WIN32
+#include <windows.h>
+#endif
 
 using namespace std;
 
@@ -1958,6 +1963,18 @@ void menuOrdenes(SistemaTaller* s) {
 }
 
 int main() {
+    if (setlocale(LC_ALL, "") == nullptr) {
+        cerr << "ERROR: No fue posible configurar la locale del sistema.\n";
+        return 1;
+    }
+#ifdef _WIN32
+    if (GetConsoleCP() != 0 &&
+        (!SetConsoleCP(CP_UTF8) || !SetConsoleOutputCP(CP_UTF8))) {
+        cerr << "ERROR: No fue posible configurar la consola para UTF-8.\n";
+        return 1;
+    }
+#endif
+
     Taller taller = {};
     copiarTexto(taller.nombre, sizeof(taller.nombre), "Autoservicio El Lago");
     copiarTexto(taller.rif, sizeof(taller.rif), "J-00000000-0");
