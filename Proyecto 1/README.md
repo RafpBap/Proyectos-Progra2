@@ -4,8 +4,8 @@ Programa de consola en C++ para administrar un taller mecánico: vehículos de c
 
 ## Integrantes
 
-| Nombre | Cédula | Aporte |
-|--------|--------|--------|
+| Nombre | Cédula |
+|--------|--------|
 | Andrés Carmenates | 32.175.642 |
 | Rafael Baptista | 33.105.275 |
 
