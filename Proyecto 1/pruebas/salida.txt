@@ -1,0 +1,1138 @@
+
+============================================
+   SISTEMA DE GESTIÓN DE TALLER MECÁNICO
+   Taller: Autoservicio El Lago
+============================================
+1. Gestión de vehículos
+2. Gestión de mecánicos
+3. Inventario de repuestos
+4. Órdenes de servicio
+5. Aporte adicional del compañero
+0. Salir
+Seleccione una opción: Entrada inválida. Escriba un número entero.
+Seleccione una opción: Opción inválida.
+
+============================================
+   SISTEMA DE GESTIÓN DE TALLER MECÁNICO
+   Taller: Autoservicio El Lago
+============================================
+1. Gestión de vehículos
+2. Gestión de mecánicos
+3. Inventario de repuestos
+4. Órdenes de servicio
+5. Aporte adicional del compañero
+0. Salir
+Seleccione una opción: 
+--- GESTIÓN DE VEHÍCULOS ---
+1. Registrar
+2. Buscar
+3. Actualizar
+4. Eliminar
+5. Listar
+0. Volver
+Opción: Placa (6-7 caracteres): Marca: Modelo: Año (1950-2027): Nombre del propietario: Cédula/RIF del propietario: Teléfono del propietario: Kilometraje inicial: ¿Confirma guardar el vehículo AB123CD? (S/N): Vehículo registrado correctamente.
+Vehículo #1 | AB123CD | Toyota Corolla | Año 2018 | 45000 km
+  Propietario: Maria Perez | Cédula/RIF: V-12345678 | Teléfono: 0414-1111111 | Registro: 2026-10-22
+
+--- GESTIÓN DE VEHÍCULOS ---
+1. Registrar
+2. Buscar
+3. Actualizar
+4. Eliminar
+5. Listar
+0. Volver
+Opción: Placa (6-7 caracteres): Marca: Modelo: Registro cancelado; no se creó el vehículo.
+
+--- GESTIÓN DE VEHÍCULOS ---
+1. Registrar
+2. Buscar
+3. Actualizar
+4. Eliminar
+5. Listar
+0. Volver
+Opción: Placa (6-7 caracteres): ERROR: La placa debe ser alfanumérica y tener 6 o 7 caracteres.
+No se pudo completar el registro.
+
+--- GESTIÓN DE VEHÍCULOS ---
+1. Registrar
+2. Buscar
+3. Actualizar
+4. Eliminar
+5. Listar
+0. Volver
+Opción: Placa (6-7 caracteres): Marca: Modelo: Año (1950-2027): Nombre del propietario: Cédula/RIF del propietario: Teléfono del propietario: Kilometraje inicial: ¿Confirma guardar el vehículo AB123CD? (S/N): ERROR: La placa 'AB123CD' ya está registrada.
+
+--- GESTIÓN DE VEHÍCULOS ---
+1. Registrar
+2. Buscar
+3. Actualizar
+4. Eliminar
+5. Listar
+0. Volver
+Opción: Placa (6-7 caracteres): Marca: Modelo: Año (1950-2027): Nombre del propietario: Cédula/RIF del propietario: Teléfono del propietario: ERROR: Verifique el año y la cédula/RIF ingresados.
+No se pudo completar el registro.
+
+--- GESTIÓN DE VEHÍCULOS ---
+1. Registrar
+2. Buscar
+3. Actualizar
+4. Eliminar
+5. Listar
+0. Volver
+Opción: Placa (6-7 caracteres): Marca: Modelo: Año (1950-2027): Nombre del propietario: Cédula/RIF del propietario: Teléfono del propietario: Kilometraje inicial: ¿Confirma guardar el vehículo XY789ZA? (S/N): Vehículo registrado correctamente.
+Vehículo #2 | XY789ZA | Chevrolet Aveo | Año 2015 | 80000 km
+  Propietario: Jose Gomez | Cédula/RIF: V-22222222 | Teléfono: 0412-2222222 | Registro: 2026-10-22
+
+--- GESTIÓN DE VEHÍCULOS ---
+1. Registrar
+2. Buscar
+3. Actualizar
+4. Eliminar
+5. Listar
+0. Volver
+Opción: Placa (6-7 caracteres): Marca: Modelo: Año (1950-2027): Nombre del propietario: Cédula/RIF del propietario: Teléfono del propietario: Kilometraje inicial: ¿Confirma guardar el vehículo KL456MN? (S/N): Vehículo registrado correctamente.
+Vehículo #3 | KL456MN | Ford Fiesta | Año 2012 | 120000 km
+  Propietario: Luis Rojas | Cédula/RIF: V-33333333 | Teléfono: 0416-3333333 | Registro: 2026-10-22
+
+--- GESTIÓN DE VEHÍCULOS ---
+1. Registrar
+2. Buscar
+3. Actualizar
+4. Eliminar
+5. Listar
+0. Volver
+Opción: Placa (6-7 caracteres): Marca: Modelo: Año (1950-2027): Nombre del propietario: Cédula/RIF del propietario: Teléfono del propietario: Kilometraje inicial: ¿Confirma guardar el vehículo PQ321RS? (S/N): Vehículo registrado correctamente.
+Vehículo #4 | PQ321RS | Honda Civic | Año 2020 | 15000 km
+  Propietario: Ana Diaz | Cédula/RIF: V-44444444 | Teléfono: 0424-4444444 | Registro: 2026-10-22
+
+--- GESTIÓN DE VEHÍCULOS ---
+1. Registrar
+2. Buscar
+3. Actualizar
+4. Eliminar
+5. Listar
+0. Volver
+Opción: Placa (6-7 caracteres): Marca: Modelo: Año (1950-2027): Nombre del propietario: Cédula/RIF del propietario: Teléfono del propietario: Kilometraje inicial: ¿Confirma guardar el vehículo TU654VW? (S/N): Vehículo registrado correctamente.
+Vehículo #5 | TU654VW | Hyundai Accent | Año 2019 | 30000 km
+  Propietario: Maria Lopez | Cédula/RIF: V-55555555 | Teléfono: 0426-5555555 | Registro: 2026-10-22
+
+--- GESTIÓN DE VEHÍCULOS ---
+1. Registrar
+2. Buscar
+3. Actualizar
+4. Eliminar
+5. Listar
+0. Volver
+Opción: ID   Placa     Vehículo                Año   Km          Propietario
+1    AB123CD   Toyota Corolla           2018   45000       Maria Perez
+2    XY789ZA   Chevrolet Aveo           2015   80000       Jose Gomez
+3    KL456MN   Ford Fiesta              2012   120000      Luis Rojas
+4    PQ321RS   Honda Civic              2020   15000       Ana Diaz
+5    TU654VW   Hyundai Accent           2019   30000       Maria Lopez
+Total de vehículos: 5
+
+--- GESTIÓN DE VEHÍCULOS ---
+1. Registrar
+2. Buscar
+3. Actualizar
+4. Eliminar
+5. Listar
+0. Volver
+Opción: Buscar vehículo por: 1) ID  2) Placa  3) Propietario
+Opción: Nombre o parte del nombre del propietario: ID   Placa     Vehículo                Año   Km          Propietario
+1    AB123CD   Toyota Corolla           2018   45000       Maria Perez
+Total de vehículos: 1
+
+--- GESTIÓN DE VEHÍCULOS ---
+1. Registrar
+2. Buscar
+3. Actualizar
+4. Eliminar
+5. Listar
+0. Volver
+Opción: Buscar vehículo por: 1) ID  2) Placa  3) Propietario
+Opción: Placa exacta: Vehículo #2 | XY789ZA | Chevrolet Aveo | Año 2015 | 80000 km
+  Propietario: Jose Gomez | Cédula/RIF: V-22222222 | Teléfono: 0412-2222222 | Registro: 2026-10-22
+
+--- GESTIÓN DE VEHÍCULOS ---
+1. Registrar
+2. Buscar
+3. Actualizar
+4. Eliminar
+5. Listar
+0. Volver
+Opción: ID de vehículo a actualizar: Actualizando XY789ZA - Chevrolet Aveo.
+Marca: Modelo: Año (1950-2027): Nombre del propietario: Cédula/RIF del propietario: Teléfono del propietario: ¿Confirma actualizar el vehículo XY789ZA? (S/N): Vehículo actualizado.
+Vehículo #2 | XY789ZA | Chevrolet Aveo | Año 2016 | 80000 km
+  Propietario: Jose Gomez | Cédula/RIF: V-22222222 | Teléfono: 0412-2222222 | Registro: 2026-10-22
+
+--- GESTIÓN DE VEHÍCULOS ---
+1. Registrar
+2. Buscar
+3. Actualizar
+4. Eliminar
+5. Listar
+0. Volver
+Opción: ID de vehículo a eliminar: ERROR: No existe un vehículo con ID 99.
+
+--- GESTIÓN DE VEHÍCULOS ---
+1. Registrar
+2. Buscar
+3. Actualizar
+4. Eliminar
+5. Listar
+0. Volver
+Opción: 
+============================================
+   SISTEMA DE GESTIÓN DE TALLER MECÁNICO
+   Taller: Autoservicio El Lago
+============================================
+1. Gestión de vehículos
+2. Gestión de mecánicos
+3. Inventario de repuestos
+4. Órdenes de servicio
+5. Aporte adicional del compañero
+0. Salir
+Seleccione una opción: 
+--- GESTIÓN DE MECÁNICOS ---
+1. Registrar mecánico
+2. Buscar por ID
+3. Listar mecánicos
+0. Volver
+Opción: Nombre completo: Cédula: Especialidad (MOTOR, FRENOS, ELECTRICIDAD, SUSPENSION, GENERAL): ¿Confirma guardar el registro del mecánico Carlos Mendoza? (S/N): Mecánico #1 (Carlos Mendoza) registrado.
+
+--- GESTIÓN DE MECÁNICOS ---
+1. Registrar mecánico
+2. Buscar por ID
+3. Listar mecánicos
+0. Volver
+Opción: Nombre completo: Cédula: Especialidad (MOTOR, FRENOS, ELECTRICIDAD, SUSPENSION, GENERAL): ¿Confirma guardar el registro del mecánico Pedro Salas? (S/N): Mecánico #2 (Pedro Salas) registrado.
+
+--- GESTIÓN DE MECÁNICOS ---
+1. Registrar mecánico
+2. Buscar por ID
+3. Listar mecánicos
+0. Volver
+Opción: Nombre completo: Cédula: Especialidad (MOTOR, FRENOS, ELECTRICIDAD, SUSPENSION, GENERAL): ¿Confirma guardar el registro del mecánico Otro Mecanico? (S/N): ERROR: La cédula 'V-10000001' ya está registrada.
+
+--- GESTIÓN DE MECÁNICOS ---
+1. Registrar mecánico
+2. Buscar por ID
+3. Listar mecánicos
+0. Volver
+Opción: Nombre completo: Cédula: Especialidad (MOTOR, FRENOS, ELECTRICIDAD, SUSPENSION, GENERAL): ERROR: La cédula o especialidad no es válida.
+
+--- GESTIÓN DE MECÁNICOS ---
+1. Registrar mecánico
+2. Buscar por ID
+3. Listar mecánicos
+0. Volver
+Opción: ID de mecánico: Mecánico #1 - Carlos Mendoza | V-10000001 | MOTOR | Órdenes abiertas: 0
+
+--- GESTIÓN DE MECÁNICOS ---
+1. Registrar mecánico
+2. Buscar por ID
+3. Listar mecánicos
+0. Volver
+Opción: ID   Nombre                  Cédula           Especialidad    Órdenes abiertas
+1    Carlos Mendoza          V-10000001        MOTOR           0
+2    Pedro Salas             V-10000002        FRENOS          0
+
+--- GESTIÓN DE MECÁNICOS ---
+1. Registrar mecánico
+2. Buscar por ID
+3. Listar mecánicos
+0. Volver
+Opción: 
+============================================
+   SISTEMA DE GESTIÓN DE TALLER MECÁNICO
+   Taller: Autoservicio El Lago
+============================================
+1. Gestión de vehículos
+2. Gestión de mecánicos
+3. Inventario de repuestos
+4. Órdenes de servicio
+5. Aporte adicional del compañero
+0. Salir
+Seleccione una opción: 
+--- INVENTARIO DE REPUESTOS ---
+1. Registrar repuesto
+2. Buscar por ID, código o nombre
+3. Registrar entrada de mercancía
+4. Listar repuestos
+5. Cambiar precio
+6. Eliminar repuesto
+0. Volver
+Opción: Código único: Nombre: Marca: Precio (> 0): Stock inicial (>= 0): Stock mínimo (>= 0): ¿Confirma guardar el repuesto R-001? (S/N): Repuesto #1 (R-001 - Filtro de aceite) registrado.
+
+--- INVENTARIO DE REPUESTOS ---
+1. Registrar repuesto
+2. Buscar por ID, código o nombre
+3. Registrar entrada de mercancía
+4. Listar repuestos
+5. Cambiar precio
+6. Eliminar repuesto
+0. Volver
+Opción: Código único: Nombre: Marca: Precio (> 0): Stock inicial (>= 0): Stock mínimo (>= 0): ¿Confirma guardar el repuesto R-002? (S/N): Repuesto #2 (R-002 - Pastillas de freno) registrado.
+
+--- INVENTARIO DE REPUESTOS ---
+1. Registrar repuesto
+2. Buscar por ID, código o nombre
+3. Registrar entrada de mercancía
+4. Listar repuestos
+5. Cambiar precio
+6. Eliminar repuesto
+0. Volver
+Opción: Código único: Nombre: Marca: Precio (> 0): Stock inicial (>= 0): Stock mínimo (>= 0): ¿Confirma guardar el repuesto R-003? (S/N): Repuesto #3 (R-003 - Bujia) registrado.
+
+--- INVENTARIO DE REPUESTOS ---
+1. Registrar repuesto
+2. Buscar por ID, código o nombre
+3. Registrar entrada de mercancía
+4. Listar repuestos
+5. Cambiar precio
+6. Eliminar repuesto
+0. Volver
+Opción: Código único: Nombre: Marca: Precio (> 0): Stock inicial (>= 0): Stock mínimo (>= 0): ¿Confirma guardar el repuesto R-004? (S/N): Repuesto #4 (R-004 - Correa) registrado.
+
+--- INVENTARIO DE REPUESTOS ---
+1. Registrar repuesto
+2. Buscar por ID, código o nombre
+3. Registrar entrada de mercancía
+4. Listar repuestos
+5. Cambiar precio
+6. Eliminar repuesto
+0. Volver
+Opción: Código único: Nombre: Marca: Precio (> 0): Stock inicial (>= 0): Stock mínimo (>= 0): ¿Confirma guardar el repuesto R-005? (S/N): Repuesto #5 (R-005 - Bateria) registrado.
+
+--- INVENTARIO DE REPUESTOS ---
+1. Registrar repuesto
+2. Buscar por ID, código o nombre
+3. Registrar entrada de mercancía
+4. Listar repuestos
+5. Cambiar precio
+6. Eliminar repuesto
+0. Volver
+Opción: Código único: Nombre: Marca: Precio (> 0): Stock inicial (>= 0): Stock mínimo (>= 0): ¿Confirma guardar el repuesto R-001? (S/N): ERROR: El código 'R-001' ya está registrado.
+
+--- INVENTARIO DE REPUESTOS ---
+1. Registrar repuesto
+2. Buscar por ID, código o nombre
+3. Registrar entrada de mercancía
+4. Listar repuestos
+5. Cambiar precio
+6. Eliminar repuesto
+0. Volver
+Opción: Código único: Nombre: Marca: Precio (> 0): Stock inicial (>= 0): Stock mínimo (>= 0): ERROR: Precio debe ser > 0 y stock/stock mínimo >= 0.
+
+--- INVENTARIO DE REPUESTOS ---
+1. Registrar repuesto
+2. Buscar por ID, código o nombre
+3. Registrar entrada de mercancía
+4. Listar repuestos
+5. Cambiar precio
+6. Eliminar repuesto
+0. Volver
+Opción: ID de repuesto: Unidades recibidas (> 0): Entrada registrada para R-003 - Bujia. Stock actual: 13.
+
+--- INVENTARIO DE REPUESTOS ---
+1. Registrar repuesto
+2. Buscar por ID, código o nombre
+3. Registrar entrada de mercancía
+4. Listar repuestos
+5. Cambiar precio
+6. Eliminar repuesto
+0. Volver
+Opción: ID de repuesto: Unidades recibidas (> 0): ERROR: No se pudo registrar la entrada (verifique el ID, la cantidad y el límite de stock).
+
+--- INVENTARIO DE REPUESTOS ---
+1. Registrar repuesto
+2. Buscar por ID, código o nombre
+3. Registrar entrada de mercancía
+4. Listar repuestos
+5. Cambiar precio
+6. Eliminar repuesto
+0. Volver
+Opción: 1) ID  2) Código  3) Nombre parcial
+Buscar por: Parte del nombre: ID   Código         Nombre                          Precio      Stock    Estado
+1    R-001           Filtro de aceite                12.50       20       OK
+
+--- INVENTARIO DE REPUESTOS ---
+1. Registrar repuesto
+2. Buscar por ID, código o nombre
+3. Registrar entrada de mercancía
+4. Listar repuestos
+5. Cambiar precio
+6. Eliminar repuesto
+0. Volver
+Opción: 1) ID  2) Código  3) Nombre parcial
+Buscar por: Código exacto: ID   Código         Nombre                          Precio      Stock    Estado
+2    R-002           Pastillas de freno              45.00       10       OK
+
+--- INVENTARIO DE REPUESTOS ---
+1. Registrar repuesto
+2. Buscar por ID, código o nombre
+3. Registrar entrada de mercancía
+4. Listar repuestos
+5. Cambiar precio
+6. Eliminar repuesto
+0. Volver
+Opción: ID   Código         Nombre                          Precio      Stock    Estado
+1    R-001           Filtro de aceite                12.50       20       OK
+2    R-002           Pastillas de freno              45.00       10       OK
+3    R-003           Bujia                           8.00        13       OK
+4    R-004           Correa                          30.00       6        OK
+5    R-005           Bateria                         90.00       4        OK
+
+--- INVENTARIO DE REPUESTOS ---
+1. Registrar repuesto
+2. Buscar por ID, código o nombre
+3. Registrar entrada de mercancía
+4. Listar repuestos
+5. Cambiar precio
+6. Eliminar repuesto
+0. Volver
+Opción: ID de repuesto a eliminar: ¿Confirma eliminar el repuesto R-004? (S/N): Repuesto R-004 eliminado.
+
+--- INVENTARIO DE REPUESTOS ---
+1. Registrar repuesto
+2. Buscar por ID, código o nombre
+3. Registrar entrada de mercancía
+4. Listar repuestos
+5. Cambiar precio
+6. Eliminar repuesto
+0. Volver
+Opción: 
+============================================
+   SISTEMA DE GESTIÓN DE TALLER MECÁNICO
+   Taller: Autoservicio El Lago
+============================================
+1. Gestión de vehículos
+2. Gestión de mecánicos
+3. Inventario de repuestos
+4. Órdenes de servicio
+5. Aporte adicional del compañero
+0. Salir
+Seleccione una opción: 
+--- ÓRDENES DE SERVICIO ---
+1. Abrir orden
+2. Agregar repuesto a orden
+3. Quitar repuesto de orden
+4. Cerrar orden
+5. Anular orden
+6. Ver detalle de orden
+7. Listar órdenes / historial
+0. Volver
+Opción: ID de vehículo: ID de mecánico: Descripción de la falla: Kilometraje de ingreso: ¿Confirma abrir una orden para AB123CD? (S/N): Orden #1 para AB123CD abierta correctamente.
+
+--- ÓRDENES DE SERVICIO ---
+1. Abrir orden
+2. Agregar repuesto a orden
+3. Quitar repuesto de orden
+4. Cerrar orden
+5. Anular orden
+6. Ver detalle de orden
+7. Listar órdenes / historial
+0. Volver
+Opción: ID de vehículo: ID de mecánico: Descripción de la falla: Kilometraje de ingreso: ERROR: El vehículo 'AB123CD' ya tiene la orden #1 ABIERTA.
+
+--- ÓRDENES DE SERVICIO ---
+1. Abrir orden
+2. Agregar repuesto a orden
+3. Quitar repuesto de orden
+4. Cerrar orden
+5. Anular orden
+6. Ver detalle de orden
+7. Listar órdenes / historial
+0. Volver
+Opción: ID de vehículo: ID de mecánico: Descripción de la falla: Kilometraje de ingreso: ERROR: El kilometraje de ingreso no puede ser menor al último registrado (80000).
+
+--- ÓRDENES DE SERVICIO ---
+1. Abrir orden
+2. Agregar repuesto a orden
+3. Quitar repuesto de orden
+4. Cerrar orden
+5. Anular orden
+6. Ver detalle de orden
+7. Listar órdenes / historial
+0. Volver
+Opción: ID de vehículo: ID de mecánico: ERROR: El vehículo o el mecánico indicado no existe.
+
+--- ÓRDENES DE SERVICIO ---
+1. Abrir orden
+2. Agregar repuesto a orden
+3. Quitar repuesto de orden
+4. Cerrar orden
+5. Anular orden
+6. Ver detalle de orden
+7. Listar órdenes / historial
+0. Volver
+Opción: ID de vehículo: ID de mecánico: Descripción de la falla: Kilometraje de ingreso: ¿Confirma abrir una orden para XY789ZA? (S/N): Orden #2 para XY789ZA abierta correctamente.
+
+--- ÓRDENES DE SERVICIO ---
+1. Abrir orden
+2. Agregar repuesto a orden
+3. Quitar repuesto de orden
+4. Cerrar orden
+5. Anular orden
+6. Ver detalle de orden
+7. Listar órdenes / historial
+0. Volver
+Opción: ID de vehículo: ID de mecánico: Descripción de la falla: Kilometraje de ingreso: ¿Confirma abrir una orden para KL456MN? (S/N): Orden #3 para KL456MN abierta correctamente.
+
+--- ÓRDENES DE SERVICIO ---
+1. Abrir orden
+2. Agregar repuesto a orden
+3. Quitar repuesto de orden
+4. Cerrar orden
+5. Anular orden
+6. Ver detalle de orden
+7. Listar órdenes / historial
+0. Volver
+Opción: ID de vehículo: ID de mecánico: Descripción de la falla: Kilometraje de ingreso: ERROR: El mecánico 'Carlos Mendoza' ya tiene 3 órdenes abiertas.
+
+--- ÓRDENES DE SERVICIO ---
+1. Abrir orden
+2. Agregar repuesto a orden
+3. Quitar repuesto de orden
+4. Cerrar orden
+5. Anular orden
+6. Ver detalle de orden
+7. Listar órdenes / historial
+0. Volver
+Opción: ID de vehículo: ID de mecánico: Descripción de la falla: Kilometraje de ingreso: ¿Confirma abrir una orden para PQ321RS? (S/N): Orden #4 para PQ321RS abierta correctamente.
+
+--- ÓRDENES DE SERVICIO ---
+1. Abrir orden
+2. Agregar repuesto a orden
+3. Quitar repuesto de orden
+4. Cerrar orden
+5. Anular orden
+6. Ver detalle de orden
+7. Listar órdenes / historial
+0. Volver
+Opción: ID de orden: ID de repuesto: Cantidad (> 0): Se agregaron 2 unidades de R-001 - Filtro de aceite a la orden #1. Stock restante: 18.
+
+--- ÓRDENES DE SERVICIO ---
+1. Abrir orden
+2. Agregar repuesto a orden
+3. Quitar repuesto de orden
+4. Cerrar orden
+5. Anular orden
+6. Ver detalle de orden
+7. Listar órdenes / historial
+0. Volver
+Opción: ID de orden: ID de repuesto: Cantidad (> 0): Se agregaron 4 unidades de R-003 - Bujia a la orden #1. Stock restante: 9.
+
+--- ÓRDENES DE SERVICIO ---
+1. Abrir orden
+2. Agregar repuesto a orden
+3. Quitar repuesto de orden
+4. Cerrar orden
+5. Anular orden
+6. Ver detalle de orden
+7. Listar órdenes / historial
+0. Volver
+Opción: ID de orden: ID de repuesto: Cantidad (> 0): Se agregaron 1 unidades de R-005 - Bateria a la orden #1. Stock restante: 3.
+
+--- ÓRDENES DE SERVICIO ---
+1. Abrir orden
+2. Agregar repuesto a orden
+3. Quitar repuesto de orden
+4. Cerrar orden
+5. Anular orden
+6. Ver detalle de orden
+7. Listar órdenes / historial
+0. Volver
+Opción: ID de orden: ID de repuesto: Cantidad (> 0): ERROR: Stock insuficiente de 'Bateria'. Disponible: 3, solicitado: 100.
+
+--- ÓRDENES DE SERVICIO ---
+1. Abrir orden
+2. Agregar repuesto a orden
+3. Quitar repuesto de orden
+4. Cerrar orden
+5. Anular orden
+6. Ver detalle de orden
+7. Listar órdenes / historial
+0. Volver
+Opción: ID de orden: ID de repuesto: Cantidad (> 0): Se agregaron 1 unidades de R-001 - Filtro de aceite a la orden #1. Stock restante: 17.
+
+--- ÓRDENES DE SERVICIO ---
+1. Abrir orden
+2. Agregar repuesto a orden
+3. Quitar repuesto de orden
+4. Cerrar orden
+5. Anular orden
+6. Ver detalle de orden
+7. Listar órdenes / historial
+0. Volver
+Opción: ID de orden: ID de repuesto: Cantidad (> 0): ERROR: No se pudo agregar el repuesto; compruebe los IDs, la cantidad y la memoria disponible.
+
+--- ÓRDENES DE SERVICIO ---
+1. Abrir orden
+2. Agregar repuesto a orden
+3. Quitar repuesto de orden
+4. Cerrar orden
+5. Anular orden
+6. Ver detalle de orden
+7. Listar órdenes / historial
+0. Volver
+Opción: ID de vehículo: ID de mecánico: Descripción de la falla: Kilometraje de ingreso: ¿Confirma abrir una orden para TU654VW? (S/N): Orden #5 para TU654VW abierta correctamente.
+
+--- ÓRDENES DE SERVICIO ---
+1. Abrir orden
+2. Agregar repuesto a orden
+3. Quitar repuesto de orden
+4. Cerrar orden
+5. Anular orden
+6. Ver detalle de orden
+7. Listar órdenes / historial
+0. Volver
+Opción: ID de orden: 
+================ ORDEN DE SERVICIO #1 ================
+Estado: ABIERTA | Apertura: 2026-10-22
+Vehículo: AB123CD - Toyota Corolla (46000 km)
+Dueño: Maria Perez
+Mecánico: Carlos Mendoza (MOTOR)
+Falla: Ruido en el motor
+Código         Repuesto                          Cant.    P. unit.       Total
+R-001           Filtro de aceite                      3       12.50       37.50
+R-003           Bujia                                 4        8.00       32.00
+R-005           Bateria                               1       90.00       90.00
+Repuestos:   159.50
+Mano de obra: 0.00
+TOTAL:        159.50
+
+--- ÓRDENES DE SERVICIO ---
+1. Abrir orden
+2. Agregar repuesto a orden
+3. Quitar repuesto de orden
+4. Cerrar orden
+5. Anular orden
+6. Ver detalle de orden
+7. Listar órdenes / historial
+0. Volver
+Opción: 
+============================================
+   SISTEMA DE GESTIÓN DE TALLER MECÁNICO
+   Taller: Autoservicio El Lago
+============================================
+1. Gestión de vehículos
+2. Gestión de mecánicos
+3. Inventario de repuestos
+4. Órdenes de servicio
+5. Aporte adicional del compañero
+0. Salir
+Seleccione una opción: 
+--- INVENTARIO DE REPUESTOS ---
+1. Registrar repuesto
+2. Buscar por ID, código o nombre
+3. Registrar entrada de mercancía
+4. Listar repuestos
+5. Cambiar precio
+6. Eliminar repuesto
+0. Volver
+Opción: ID de repuesto: Nuevo precio (> 0): Precio de R-001 - Filtro de aceite actualizado a 15.00.
+
+--- INVENTARIO DE REPUESTOS ---
+1. Registrar repuesto
+2. Buscar por ID, código o nombre
+3. Registrar entrada de mercancía
+4. Listar repuestos
+5. Cambiar precio
+6. Eliminar repuesto
+0. Volver
+Opción: 
+============================================
+   SISTEMA DE GESTIÓN DE TALLER MECÁNICO
+   Taller: Autoservicio El Lago
+============================================
+1. Gestión de vehículos
+2. Gestión de mecánicos
+3. Inventario de repuestos
+4. Órdenes de servicio
+5. Aporte adicional del compañero
+0. Salir
+Seleccione una opción: 
+--- ÓRDENES DE SERVICIO ---
+1. Abrir orden
+2. Agregar repuesto a orden
+3. Quitar repuesto de orden
+4. Cerrar orden
+5. Anular orden
+6. Ver detalle de orden
+7. Listar órdenes / historial
+0. Volver
+Opción: ID de orden: ID de repuesto: Cantidad (> 0): Se agregaron 1 unidades de R-001 - Filtro de aceite a la orden #2. Stock restante: 16.
+
+--- ÓRDENES DE SERVICIO ---
+1. Abrir orden
+2. Agregar repuesto a orden
+3. Quitar repuesto de orden
+4. Cerrar orden
+5. Anular orden
+6. Ver detalle de orden
+7. Listar órdenes / historial
+0. Volver
+Opción: ID de orden: ID de repuesto: Cantidad (> 0): Se agregaron 2 unidades de R-002 - Pastillas de freno a la orden #2. Stock restante: 8.
+
+--- ÓRDENES DE SERVICIO ---
+1. Abrir orden
+2. Agregar repuesto a orden
+3. Quitar repuesto de orden
+4. Cerrar orden
+5. Anular orden
+6. Ver detalle de orden
+7. Listar órdenes / historial
+0. Volver
+Opción: ID de orden: 
+================ ORDEN DE SERVICIO #2 ================
+Estado: ABIERTA | Apertura: 2026-10-22
+Vehículo: XY789ZA - Chevrolet Aveo (80500 km)
+Dueño: Jose Gomez
+Mecánico: Carlos Mendoza (MOTOR)
+Falla: Frenos chirrian
+Código         Repuesto                          Cant.    P. unit.       Total
+R-001           Filtro de aceite                      1       15.00       15.00
+R-002           Pastillas de freno                    2       45.00       90.00
+Repuestos:   105.00
+Mano de obra: 0.00
+TOTAL:        105.00
+
+--- ÓRDENES DE SERVICIO ---
+1. Abrir orden
+2. Agregar repuesto a orden
+3. Quitar repuesto de orden
+4. Cerrar orden
+5. Anular orden
+6. Ver detalle de orden
+7. Listar órdenes / historial
+0. Volver
+Opción: ID de orden: 
+================ ORDEN DE SERVICIO #1 ================
+Estado: ABIERTA | Apertura: 2026-10-22
+Vehículo: AB123CD - Toyota Corolla (46000 km)
+Dueño: Maria Perez
+Mecánico: Carlos Mendoza (MOTOR)
+Falla: Ruido en el motor
+Código         Repuesto                          Cant.    P. unit.       Total
+R-001           Filtro de aceite                      3       12.50       37.50
+R-003           Bujia                                 4        8.00       32.00
+R-005           Bateria                               1       90.00       90.00
+Repuestos:   159.50
+Mano de obra: 0.00
+TOTAL:        159.50
+
+--- ÓRDENES DE SERVICIO ---
+1. Abrir orden
+2. Agregar repuesto a orden
+3. Quitar repuesto de orden
+4. Cerrar orden
+5. Anular orden
+6. Ver detalle de orden
+7. Listar órdenes / historial
+0. Volver
+Opción: ID de orden: ID de repuesto: Línea completa de R-005 - Bateria retirada de la orden #1; unidades devueltas al inventario.
+
+--- ÓRDENES DE SERVICIO ---
+1. Abrir orden
+2. Agregar repuesto a orden
+3. Quitar repuesto de orden
+4. Cerrar orden
+5. Anular orden
+6. Ver detalle de orden
+7. Listar órdenes / historial
+0. Volver
+Opción: ID de orden: ID de repuesto: ERROR: No se pudo quitar esa línea (verifique los IDs y el estado).
+
+--- ÓRDENES DE SERVICIO ---
+1. Abrir orden
+2. Agregar repuesto a orden
+3. Quitar repuesto de orden
+4. Cerrar orden
+5. Anular orden
+6. Ver detalle de orden
+7. Listar órdenes / historial
+0. Volver
+Opción: ID de orden a cerrar: Monto de mano de obra (>= 0): ERROR: La orden debe tener repuestos o mano de obra mayor que cero.
+
+--- ÓRDENES DE SERVICIO ---
+1. Abrir orden
+2. Agregar repuesto a orden
+3. Quitar repuesto de orden
+4. Cerrar orden
+5. Anular orden
+6. Ver detalle de orden
+7. Listar órdenes / historial
+0. Volver
+Opción: ID de orden a cerrar: Monto de mano de obra (>= 0): ¿Confirma cerrar la orden #1? (S/N): Orden #1 cerrada.
+
+================ ORDEN DE SERVICIO #1 ================
+Estado: CERRADA | Apertura: 2026-10-22 | Cierre: 2026-10-22
+Vehículo: AB123CD - Toyota Corolla (46000 km)
+Dueño: Maria Perez
+Mecánico: Carlos Mendoza (MOTOR)
+Falla: Ruido en el motor
+Código         Repuesto                          Cant.    P. unit.       Total
+R-001           Filtro de aceite                      3       12.50       37.50
+R-003           Bujia                                 4        8.00       32.00
+Repuestos:   69.50
+Mano de obra: 50.00
+TOTAL:        119.50
+
+--- ÓRDENES DE SERVICIO ---
+1. Abrir orden
+2. Agregar repuesto a orden
+3. Quitar repuesto de orden
+4. Cerrar orden
+5. Anular orden
+6. Ver detalle de orden
+7. Listar órdenes / historial
+0. Volver
+Opción: ID de orden: ID de repuesto: Cantidad (> 0): ERROR: La orden #1 está CERRADA y no puede modificarse.
+
+--- ÓRDENES DE SERVICIO ---
+1. Abrir orden
+2. Agregar repuesto a orden
+3. Quitar repuesto de orden
+4. Cerrar orden
+5. Anular orden
+6. Ver detalle de orden
+7. Listar órdenes / historial
+0. Volver
+Opción: ID de orden a anular: ¿Confirma anular la orden #3? (S/N): Anulación cancelada.
+
+--- ÓRDENES DE SERVICIO ---
+1. Abrir orden
+2. Agregar repuesto a orden
+3. Quitar repuesto de orden
+4. Cerrar orden
+5. Anular orden
+6. Ver detalle de orden
+7. Listar órdenes / historial
+0. Volver
+Opción: ID de orden a anular: ¿Confirma anular la orden #2? (S/N): Orden #2 anulada. Las unidades de sus repuestos fueron devueltas.
+
+--- ÓRDENES DE SERVICIO ---
+1. Abrir orden
+2. Agregar repuesto a orden
+3. Quitar repuesto de orden
+4. Cerrar orden
+5. Anular orden
+6. Ver detalle de orden
+7. Listar órdenes / historial
+0. Volver
+Opción: ID de orden a anular: ¿Confirma anular la orden #2? (S/N): ERROR: La orden #2 ya está ANULADA o no se pudo revertir el inventario.
+
+--- ÓRDENES DE SERVICIO ---
+1. Abrir orden
+2. Agregar repuesto a orden
+3. Quitar repuesto de orden
+4. Cerrar orden
+5. Anular orden
+6. Ver detalle de orden
+7. Listar órdenes / historial
+0. Volver
+Opción: ID de vehículo: ID de mecánico: Descripción de la falla: Kilometraje de ingreso: ¿Confirma abrir una orden para XY789ZA? (S/N): Orden #6 para XY789ZA abierta correctamente.
+
+--- ÓRDENES DE SERVICIO ---
+1. Abrir orden
+2. Agregar repuesto a orden
+3. Quitar repuesto de orden
+4. Cerrar orden
+5. Anular orden
+6. Ver detalle de orden
+7. Listar órdenes / historial
+0. Volver
+Opción: 1) Todas  2) ABIERTAS  3) CERRADAS  4) ANULADAS
+5) Historial de un vehículo
+Filtro: Orden   Estado        Apertura    Vehículo   Mecánico               Total
+1       CERRADA       2026-10-22  AB123CD     Carlos Mendoza          119.50
+2       ANULADA       2026-10-22  XY789ZA     Carlos Mendoza          105.00
+3       ABIERTA       2026-10-22  KL456MN     Carlos Mendoza          0.00
+4       ABIERTA       2026-10-22  PQ321RS     Pedro Salas             0.00
+5       ABIERTA       2026-10-22  TU654VW     Pedro Salas             0.00
+6       ABIERTA       2026-10-22  XY789ZA     Carlos Mendoza          0.00
+
+--- ÓRDENES DE SERVICIO ---
+1. Abrir orden
+2. Agregar repuesto a orden
+3. Quitar repuesto de orden
+4. Cerrar orden
+5. Anular orden
+6. Ver detalle de orden
+7. Listar órdenes / historial
+0. Volver
+Opción: 1) Todas  2) ABIERTAS  3) CERRADAS  4) ANULADAS
+5) Historial de un vehículo
+Filtro: Orden   Estado        Apertura    Vehículo   Mecánico               Total
+3       ABIERTA       2026-10-22  KL456MN     Carlos Mendoza          0.00
+4       ABIERTA       2026-10-22  PQ321RS     Pedro Salas             0.00
+5       ABIERTA       2026-10-22  TU654VW     Pedro Salas             0.00
+6       ABIERTA       2026-10-22  XY789ZA     Carlos Mendoza          0.00
+
+--- ÓRDENES DE SERVICIO ---
+1. Abrir orden
+2. Agregar repuesto a orden
+3. Quitar repuesto de orden
+4. Cerrar orden
+5. Anular orden
+6. Ver detalle de orden
+7. Listar órdenes / historial
+0. Volver
+Opción: 1) Todas  2) ABIERTAS  3) CERRADAS  4) ANULADAS
+5) Historial de un vehículo
+Filtro: Orden   Estado        Apertura    Vehículo   Mecánico               Total
+1       CERRADA       2026-10-22  AB123CD     Carlos Mendoza          119.50
+
+--- ÓRDENES DE SERVICIO ---
+1. Abrir orden
+2. Agregar repuesto a orden
+3. Quitar repuesto de orden
+4. Cerrar orden
+5. Anular orden
+6. Ver detalle de orden
+7. Listar órdenes / historial
+0. Volver
+Opción: 1) Todas  2) ABIERTAS  3) CERRADAS  4) ANULADAS
+5) Historial de un vehículo
+Filtro: Orden   Estado        Apertura    Vehículo   Mecánico               Total
+2       ANULADA       2026-10-22  XY789ZA     Carlos Mendoza          105.00
+
+--- ÓRDENES DE SERVICIO ---
+1. Abrir orden
+2. Agregar repuesto a orden
+3. Quitar repuesto de orden
+4. Cerrar orden
+5. Anular orden
+6. Ver detalle de orden
+7. Listar órdenes / historial
+0. Volver
+Opción: 1) Todas  2) ABIERTAS  3) CERRADAS  4) ANULADAS
+5) Historial de un vehículo
+Filtro: ID de vehículo: Orden   Estado        Apertura    Vehículo   Mecánico               Total
+1       CERRADA       2026-10-22  AB123CD     Carlos Mendoza          119.50
+
+--- ÓRDENES DE SERVICIO ---
+1. Abrir orden
+2. Agregar repuesto a orden
+3. Quitar repuesto de orden
+4. Cerrar orden
+5. Anular orden
+6. Ver detalle de orden
+7. Listar órdenes / historial
+0. Volver
+Opción: ID de orden: No se encontró la orden solicitada.
+
+--- ÓRDENES DE SERVICIO ---
+1. Abrir orden
+2. Agregar repuesto a orden
+3. Quitar repuesto de orden
+4. Cerrar orden
+5. Anular orden
+6. Ver detalle de orden
+7. Listar órdenes / historial
+0. Volver
+Opción: 
+============================================
+   SISTEMA DE GESTIÓN DE TALLER MECÁNICO
+   Taller: Autoservicio El Lago
+============================================
+1. Gestión de vehículos
+2. Gestión de mecánicos
+3. Inventario de repuestos
+4. Órdenes de servicio
+5. Aporte adicional del compañero
+0. Salir
+Seleccione una opción: 
+--- GESTIÓN DE VEHÍCULOS ---
+1. Registrar
+2. Buscar
+3. Actualizar
+4. Eliminar
+5. Listar
+0. Volver
+Opción: ID de vehículo a eliminar: ¿Confirma eliminar el vehículo AB123CD? (S/N): ERROR: El vehículo 'AB123CD' tiene 1 órdenes registradas y no puede eliminarse.
+
+--- GESTIÓN DE VEHÍCULOS ---
+1. Registrar
+2. Buscar
+3. Actualizar
+4. Eliminar
+5. Listar
+0. Volver
+Opción: 
+============================================
+   SISTEMA DE GESTIÓN DE TALLER MECÁNICO
+   Taller: Autoservicio El Lago
+============================================
+1. Gestión de vehículos
+2. Gestión de mecánicos
+3. Inventario de repuestos
+4. Órdenes de servicio
+5. Aporte adicional del compañero
+0. Salir
+Seleccione una opción: 
+--- INVENTARIO DE REPUESTOS ---
+1. Registrar repuesto
+2. Buscar por ID, código o nombre
+3. Registrar entrada de mercancía
+4. Listar repuestos
+5. Cambiar precio
+6. Eliminar repuesto
+0. Volver
+Opción: ID de repuesto a eliminar: ¿Confirma eliminar el repuesto R-001? (S/N): ERROR: El repuesto R-001 aparece en el detalle de una orden y no puede eliminarse.
+
+--- INVENTARIO DE REPUESTOS ---
+1. Registrar repuesto
+2. Buscar por ID, código o nombre
+3. Registrar entrada de mercancía
+4. Listar repuestos
+5. Cambiar precio
+6. Eliminar repuesto
+0. Volver
+Opción: ID   Código         Nombre                          Precio      Stock    Estado
+1    R-001           Filtro de aceite                15.00       17       OK
+2    R-002           Pastillas de freno              45.00       10       OK
+3    R-003           Bujia                           8.00        9        OK
+5    R-005           Bateria                         90.00       4        OK
+
+--- INVENTARIO DE REPUESTOS ---
+1. Registrar repuesto
+2. Buscar por ID, código o nombre
+3. Registrar entrada de mercancía
+4. Listar repuestos
+5. Cambiar precio
+6. Eliminar repuesto
+0. Volver
+Opción: 
+============================================
+   SISTEMA DE GESTIÓN DE TALLER MECÁNICO
+   Taller: Autoservicio El Lago
+============================================
+1. Gestión de vehículos
+2. Gestión de mecánicos
+3. Inventario de repuestos
+4. Órdenes de servicio
+5. Aporte adicional del compañero
+0. Salir
+Seleccione una opción: 
+--- INVENTARIO DE REPUESTOS ---
+1. Registrar repuesto
+2. Buscar por ID, código o nombre
+3. Registrar entrada de mercancía
+4. Listar repuestos
+5. Cambiar precio
+6. Eliminar repuesto
+0. Volver
+Opción: ID   Código         Nombre                          Precio      Stock    Estado
+1    R-001           Filtro de aceite                15.00       17       OK
+2    R-002           Pastillas de freno              45.00       10       OK
+3    R-003           Bujia                           8.00        9        OK
+5    R-005           Bateria                         90.00       4        OK
+
+--- INVENTARIO DE REPUESTOS ---
+1. Registrar repuesto
+2. Buscar por ID, código o nombre
+3. Registrar entrada de mercancía
+4. Listar repuestos
+5. Cambiar precio
+6. Eliminar repuesto
+0. Volver
+Opción: 
+============================================
+   SISTEMA DE GESTIÓN DE TALLER MECÁNICO
+   Taller: Autoservicio El Lago
+============================================
+1. Gestión de vehículos
+2. Gestión de mecánicos
+3. Inventario de repuestos
+4. Órdenes de servicio
+5. Aporte adicional del compañero
+0. Salir
+Seleccione una opción: 
+--- GESTIÓN DE MECÁNICOS ---
+1. Registrar mecánico
+2. Buscar por ID
+3. Listar mecánicos
+0. Volver
+Opción: ID   Nombre                  Cédula           Especialidad    Órdenes abiertas
+1    Carlos Mendoza          V-10000001        MOTOR           2
+2    Pedro Salas             V-10000002        FRENOS          2
+
+--- GESTIÓN DE MECÁNICOS ---
+1. Registrar mecánico
+2. Buscar por ID
+3. Listar mecánicos
+0. Volver
+Opción: 
+============================================
+   SISTEMA DE GESTIÓN DE TALLER MECÁNICO
+   Taller: Autoservicio El Lago
+============================================
+1. Gestión de vehículos
+2. Gestión de mecánicos
+3. Inventario de repuestos
+4. Órdenes de servicio
+5. Aporte adicional del compañero
+0. Salir
+Seleccione una opción: 
+--- GESTIÓN DE VEHÍCULOS ---
+1. Registrar
+2. Buscar
+3. Actualizar
+4. Eliminar
+5. Listar
+0. Volver
+Opción: ID   Placa     Vehículo                Año   Km          Propietario
+1    AB123CD   Toyota Corolla           2018   46000       Maria Perez
+2    XY789ZA   Chevrolet Aveo           2016   80500       Jose Gomez
+3    KL456MN   Ford Fiesta              2012   120500      Luis Rojas
+4    PQ321RS   Honda Civic              2020   15200       Ana Diaz
+5    TU654VW   Hyundai Accent           2019   30200       Maria Lopez
+Total de vehículos: 5
+
+--- GESTIÓN DE VEHÍCULOS ---
+1. Registrar
+2. Buscar
+3. Actualizar
+4. Eliminar
+5. Listar
+0. Volver
+Opción: 
+============================================
+   SISTEMA DE GESTIÓN DE TALLER MECÁNICO
+   Taller: Autoservicio El Lago
+============================================
+1. Gestión de vehículos
+2. Gestión de mecánicos
+3. Inventario de repuestos
+4. Órdenes de servicio
+5. Aporte adicional del compañero
+0. Salir
+Seleccione una opción: 
+Este espacio queda reservado para el módulo adicional de tu compañero.
+Puede implementar aquí sus funciones y reemplazar este mensaje.
+
+============================================
+   SISTEMA DE GESTIÓN DE TALLER MECÁNICO
+   Taller: Autoservicio El Lago
+============================================
+1. Gestión de vehículos
+2. Gestión de mecánicos
+3. Inventario de repuestos
+4. Órdenes de servicio
+5. Aporte adicional del compañero
+0. Salir
+Seleccione una opción: ¿Confirma salir del programa (los datos en memoria se perderán)? (S/N): 
+============================================
+   SISTEMA DE GESTIÓN DE TALLER MECÁNICO
+   Taller: Autoservicio El Lago
+============================================
+1. Gestión de vehículos
+2. Gestión de mecánicos
+3. Inventario de repuestos
+4. Órdenes de servicio
+5. Aporte adicional del compañero
+0. Salir
+Seleccione una opción: ¿Confirma salir del programa (los datos en memoria se perderán)? (S/N): Memoria liberada. Hasta luego.
