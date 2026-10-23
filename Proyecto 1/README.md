@@ -6,8 +6,8 @@ Programa de consola en C++ para administrar un taller mecánico: vehículos de c
 
 | Nombre | Cédula | Aporte |
 |--------|--------|--------|
-| Andrés Carmenates | 32.175.642 | Lógica, capa de presentación, pruebas |
-| Rafael Baptista | 33.105.275 | Módulo adicional (`menuAporteCompanero`) |
+| Andrés Carmenates | 32.175.642 |
+| Rafael Baptista | 33.105.275 |
 
 ## Estructura del repositorio
 
