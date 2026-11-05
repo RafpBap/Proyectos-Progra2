@@ -1,0 +1,6 @@
+1 crear un programa que ordene una pila de nodos  desordenados de mayor(fondo) a menor(tope), de tal manera que solo se utilicen pilas y que en ningun momento del algoritmo exista un nodo de mayor valor encima de uno menor.
+
+2. crear un programa que procese los caracteres de un string similar a "4+5=1" y del resultado de las operaciones los string tiene maximo 5 operaciones entre suma y resta
+ejemplo de strings:
+"6+8-4"
+"2+5+5+65-1"
