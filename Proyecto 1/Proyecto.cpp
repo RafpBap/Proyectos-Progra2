@@ -17,14 +17,25 @@
 
 using namespace std;
 
-struct Taller {
+
+class Taller {
+    private:
     char nombre[100];
     char rif[20];
     char direccion[200];
     char telefono[20];
+
+    public:
+    Taller() {
+        nombre[0] = '\0';
+        rif[0] = '\0';
+        direccion[0] = '\0';
+        telefono[0] = '\0';
+    }
 };
 
-struct Vehiculo {
+class Vehiculo {
+    private:
     int id;
     char placa[10];
     char marca[50];
@@ -35,17 +46,52 @@ struct Vehiculo {
     char cedulaPropietario[20];
     char telefonoPropietario[20];
     char fechaRegistro[11];
+
+    public:
+    int getId() const {
+        return id;
+    }
+    const char* getPlaca() const {
+        return placa;
+    }
+    /*
+     * PASO ACTUAL: los getters getId() y getPlaca() ya estan creados.
+     * Ahora adapta las dos busquedas indicadas mas abajo para que los usen.
+     */
+    Vehiculo() {
+        id = 0;
+        placa[0] = '\0';
+        marca[0] = '\0';
+        modelo[0] = '\0';
+        anio = 0;
+        kilometraje = 0;
+        nombrePropietario[0] = '\0';
+        cedulaPropietario[0] = '\0';
+        telefonoPropietario[0] = '\0';
+        fechaRegistro[0] = '\0';
+    }
 };
 
-struct Mecanico {
+class Mecanico {
+    private:
     int id;
     char nombre[100];
     char cedula[20];
     char especialidad[20];
     char fechaIngreso[11];
+
+    public:
+    Mecanico() {
+        id = 0;
+        nombre[0] = '\0';
+        cedula[0] = '\0';
+        especialidad[0] = '\0';
+        fechaIngreso[0] = '\0';
+    }
 };
 
-struct Repuesto {
+class Repuesto {
+    private:
     int id;
     char codigo[20];
     char nombre[100];
@@ -54,15 +100,35 @@ struct Repuesto {
     int stock;
     int stockMinimo;
     char fechaRegistro[11];
+    public:
+    Repuesto() {
+        id = 0;
+        codigo[0] = '\0';
+        nombre[0] = '\0';
+        marca[0] = '\0';
+        precio = 0.0f;
+        stock = 0;
+        stockMinimo = 0;
+        fechaRegistro[0] = '\0';
+    }
 };
 
-struct DetalleOrden {
+class DetalleOrden {
+    private:
     int idRepuesto;
     int cantidad;
     float precioUnitario;
+
+    public:
+    DetalleOrden() {
+        idRepuesto = 0;
+        cantidad = 0;
+        precioUnitario = 0.0f;
+    }
 };
 
-struct OrdenServicio {
+class OrdenServicio {
+    private:
     int id;
     int idVehiculo;
     int idMecanico;
@@ -75,9 +141,26 @@ struct OrdenServicio {
     DetalleOrden* detalles;
     int numDetalles;
     int capacidadDetalles;
+
+    public:
+    OrdenServicio() {
+        id = 0;
+        idVehiculo = 0;
+        idMecanico = 0;
+        fechaApertura[0] = '\0';
+        fechaCierre[0] = '\0';
+        estado[0] = '\0';
+        descripcionFalla[0] = '\0';
+        kilometrajeIngreso = 0;
+        manoObra = 0.0f;
+        detalles = nullptr;
+        numDetalles = 0;
+        capacidadDetalles = 0;
+    }
 };
 
-struct SistemaTaller {
+class SistemaTaller {
+    private:
     Taller taller;
     Vehiculo* vehiculos;
     int numVehiculos;
@@ -95,6 +178,26 @@ struct SistemaTaller {
     int siguienteIdMecanico;
     int siguienteIdRepuesto;
     int siguienteIdOrden;
+
+    public:
+    SistemaTaller() {
+        vehiculos = nullptr;
+        numVehiculos = 0;
+        capacidadVehiculos = 0;
+        mecanicos = nullptr;
+        numMecanicos = 0;
+        capacidadMecanicos = 0;
+        repuestos = nullptr;
+        numRepuestos = 0;
+        capacidadRepuestos = 0;
+        ordenes = nullptr;
+        numOrdenes = 0;
+        capacidadOrdenes = 0;
+        siguienteIdVehiculo = 1;
+        siguienteIdMecanico = 1;
+        siguienteIdRepuesto = 1;
+        siguienteIdOrden = 1;
+    }
 };
 
 enum Resultado {
@@ -372,7 +475,7 @@ Vehiculo* buscarVehiculoPorID(SistemaTaller* s, int id) {
         return nullptr;
     }
     for (int i = 0; i < s->numVehiculos; ++i) {
-        if (s->vehiculos[i].id == id) {
+        if (s->vehiculos[i].getId() == id) {
             return &s->vehiculos[i];
         }
     }
@@ -384,7 +487,7 @@ Vehiculo* buscarVehiculoPorPlaca(SistemaTaller* s, const char* placa) {
         return nullptr;
     }
     for (int i = 0; i < s->numVehiculos; ++i) {
-        if (strcmp(s->vehiculos[i].placa, placa) == 0) {
+        if (strcmp(s->vehiculos[i].getPlaca(), placa) == 0) {
             return &s->vehiculos[i];
         }
     }
@@ -518,7 +621,7 @@ Mecanico* buscarMecanicoPorID(SistemaTaller* s, int id) {
         return nullptr;
     }
     for (int i = 0; i < s->numMecanicos; ++i) {
-        if (s->mecanicos[i].id == id) {
+        if (s->mecanicos[i].getId() == id) {
             return &s->mecanicos[i];
         }
     }
@@ -530,7 +633,7 @@ Mecanico* buscarMecanicoPorCedula(SistemaTaller* s, const char* cedula) {
         return nullptr;
     }
     for (int i = 0; i < s->numMecanicos; ++i) {
-        if (strcmp(s->mecanicos[i].cedula, cedula) == 0) {
+        if (strcmp(s->mecanicos[i].getCedula(), cedula) == 0) {
             return &s->mecanicos[i];
         }
     }
@@ -600,7 +703,7 @@ Repuesto* buscarRepuestoPorID(SistemaTaller* s, int id) {
         return nullptr;
     }
     for (int i = 0; i < s->numRepuestos; ++i) {
-        if (s->repuestos[i].id == id) {
+        if (s->repuestos[i].getId() == id) {
             return &s->repuestos[i];
         }
     }
@@ -612,7 +715,7 @@ Repuesto* buscarRepuestoPorCodigo(SistemaTaller* s, const char* codigo) {
         return nullptr;
     }
     for (int i = 0; i < s->numRepuestos; ++i) {
-        if (strcmp(s->repuestos[i].codigo, codigo) == 0) {
+        if (strcmp(s->repuestos[i].getCodigo(), codigo) == 0) {
             return &s->repuestos[i];
         }
     }
@@ -730,7 +833,7 @@ Resultado eliminarRepuesto(SistemaTaller* s, int id) {
     }
     int posicion = -1;
     for (int i = 0; i < s->numRepuestos; ++i) {
-        if (s->repuestos[i].id == id) {
+        if (s->repuestos[i].getId() == id) {
             posicion = i;
             break;
         }
@@ -740,7 +843,7 @@ Resultado eliminarRepuesto(SistemaTaller* s, int id) {
     }
     for (int i = 0; i < s->numOrdenes; ++i) {
         for (int j = 0; j < s->ordenes[i].numDetalles; ++j) {
-            if (s->ordenes[i].detalles[j].idRepuesto == id) {
+            if (s->ordenes[i].detalles[j].getIdRepuesto() == id) {
                 return TIENE_REFERENCIAS;
             }
         }
