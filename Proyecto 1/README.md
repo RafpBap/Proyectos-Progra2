@@ -29,6 +29,8 @@ g++ -std=c++11 -Wall -Wextra -finput-charset=UTF-8 -fexec-charset=CP1252 "Proyec
 & ".\Proyecto 1\proyecto.exe"
 ```
 
+El sistema carga automáticamente `taller.bin` al iniciar y guarda los datos al salir. El archivo se crea en el directorio desde donde se ejecuta el programa. La persistencia serializa los campos de cada registro y los detalles de las órdenes; no escribe directamente los objetos ni sus punteros. Si el archivo está dañado o tiene una versión incompatible, el programa muestra un error y no lo sobrescribe.
+
 Para reproducir las pruebas:
 
 ```bash
@@ -205,6 +207,6 @@ const char* estados[] = {"", "", "ABIERTA", "CERRADA", "ANULADA"};
 
 ## Limitaciones conocidas
 
-- Los datos viven solo en memoria y se pierden al salir (el programa lo advierte).
+- `taller.bin` usa un formato binario local y no está pensado para intercambiar datos entre arquitecturas o compiladores distintos.
 - `confirmar` acepta `SÍ` con tilde solo si se escribe en mayúscula exacta; `S`, `SI`, `N` y `NO` funcionan en cualquier caso.
 - Los montos usan `float`, suficiente para el proyecto, aunque un sistema real usaría enteros en centavos o `decimal`.
