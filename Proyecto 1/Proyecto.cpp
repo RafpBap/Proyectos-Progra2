@@ -1,9 +1,12 @@
 #include <cctype>
+#include <cerrno>
 #include <climits>
 #include <clocale>
 #include <cmath>
+#include <cstdint>
 #include <cstring>
 #include <ctime>
+#include <fstream>
 #include <iomanip>
 #include <iostream>
 #include <new>
@@ -728,7 +731,7 @@ bool eliminarVehiculo(SistemaTaller* s, int id) {
     }
     int posicion = -1;
     for (int i = 0; i < s->numVehiculos; ++i) {
-        if (s->vehiculos[i].id == id) {
+        if (s->vehiculos[i].getId() == id) {
             posicion = i;
             break;
         }
@@ -737,7 +740,7 @@ bool eliminarVehiculo(SistemaTaller* s, int id) {
         return false;
     }
     for (int i = 0; i < s->numOrdenes; ++i) {
-        if (s->ordenes[i].idVehiculo == id) {
+        if (s->ordenes[i].getIdVehiculo() == id) {
             return false;
         }
     }
@@ -1250,7 +1253,7 @@ OrdenServicio** listarOrdenesPorVehiculo(SistemaTaller* s, int idVehiculo,
         return nullptr;
     }
     for (int i = 0; i < s->numOrdenes; ++i) {
-        if (s->ordenes[i].idVehiculo == idVehiculo) {
+        if (s->ordenes[i].getIdVehiculo() == idVehiculo) {
             ++(*cantidad);
         }
     }
@@ -1263,7 +1266,7 @@ OrdenServicio** listarOrdenesPorVehiculo(SistemaTaller* s, int idVehiculo,
     }
     int posicion = 0;
     for (int i = 0; i < s->numOrdenes; ++i) {
-        if (s->ordenes[i].idVehiculo == idVehiculo) {
+        if (s->ordenes[i].getIdVehiculo() == idVehiculo) {
             resultado[posicion++] = &s->ordenes[i];
         }
     }
@@ -1396,13 +1399,13 @@ void mostrarVehiculo(Vehiculo* vehiculo) {
         cout << "No se encontró el vehículo solicitado.\n";
         return;
     }
-    cout << "Vehículo #" << vehiculo->id << " | " << vehiculo->placa << " | "
-         << vehiculo->marca << " " << vehiculo->modelo << " | Año "
-         << vehiculo->anio << " | " << vehiculo->kilometraje << " km\n"
-         << "  Propietario: " << vehiculo->nombrePropietario
-         << " | Cédula/RIF: " << vehiculo->cedulaPropietario
-         << " | Teléfono: " << vehiculo->telefonoPropietario
-         << " | Registro: " << vehiculo->fechaRegistro << '\n';
+    cout << "Vehículo #" << vehiculo->getId() << " | " << vehiculo->getPlaca() << " | "
+         << vehiculo->getMarca() << " " << vehiculo->getModelo() << " | Año "
+         << vehiculo->getAnio() << " | " << vehiculo->getKilometraje() << " km\n"
+         << "  Propietario: " << vehiculo->getNombrePropietario()
+         << " | Cédula/RIF: " << vehiculo->getCedulaPropietario()
+         << " | Teléfono: " << vehiculo->getTelefonoPropietario()
+         << " | Registro: " << vehiculo->getFechaRegistro() << '\n';
 }
 
 void mostrarListaVehiculos(Vehiculo** vehiculos, int cantidad) {
@@ -1414,47 +1417,62 @@ void mostrarListaVehiculos(Vehiculo** vehiculos, int cantidad) {
          << setw(25) << "Vehículo" << setw(7) << "Año"
          << setw(12) << "Km" << "Propietario\n";
     for (int i = 0; i < cantidad; ++i) {
-        string nombre = string(vehiculos[i]->marca) + " " + vehiculos[i]->modelo;
-        cout << left << setw(5) << vehiculos[i]->id << setw(10)
-             << vehiculos[i]->placa << setw(25) << nombre << setw(7)
-             << vehiculos[i]->anio << setw(12) << vehiculos[i]->kilometraje
-             << vehiculos[i]->nombrePropietario << '\n';
+        string nombre = string(vehiculos[i]->getMarca()) + " " + vehiculos[i]->getModelo();
+        cout << left << setw(5) << vehiculos[i]->getId() << setw(10)
+             << vehiculos[i]->getPlaca() << setw(25) << nombre << setw(7)
+             << vehiculos[i]->getAnio() << setw(12) << vehiculos[i]->getKilometraje()
+             << vehiculos[i]->getNombrePropietario() << '\n';
     }
     cout << "Total de vehículos: " << cantidad << '\n';
 }
 
 bool leerDatosVehiculo(Vehiculo& datos, bool& cancelado, bool incluirPlaca) {
     datos = Vehiculo();
+    char placa[10] = "";
+    char marca[50] = "";
+    char modelo[50] = "";
+    char nombrePropietario[100] = "";
+    char cedulaPropietario[20] = "";
+    char telefonoPropietario[20] = "";
+    int anio = 0;
+
     if (incluirPlaca) {
-        if (!leerCampoRegistro("Placa (6-7 caracteres): ", datos.placa,
-                               sizeof(datos.placa), cancelado)) {
+        if (!leerCampoRegistro("Placa (6-7 caracteres): ", placa,
+                               sizeof(placa), cancelado)) {
             return false;
         }
-        string placa = mayusculas(datos.placa);
-        copiarTexto(datos.placa, sizeof(datos.placa), placa.c_str());
-        if (!placaValida(datos.placa)) {
+        string placaMayuscula = mayusculas(placa);
+        copiarTexto(placa, sizeof(placa), placaMayuscula.c_str());
+        if (!placaValida(placa)) {
             cout << "ERROR: La placa debe ser alfanumérica y tener 6 o 7 caracteres.\n";
             return false;
         }
     }
-    if (!leerCampoRegistro("Marca: ", datos.marca, sizeof(datos.marca), cancelado) ||
-        !leerCampoRegistro("Modelo: ", datos.modelo, sizeof(datos.modelo), cancelado) ||
-        !leerEnteroRegistro("Año (1950-2027): ", datos.anio, cancelado) ||
-        !leerCampoRegistro("Nombre del propietario: ", datos.nombrePropietario,
-                           sizeof(datos.nombrePropietario), cancelado) ||
+    if (!leerCampoRegistro("Marca: ", marca, sizeof(marca), cancelado) ||
+        !leerCampoRegistro("Modelo: ", modelo, sizeof(modelo), cancelado) ||
+        !leerEnteroRegistro("Año (1950-2027): ", anio, cancelado) ||
+        !leerCampoRegistro("Nombre del propietario: ", nombrePropietario,
+                           sizeof(nombrePropietario), cancelado) ||
         !leerCampoRegistro("Cédula/RIF del propietario: ",
-                           datos.cedulaPropietario,
-                           sizeof(datos.cedulaPropietario), cancelado) ||
+                           cedulaPropietario, sizeof(cedulaPropietario),
+                           cancelado) ||
         !leerCampoRegistro("Teléfono del propietario: ",
-                           datos.telefonoPropietario,
-                           sizeof(datos.telefonoPropietario), cancelado)) {
+                           telefonoPropietario, sizeof(telefonoPropietario),
+                           cancelado)) {
         return false;
     }
-    if (datos.anio < 1950 || datos.anio > 2027 ||
-        !cedulaValida(datos.cedulaPropietario)) {
+    if (anio < 1950 || anio > 2027 || !cedulaValida(cedulaPropietario)) {
         cout << "ERROR: Verifique el año y la cédula/RIF ingresados.\n";
         return false;
     }
+
+    datos.setPlaca(placa);
+    datos.setMarca(marca);
+    datos.setModelo(modelo);
+    datos.setAnio(anio);
+    datos.setNombrePropietario(nombrePropietario);
+    datos.setCedulaPropietario(cedulaPropietario);
+    datos.setTelefonoPropietario(telefonoPropietario);
     return true;
 }
 
@@ -1473,13 +1491,13 @@ void menuRegistrarVehiculo(SistemaTaller* s) {
                            : "ERROR: El kilometraje no puede ser negativo.\n");
         return;
     }
-    datos.kilometraje = kilometraje;
-    if (!confirmar("guardar el vehículo " + string(datos.placa))) {
+    datos.setKilometraje(kilometraje);
+    if (!confirmar("guardar el vehículo " + string(datos.getPlaca()))) {
         cout << "Registro cancelado; no se creó el vehículo.\n";
         return;
     }
-    if (buscarVehiculoPorPlaca(s, datos.placa) != nullptr) {
-        cout << "ERROR: La placa '" << datos.placa << "' ya está registrada.\n";
+    if (buscarVehiculoPorPlaca(s, datos.getPlaca()) != nullptr) {
+        cout << "ERROR: La placa '" << datos.getPlaca() << "' ya está registrada.\n";
         return;
     }
     Vehiculo* creado = agregarVehiculo(s, datos);
@@ -1540,8 +1558,8 @@ void menuActualizarVehiculo(SistemaTaller* s) {
         cout << "ERROR: No existe un vehículo con ID " << id << ".\n";
         return;
     }
-    cout << "Actualizando " << existente->placa << " - "
-         << existente->marca << " " << existente->modelo << ".\n";
+    cout << "Actualizando " << existente->getPlaca() << " - "
+         << existente->getMarca() << " " << existente->getModelo() << ".\n";
     Vehiculo datos = {};
     bool cancelado = false;
     if (!leerDatosVehiculo(datos, cancelado, false)) {
@@ -1549,7 +1567,7 @@ void menuActualizarVehiculo(SistemaTaller* s) {
                            : "No se pudo completar la actualización.\n");
         return;
     }
-    if (!confirmar("actualizar el vehículo " + string(existente->placa))) {
+    if (!confirmar("actualizar el vehículo " + string(existente->getPlaca()))) {
         cout << "Actualización cancelada.\n";
         return;
     }
@@ -1571,14 +1589,14 @@ void menuEliminarVehiculo(SistemaTaller* s) {
         cout << "ERROR: No existe un vehículo con ID " << id << ".\n";
         return;
     }
-    string placa = vehiculo->placa;
+    string placa = vehiculo->getPlaca();
     if (!confirmar("eliminar el vehículo " + placa)) {
         cout << "Eliminación cancelada.\n";
         return;
     }
     int cantidadOrdenes = 0;
     for (int i = 0; i < s->numOrdenes; ++i) {
-        if (s->ordenes[i].idVehiculo == id) {
+        if (s->ordenes[i].getIdVehiculo() == id) {
             ++cantidadOrdenes;
         }
     }
@@ -1637,10 +1655,10 @@ void mostrarListaMecanicos(Mecanico** lista, int cantidad,
          << setw(18) << "Cédula" << setw(16) << "Especialidad"
          << "Órdenes abiertas\n";
     for (int i = 0; i < cantidad; ++i) {
-        cout << left << setw(5) << lista[i]->id << setw(24) << lista[i]->nombre
-             << setw(18) << lista[i]->cedula << setw(16)
-             << lista[i]->especialidad
-             << contarOrdenesAbiertasMecanico(s, lista[i]->id) << '\n';
+        cout << left << setw(5) << lista[i]->getId() << setw(24) << lista[i]->getNombre()
+             << setw(18) << lista[i]->getCedula() << setw(16)
+             << lista[i]->getEspecialidad()
+             << contarOrdenesAbiertasMecanico(s, lista[i]->getId()) << '\n';
     }
 }
 
@@ -1656,10 +1674,13 @@ void menuMecanicos(SistemaTaller* s) {
         if (opcion == 1) {
             Mecanico datos = {};
             bool cancelado = false;
-            if (!leerCampoRegistro("Nombre completo: ", datos.nombre,
-                                   sizeof(datos.nombre), cancelado) ||
-                !leerCampoRegistro("Cédula: ", datos.cedula,
-                                   sizeof(datos.cedula), cancelado)) {
+            char nombre[100] = "";
+            char cedula[20] = "";
+            char especialidadTexto[20] = "";
+            if (!leerCampoRegistro("Nombre completo: ", nombre,
+                                   sizeof(nombre), cancelado) ||
+                !leerCampoRegistro("Cédula: ", cedula,
+                                   sizeof(cedula), cancelado)) {
                 cout << (cancelado ? "Registro cancelado.\n"
                                    : "No se pudo completar el registro.\n");
                 continue;
@@ -1670,27 +1691,30 @@ void menuMecanicos(SistemaTaller* s) {
                 return;
             }
             especialidad = mayusculas(recortar(especialidad).c_str());
-            copiarTexto(datos.especialidad, sizeof(datos.especialidad),
+            copiarTexto(especialidadTexto, sizeof(especialidadTexto),
                         especialidad.c_str());
-            if (!especialidadValida(datos.especialidad) ||
-                !cedulaValida(datos.cedula)) {
+            if (!especialidadValida(especialidadTexto) ||
+                !cedulaValida(cedula)) {
                 cout << "ERROR: La cédula o especialidad no es válida.\n";
                 continue;
             }
+            datos.setNombre(nombre);
+            datos.setCedula(cedula);
+            datos.setEspecialidad(especialidadTexto);
             if (!confirmar("guardar el registro del mecánico " +
-                           string(datos.nombre))) {
+                           string(datos.getNombre()))) {
                 cout << "Registro cancelado.\n";
                 continue;
             }
             Mecanico* creado = nullptr;
             Resultado r = agregarMecanico(s, datos, &creado);
             if (r == DUPLICADO) {
-                cout << "ERROR: La cédula '" << datos.cedula
+                cout << "ERROR: La cédula '" << datos.getCedula()
                      << "' ya está registrada.\n";
             } else if (r != EXITO) {
                 cout << "ERROR: No se pudo registrar el mecánico.\n";
             } else {
-                cout << "Mecánico #" << creado->id << " (" << creado->nombre
+                cout << "Mecánico #" << creado->getId() << " (" << creado->getNombre()
                      << ") registrado.\n";
             }
         } else if (opcion == 2) {
@@ -1702,10 +1726,10 @@ void menuMecanicos(SistemaTaller* s) {
             if (m == nullptr) {
                 cout << "No existe un mecánico con ID " << id << ".\n";
             } else {
-                cout << "Mecánico #" << m->id << " - " << m->nombre << " | "
-                     << m->cedula << " | " << m->especialidad
+                cout << "Mecánico #" << m->getId() << " - " << m->getNombre() << " | "
+                     << m->getCedula() << " | " << m->getEspecialidad()
                      << " | Órdenes abiertas: "
-                     << contarOrdenesAbiertasMecanico(s, m->id) << '\n';
+                     << contarOrdenesAbiertasMecanico(s, m->getId()) << '\n';
             }
         } else if (opcion == 3) {
             int cantidad = 0;
@@ -1731,10 +1755,10 @@ void mostrarRepuestos(Repuesto** lista, int cantidad) {
          << setw(32) << "Nombre" << setw(12) << "Precio"
          << setw(9) << "Stock" << "Estado\n";
     for (int i = 0; i < cantidad; ++i) {
-        cout << left << setw(5) << lista[i]->id << setw(16) << lista[i]->codigo
-             << setw(32) << lista[i]->nombre << fixed << setprecision(2)
-             << setw(12) << lista[i]->precio << setw(9) << lista[i]->stock
-             << (lista[i]->stock <= lista[i]->stockMinimo ? "BAJO STOCK" : "OK")
+        cout << left << setw(5) << lista[i]->getId() << setw(16) << lista[i]->getCodigo()
+             << setw(32) << lista[i]->getNombre() << fixed << setprecision(2)
+             << setw(12) << lista[i]->getPrecio() << setw(9) << lista[i]->getStock()
+             << (lista[i]->getStock() <= lista[i]->getStockMinimo() ? "BAJO STOCK" : "OK")
              << '\n';
     }
 }
@@ -1752,39 +1776,52 @@ void menuInventario(SistemaTaller* s) {
         if (opcion == 1) {
             Repuesto datos = {};
             bool cancelado = false;
-            if (!leerCampoRegistro("Código único: ", datos.codigo,
-                                   sizeof(datos.codigo), cancelado) ||
-                !leerCampoRegistro("Nombre: ", datos.nombre,
-                                   sizeof(datos.nombre), cancelado) ||
-                !leerCampoRegistro("Marca: ", datos.marca,
-                                   sizeof(datos.marca), cancelado) ||
-                !leerDecimalRegistro("Precio (> 0): ", datos.precio, cancelado) ||
-                !leerEnteroRegistro("Stock inicial (>= 0): ", datos.stock,
+            char codigo[20] = "";
+            char nombre[100] = "";
+            char marca[50] = "";
+            float precio = 0.0f;
+            int stock = 0;
+            int stockMinimo = 0;
+            if (!leerCampoRegistro("Código único: ", codigo,
+                                   sizeof(codigo), cancelado) ||
+                !leerCampoRegistro("Nombre: ", nombre,
+                                   sizeof(nombre), cancelado) ||
+                !leerCampoRegistro("Marca: ", marca,
+                                   sizeof(marca), cancelado) ||
+                !leerDecimalRegistro("Precio (> 0): ", precio, cancelado) ||
+                !leerEnteroRegistro("Stock inicial (>= 0): ", stock,
                                     cancelado) ||
-                !leerEnteroRegistro("Stock mínimo (>= 0): ", datos.stockMinimo,
+                !leerEnteroRegistro("Stock mínimo (>= 0): ", stockMinimo,
                                     cancelado)) {
                 cout << (cancelado ? "Registro cancelado.\n"
                                    : "No se pudo completar el registro.\n");
                 continue;
             }
-            if (datos.precio <= 0 || datos.stock < 0 || datos.stockMinimo < 0) {
+            datos.setCodigo(codigo);
+            datos.setNombre(nombre);
+            datos.setMarca(marca);
+            datos.setPrecio(precio);
+            datos.setStock(stock);
+            datos.setStockMinimo(stockMinimo);
+            if (datos.getPrecio() <= 0 || datos.getStock() < 0 ||
+                datos.getStockMinimo() < 0) {
                 cout << "ERROR: Precio debe ser > 0 y stock/stock mínimo >= 0.\n";
                 continue;
             }
-            if (!confirmar("guardar el repuesto " + string(datos.codigo))) {
+            if (!confirmar("guardar el repuesto " + string(datos.getCodigo()))) {
                 cout << "Registro cancelado.\n";
                 continue;
             }
             Repuesto* creado = nullptr;
             Resultado r = agregarRepuesto(s, datos, &creado);
             if (r == DUPLICADO) {
-                cout << "ERROR: El código '" << datos.codigo
+                cout << "ERROR: El código '" << datos.getCodigo()
                      << "' ya está registrado.\n";
             } else if (r != EXITO) {
                 cout << "ERROR: No se pudo registrar el repuesto.\n";
             } else {
-                cout << "Repuesto #" << creado->id << " (" << creado->codigo
-                     << " - " << creado->nombre << ") registrado.\n";
+                cout << "Repuesto #" << creado->getId() << " (" << creado->getCodigo()
+                     << " - " << creado->getNombre() << ") registrado.\n";
             }
         } else if (opcion == 2) {
             cout << "1) ID  2) Código  3) Nombre parcial\n";
@@ -1844,8 +1881,8 @@ void menuInventario(SistemaTaller* s) {
             Repuesto* r = buscarRepuestoPorID(s, id);
             Resultado estado = registrarEntradaRepuesto(s, id, cantidad);
             if (estado == EXITO) {
-                cout << "Entrada registrada para " << r->codigo << " - "
-                     << r->nombre << ". Stock actual: " << r->stock << ".\n";
+                cout << "Entrada registrada para " << r->getCodigo() << " - "
+                     << r->getNombre() << ". Stock actual: " << r->getStock() << ".\n";
             } else {
                 cout << "ERROR: No se pudo registrar la entrada (verifique el ID, "
                      "la cantidad y el límite de stock).\n";
@@ -1869,9 +1906,9 @@ void menuInventario(SistemaTaller* s) {
             Repuesto* r = buscarRepuestoPorID(s, id);
             Resultado estado = cambiarPrecioRepuesto(s, id, precio);
             if (estado == EXITO) {
-                cout << "Precio de " << r->codigo << " - " << r->nombre
+                cout << "Precio de " << r->getCodigo() << " - " << r->getNombre()
                      << " actualizado a " << fixed << setprecision(2)
-                     << r->precio << ".\n";
+                     << r->getPrecio() << ".\n";
             } else {
                 cout << "ERROR: No se pudo cambiar el precio; verifique el ID "
                         "y que el precio sea mayor que cero.\n";
@@ -1886,7 +1923,7 @@ void menuInventario(SistemaTaller* s) {
                 cout << "ERROR: No existe un repuesto con ID " << id << ".\n";
                 continue;
             }
-            string codigo = r->codigo;
+            string codigo = r->getCodigo();
             if (!confirmar("eliminar el repuesto " + codigo)) {
                 cout << "Eliminación cancelada.\n";
                 continue;
@@ -1909,43 +1946,43 @@ void mostrarOrden(OrdenServicio* orden, SistemaTaller* s) {
         cout << "No se encontró la orden solicitada.\n";
         return;
     }
-    Vehiculo* vehiculo = buscarVehiculoPorID(s, orden->idVehiculo);
-    Mecanico* mecanico = buscarMecanicoPorID(s, orden->idMecanico);
-    cout << "\n================ ORDEN DE SERVICIO #" << orden->id
+    Vehiculo* vehiculo = buscarVehiculoPorID(s, orden->getIdVehiculo());
+    Mecanico* mecanico = buscarMecanicoPorID(s, orden->getIdMecanico());
+    cout << "\n================ ORDEN DE SERVICIO #" << orden->getId()
          << " ================\n"
-         << "Estado: " << orden->estado
-         << " | Apertura: " << orden->fechaApertura;
-    if (orden->fechaCierre[0] != '\0') {
-        cout << " | Cierre: " << orden->fechaCierre;
+         << "Estado: " << orden->getEstado()
+         << " | Apertura: " << orden->getFechaApertura();
+    if (orden->getFechaCierre()[0] != '\0') {
+        cout << " | Cierre: " << orden->getFechaCierre();
     }
     cout << '\n';
     if (vehiculo != nullptr) {
-        cout << "Vehículo: " << vehiculo->placa << " - " << vehiculo->marca
-             << " " << vehiculo->modelo << " (" << orden->kilometrajeIngreso
-             << " km)\nDueño: " << vehiculo->nombrePropietario << '\n';
+        cout << "Vehículo: " << vehiculo->getPlaca() << " - " << vehiculo->getMarca()
+             << " " << vehiculo->getModelo() << " (" << orden->getKilometrajeIngreso()
+             << " km)\nDueño: " << vehiculo->getNombrePropietario() << '\n';
     }
     if (mecanico != nullptr) {
-        cout << "Mecánico: " << mecanico->nombre << " ("
-             << mecanico->especialidad << ")\n";
+        cout << "Mecánico: " << mecanico->getNombre() << " ("
+             << mecanico->getEspecialidad() << ")\n";
     }
-    cout << "Falla: " << orden->descripcionFalla << '\n'
+    cout << "Falla: " << orden->getDescripcionFalla() << '\n'
          << left << setw(16) << "Código" << setw(32) << "Repuesto"
          << right << setw(7) << "Cant." << setw(12) << "P. unit."
          << setw(12) << "Total" << '\n';
     float totalRepuestos = 0;
-    for (int i = 0; i < orden->numDetalles; ++i) {
-        Repuesto* r = buscarRepuestoPorID(s, orden->detalles[i].idRepuesto);
+    for (int i = 0; i < orden->getNumDetalles(); ++i) {
+        Repuesto* r = buscarRepuestoPorID(s, orden->getDetalles()[i].getIdRepuesto());
         float parcial =
-            orden->detalles[i].cantidad * orden->detalles[i].precioUnitario;
+            orden->getDetalles()[i].getCantidad() * orden->getDetalles()[i].getPrecioUnitario();
         totalRepuestos += parcial;
-        cout << left << setw(16) << (r == nullptr ? "NO DISPONIBLE" : r->codigo)
-             << setw(32) << (r == nullptr ? "Repuesto eliminado" : r->nombre)
-             << right << setw(7) << orden->detalles[i].cantidad << setw(12)
-             << fixed << setprecision(2) << orden->detalles[i].precioUnitario
+        cout << left << setw(16) << (r == nullptr ? "NO DISPONIBLE" : r->getCodigo())
+             << setw(32) << (r == nullptr ? "Repuesto eliminado" : r->getNombre())
+             << right << setw(7) << orden->getDetalles()[i].getCantidad() << setw(12)
+             << fixed << setprecision(2) << orden->getDetalles()[i].getPrecioUnitario()
              << setw(12) << parcial << '\n';
     }
     cout << "Repuestos:   " << fixed << setprecision(2) << totalRepuestos
-         << "\nMano de obra: " << orden->manoObra
+         << "\nMano de obra: " << orden->getManoObra()
          << "\nTOTAL:        " << calcularTotalOrden(orden) << '\n';
 }
 
@@ -1959,12 +1996,12 @@ void mostrarListaOrdenes(OrdenServicio** lista, int cantidad,
          << setw(12) << "Apertura" << setw(12) << "Vehículo"
          << setw(24) << "Mecánico" << "Total\n";
     for (int i = 0; i < cantidad; ++i) {
-        Vehiculo* v = buscarVehiculoPorID(s, lista[i]->idVehiculo);
-        Mecanico* m = buscarMecanicoPorID(s, lista[i]->idMecanico);
-        cout << left << setw(8) << lista[i]->id << setw(14) << lista[i]->estado
-             << setw(12) << lista[i]->fechaApertura
-             << setw(12) << (v == nullptr ? "N/D" : v->placa)
-             << setw(24) << (m == nullptr ? "N/D" : m->nombre)
+        Vehiculo* v = buscarVehiculoPorID(s, lista[i]->getIdVehiculo());
+        Mecanico* m = buscarMecanicoPorID(s, lista[i]->getIdMecanico());
+        cout << left << setw(8) << lista[i]->getId() << setw(14) << lista[i]->getEstado()
+             << setw(12) << lista[i]->getFechaApertura()
+             << setw(12) << (v == nullptr ? "N/D" : v->getPlaca())
+             << setw(24) << (m == nullptr ? "N/D" : m->getNombre())
              << fixed << setprecision(2) << calcularTotalOrden(lista[i]) << '\n';
     }
 }
@@ -1985,7 +2022,8 @@ void menuAbrirOrden(SistemaTaller* s) {
         return;
     }
     falla = recortar(falla);
-    if (falla.empty() || falla.size() >= sizeof(OrdenServicio::descripcionFalla)) {
+    if (falla.empty() ||
+        falla.size() >= OrdenServicio::capacidadMaximaDescripcion()) {
         cout << "ERROR: La falla no puede estar vacía ni superar 199 caracteres.\n";
         return;
     }
@@ -1994,22 +2032,22 @@ void menuAbrirOrden(SistemaTaller* s) {
     }
     OrdenServicio* abierta = buscarOrdenAbiertaPorVehiculo(s, idVehiculo);
     if (abierta != nullptr) {
-        cout << "ERROR: El vehículo '" << vehiculo->placa
-             << "' ya tiene la orden #" << abierta->id << " ABIERTA.\n";
+        cout << "ERROR: El vehículo '" << vehiculo->getPlaca()
+             << "' ya tiene la orden #" << abierta->getId() << " ABIERTA.\n";
         return;
     }
     int abiertas = contarOrdenesAbiertasMecanico(s, idMecanico);
     if (abiertas >= 3) {
-        cout << "ERROR: El mecánico '" << mecanico->nombre << "' ya tiene "
+        cout << "ERROR: El mecánico '" << mecanico->getNombre() << "' ya tiene "
              << abiertas << " órdenes abiertas.\n";
         return;
     }
-    if (kilometraje < vehiculo->kilometraje) {
+    if (kilometraje < vehiculo->getKilometraje()) {
         cout << "ERROR: El kilometraje de ingreso no puede ser menor al último "
-                "registrado (" << vehiculo->kilometraje << ").\n";
+                "registrado (" << vehiculo->getKilometraje() << ").\n";
         return;
     }
-    if (!confirmar("abrir una orden para " + string(vehiculo->placa))) {
+    if (!confirmar("abrir una orden para " + string(vehiculo->getPlaca()))) {
         cout << "Apertura cancelada.\n";
         return;
     }
@@ -2021,7 +2059,7 @@ void menuAbrirOrden(SistemaTaller* s) {
                 "el kilometraje y la memoria disponible).\n";
         return;
     }
-    cout << "Orden #" << orden->id << " para " << vehiculo->placa
+    cout << "Orden #" << orden->getId() << " para " << vehiculo->getPlaca()
          << " abierta correctamente.\n";
 }
 
@@ -2036,15 +2074,15 @@ void menuAgregarRepuestoOrden(SistemaTaller* s) {
     Resultado r = agregarRepuestoAOrden(s, idOrden, idRepuesto, cantidad);
     if (r == EXITO) {
         cout << "Se agregaron " << cantidad << " unidades de "
-             << repuesto->codigo << " - " << repuesto->nombre
-             << " a la orden #" << orden->id << ". Stock restante: "
-             << repuesto->stock << ".\n";
+             << repuesto->getCodigo() << " - " << repuesto->getNombre()
+             << " a la orden #" << orden->getId() << ". Stock restante: "
+             << repuesto->getStock() << ".\n";
     } else if (r == STOCK_INSUFICIENTE && repuesto != nullptr) {
-        cout << "ERROR: Stock insuficiente de '" << repuesto->nombre
-             << "'. Disponible: " << repuesto->stock
+        cout << "ERROR: Stock insuficiente de '" << repuesto->getNombre()
+             << "'. Disponible: " << repuesto->getStock()
              << ", solicitado: " << cantidad << ".\n";
     } else if (r == ESTADO_INVALIDO && orden != nullptr) {
-        cout << "ERROR: La orden #" << orden->id << " está " << orden->estado
+        cout << "ERROR: La orden #" << orden->getId() << " está " << orden->getEstado()
              << " y no puede modificarse.\n";
     } else {
         cout << "ERROR: No se pudo agregar el repuesto; compruebe los IDs, "
@@ -2061,11 +2099,11 @@ void menuQuitarRepuestoOrden(SistemaTaller* s) {
     Repuesto* repuesto = buscarRepuestoPorID(s, idRepuesto);
     Resultado r = quitarRepuestoDeOrden(s, idOrden, idRepuesto);
     if (r == EXITO) {
-        cout << "Línea completa de " << repuesto->codigo << " - "
-             << repuesto->nombre << " retirada de la orden #" << orden->id
+        cout << "Línea completa de " << repuesto->getCodigo() << " - "
+             << repuesto->getNombre() << " retirada de la orden #" << orden->getId()
              << "; unidades devueltas al inventario.\n";
     } else if (r == ESTADO_INVALIDO && orden != nullptr) {
-        cout << "ERROR: La orden #" << orden->id << " está " << orden->estado
+        cout << "ERROR: La orden #" << orden->getId() << " está " << orden->getEstado()
              << " y no puede modificarse.\n";
     } else {
         cout << "ERROR: No se pudo quitar esa línea (verifique los IDs y el estado).\n";
@@ -2090,7 +2128,7 @@ void menuCerrarOrden(SistemaTaller* s) {
         cout << "ERROR: La mano de obra no puede ser negativa.\n";
         return;
     }
-    if (orden->numDetalles == 0 && manoObra == 0) {
+    if (orden->getNumDetalles() == 0 && manoObra == 0) {
         cout << "ERROR: La orden debe tener repuestos o mano de obra mayor que cero.\n";
         return;
     }
@@ -2214,6 +2252,522 @@ void menuOrdenes(SistemaTaller* s) {
     } while (opcion != 0);
 }
 
+const char* ARCHIVO_BINARIO = "taller.bin";
+const uint32_t VERSION_BINARIO = 1;
+const uint32_t MAX_REGISTROS_BINARIOS = 100000;
+
+bool escribirEnteroBinario(ostream& archivo, int valor) {
+    int32_t dato = static_cast<int32_t>(valor);
+    return static_cast<bool>(
+        archivo.write(reinterpret_cast<const char*>(&dato), sizeof(dato)));
+}
+
+bool leerEnteroBinario(istream& archivo, int& valor) {
+    int32_t dato;
+    if (!archivo.read(reinterpret_cast<char*>(&dato), sizeof(dato))) {
+        return false;
+    }
+    valor = static_cast<int>(dato);
+    return true;
+}
+
+bool escribirFlotanteBinario(ostream& archivo, float valor) {
+    return static_cast<bool>(
+        archivo.write(reinterpret_cast<const char*>(&valor), sizeof(valor)));
+}
+
+bool leerFlotanteBinario(istream& archivo, float& valor) {
+    return static_cast<bool>(
+        archivo.read(reinterpret_cast<char*>(&valor), sizeof(valor)));
+}
+
+bool escribirTextoBinario(ostream& archivo, const char* texto) {
+    uint32_t longitud = static_cast<uint32_t>(strlen(texto));
+    if (!archivo.write(reinterpret_cast<const char*>(&longitud), sizeof(longitud))) {
+        return false;
+    }
+    return longitud == 0 ||
+           static_cast<bool>(archivo.write(texto, longitud));
+}
+
+bool leerTextoBinario(istream& archivo, string& texto, size_t capacidad) {
+    uint32_t longitud;
+    if (!archivo.read(reinterpret_cast<char*>(&longitud), sizeof(longitud)) ||
+        longitud >= capacidad) {
+        return false;
+    }
+    string temporal(longitud, '\0');
+    if (longitud > 0 &&
+        !archivo.read(&temporal[0], static_cast<streamsize>(longitud))) {
+        return false;
+    }
+    texto.swap(temporal);
+    return true;
+}
+
+bool leerCantidadBinaria(istream& archivo, int& cantidad) {
+    uint32_t dato;
+    if (!archivo.read(reinterpret_cast<char*>(&dato), sizeof(dato)) ||
+        dato > MAX_REGISTROS_BINARIOS) {
+        return false;
+    }
+    cantidad = static_cast<int>(dato);
+    return true;
+}
+
+bool guardarVehiculoBinario(ostream& archivo, const Vehiculo& v) {
+    return escribirEnteroBinario(archivo, v.getId()) &&
+           escribirTextoBinario(archivo, v.getPlaca()) &&
+           escribirTextoBinario(archivo, v.getMarca()) &&
+           escribirTextoBinario(archivo, v.getModelo()) &&
+           escribirEnteroBinario(archivo, v.getAnio()) &&
+           escribirEnteroBinario(archivo, v.getKilometraje()) &&
+           escribirTextoBinario(archivo, v.getNombrePropietario()) &&
+           escribirTextoBinario(archivo, v.getCedulaPropietario()) &&
+           escribirTextoBinario(archivo, v.getTelefonoPropietario()) &&
+           escribirTextoBinario(archivo, v.getFechaRegistro());
+}
+
+bool cargarVehiculoBinario(istream& archivo, Vehiculo& v) {
+    int id, anio, kilometraje;
+    string placa, marca, modelo, propietario, cedula, telefono, fecha;
+    if (!leerEnteroBinario(archivo, id) ||
+        !leerTextoBinario(archivo, placa, 10) ||
+        !leerTextoBinario(archivo, marca, 50) ||
+        !leerTextoBinario(archivo, modelo, 50) ||
+        !leerEnteroBinario(archivo, anio) ||
+        !leerEnteroBinario(archivo, kilometraje) ||
+        !leerTextoBinario(archivo, propietario, 100) ||
+        !leerTextoBinario(archivo, cedula, 20) ||
+        !leerTextoBinario(archivo, telefono, 20) ||
+        !leerTextoBinario(archivo, fecha, 11) ||
+        id <= 0 || !placaValida(placa.c_str()) ||
+        !textoNoVacio(marca.c_str()) || !textoNoVacio(modelo.c_str()) ||
+        anio < 1950 || anio > 2027 ||
+        !textoNoVacio(propietario.c_str()) ||
+        !cedulaValida(cedula.c_str()) ||
+        !textoNoVacio(telefono.c_str()) || kilometraje < 0) {
+        return false;
+    }
+    v.setId(id);
+    v.setPlaca(placa.c_str());
+    v.setMarca(marca.c_str());
+    v.setModelo(modelo.c_str());
+    v.setAnio(anio);
+    v.setKilometraje(kilometraje);
+    v.setNombrePropietario(propietario.c_str());
+    v.setCedulaPropietario(cedula.c_str());
+    v.setTelefonoPropietario(telefono.c_str());
+    v.setFechaRegistro(fecha.c_str());
+    return true;
+}
+
+bool guardarMecanicoBinario(ostream& archivo, const Mecanico& m) {
+    return escribirEnteroBinario(archivo, m.getId()) &&
+           escribirTextoBinario(archivo, m.getNombre()) &&
+           escribirTextoBinario(archivo, m.getCedula()) &&
+           escribirTextoBinario(archivo, m.getEspecialidad()) &&
+           escribirTextoBinario(archivo, m.getFechaIngreso());
+}
+
+bool cargarMecanicoBinario(istream& archivo, Mecanico& m) {
+    int id;
+    string nombre, cedula, especialidad, fecha;
+    if (!leerEnteroBinario(archivo, id) ||
+        !leerTextoBinario(archivo, nombre, 100) ||
+        !leerTextoBinario(archivo, cedula, 20) ||
+        !leerTextoBinario(archivo, especialidad, 20) ||
+        !leerTextoBinario(archivo, fecha, 11) || id <= 0 ||
+        !textoNoVacio(nombre.c_str()) || !cedulaValida(cedula.c_str()) ||
+        !especialidadValida(especialidad.c_str())) {
+        return false;
+    }
+    m.setId(id);
+    m.setNombre(nombre.c_str());
+    m.setCedula(cedula.c_str());
+    m.setEspecialidad(especialidad.c_str());
+    m.setFechaIngreso(fecha.c_str());
+    return true;
+}
+
+bool guardarRepuestoBinario(ostream& archivo, const Repuesto& r) {
+    return escribirEnteroBinario(archivo, r.getId()) &&
+           escribirTextoBinario(archivo, r.getCodigo()) &&
+           escribirTextoBinario(archivo, r.getNombre()) &&
+           escribirTextoBinario(archivo, r.getMarca()) &&
+           escribirFlotanteBinario(archivo, r.getPrecio()) &&
+           escribirEnteroBinario(archivo, r.getStock()) &&
+           escribirEnteroBinario(archivo, r.getStockMinimo()) &&
+           escribirTextoBinario(archivo, r.getFechaRegistro());
+}
+
+bool cargarRepuestoBinario(istream& archivo, Repuesto& r) {
+    int id, stock, stockMinimo;
+    float precio;
+    string codigo, nombre, marca, fecha;
+    if (!leerEnteroBinario(archivo, id) ||
+        !leerTextoBinario(archivo, codigo, 20) ||
+        !leerTextoBinario(archivo, nombre, 100) ||
+        !leerTextoBinario(archivo, marca, 50) ||
+        !leerFlotanteBinario(archivo, precio) ||
+        !leerEnteroBinario(archivo, stock) ||
+        !leerEnteroBinario(archivo, stockMinimo) ||
+        !leerTextoBinario(archivo, fecha, 11) || id <= 0 ||
+        !textoNoVacio(codigo.c_str()) || !textoNoVacio(nombre.c_str()) ||
+        !textoNoVacio(marca.c_str()) || !isfinite(precio) || precio <= 0 ||
+        stock < 0 || stockMinimo < 0) {
+        return false;
+    }
+    r.setId(id);
+    r.setCodigo(codigo.c_str());
+    r.setNombre(nombre.c_str());
+    r.setMarca(marca.c_str());
+    r.setPrecio(precio);
+    r.setStock(stock);
+    r.setStockMinimo(stockMinimo);
+    r.setFechaRegistro(fecha.c_str());
+    return true;
+}
+
+bool guardarOrdenBinaria(ostream& archivo, const OrdenServicio& o) {
+    if (!escribirEnteroBinario(archivo, o.getId()) ||
+        !escribirEnteroBinario(archivo, o.getIdVehiculo()) ||
+        !escribirEnteroBinario(archivo, o.getIdMecanico()) ||
+        !escribirTextoBinario(archivo, o.getFechaApertura()) ||
+        !escribirTextoBinario(archivo, o.getFechaCierre()) ||
+        !escribirTextoBinario(archivo, o.getEstado()) ||
+        !escribirTextoBinario(archivo, o.getDescripcionFalla()) ||
+        !escribirEnteroBinario(archivo, o.getKilometrajeIngreso()) ||
+        !escribirFlotanteBinario(archivo, o.getManoObra()) ||
+        o.getNumDetalles() < 0 ||
+        static_cast<uint32_t>(o.getNumDetalles()) > MAX_REGISTROS_BINARIOS ||
+        o.getNumDetalles() > o.getCapacidadDetalles() ||
+        (o.getNumDetalles() > 0 && o.getDetalles() == nullptr)) {
+        return false;
+    }
+    uint32_t cantidad = static_cast<uint32_t>(o.getNumDetalles());
+    if (!archivo.write(reinterpret_cast<const char*>(&cantidad), sizeof(cantidad))) {
+        return false;
+    }
+    for (int i = 0; i < o.getNumDetalles(); ++i) {
+        const DetalleOrden& d = o.getDetalles()[i];
+        if (!escribirEnteroBinario(archivo, d.getIdRepuesto()) ||
+            !escribirEnteroBinario(archivo, d.getCantidad()) ||
+            !escribirFlotanteBinario(archivo, d.getPrecioUnitario())) {
+            return false;
+        }
+    }
+    return true;
+}
+
+bool cargarOrdenBinaria(istream& archivo, OrdenServicio& o) {
+    int id, idVehiculo, idMecanico, kilometraje;
+    float manoObra;
+    int cantidadDetalles;
+    string apertura, cierre, estado, falla;
+    if (!leerEnteroBinario(archivo, id) ||
+        !leerEnteroBinario(archivo, idVehiculo) ||
+        !leerEnteroBinario(archivo, idMecanico) ||
+        !leerTextoBinario(archivo, apertura, 11) ||
+        !leerTextoBinario(archivo, cierre, 11) ||
+        !leerTextoBinario(archivo, estado, 12) ||
+        !leerTextoBinario(archivo, falla, OrdenServicio::capacidadMaximaDescripcion()) ||
+        !leerEnteroBinario(archivo, kilometraje) ||
+        !leerFlotanteBinario(archivo, manoObra) ||
+        !leerCantidadBinaria(archivo, cantidadDetalles) ||
+        id <= 0 || idVehiculo <= 0 || idMecanico <= 0 || kilometraje < 0 ||
+        !isfinite(manoObra) || manoObra < 0 ||
+        (estado != "ABIERTA" && estado != "CERRADA" && estado != "ANULADA") ||
+        falla.empty()) {
+        return false;
+    }
+
+    int capacidad = cantidadDetalles < 2 ? 2 : cantidadDetalles;
+    DetalleOrden* detalles = new (nothrow) DetalleOrden[capacidad]();
+    if (detalles == nullptr) {
+        return false;
+    }
+    for (int i = 0; i < cantidadDetalles; ++i) {
+        int idRepuesto, cantidad;
+        float precio;
+        if (!leerEnteroBinario(archivo, idRepuesto) ||
+            !leerEnteroBinario(archivo, cantidad) ||
+            !leerFlotanteBinario(archivo, precio) || idRepuesto <= 0 ||
+            cantidad <= 0 || !isfinite(precio) || precio <= 0) {
+            delete[] detalles;
+            return false;
+        }
+        detalles[i] = DetalleOrden(idRepuesto, cantidad, precio);
+    }
+    o.setId(id);
+    o.setIdVehiculo(idVehiculo);
+    o.setIdMecanico(idMecanico);
+    o.setFechaApertura(apertura.c_str());
+    o.setFechaCierre(cierre.c_str());
+    o.setEstado(estado.c_str());
+    o.setDescripcionFalla(falla.c_str());
+    o.setKilometrajeIngreso(kilometraje);
+    o.setManoObra(manoObra);
+    o.setDetalles(detalles);
+    o.setNumDetalles(cantidadDetalles);
+    o.setCapacidadDetalles(capacidad);
+    return true;
+}
+
+bool guardarSistemaBinario(const SistemaTaller* s) {
+    if (s == nullptr || s->numVehiculos < 0 || s->numMecanicos < 0 ||
+        s->numRepuestos < 0 || s->numOrdenes < 0 ||
+        s->numVehiculos > s->capacidadVehiculos ||
+        s->numMecanicos > s->capacidadMecanicos ||
+        s->numRepuestos > s->capacidadRepuestos ||
+        s->numOrdenes > s->capacidadOrdenes ||
+        s->numVehiculos > static_cast<int>(MAX_REGISTROS_BINARIOS) ||
+        s->numMecanicos > static_cast<int>(MAX_REGISTROS_BINARIOS) ||
+        s->numRepuestos > static_cast<int>(MAX_REGISTROS_BINARIOS) ||
+        s->numOrdenes > static_cast<int>(MAX_REGISTROS_BINARIOS) ||
+        (s->numVehiculos > 0 && s->vehiculos == nullptr) ||
+        (s->numMecanicos > 0 && s->mecanicos == nullptr) ||
+        (s->numRepuestos > 0 && s->repuestos == nullptr) ||
+        (s->numOrdenes > 0 && s->ordenes == nullptr)) {
+        cerr << "ERROR: El estado del sistema no es válido para guardarlo.\n";
+        return false;
+    }
+    ofstream archivo(ARCHIVO_BINARIO, ios::binary | ios::trunc);
+    if (!archivo) {
+        cerr << "ERROR: No se pudo abrir " << ARCHIVO_BINARIO
+             << " para escritura.\n";
+        return false;
+    }
+
+    const char firma[8] = {'T', 'A', 'L', 'L', 'E', 'R', 'B', '1'};
+    uint32_t cantidades[4] = {
+        static_cast<uint32_t>(s->numVehiculos),
+        static_cast<uint32_t>(s->numMecanicos),
+        static_cast<uint32_t>(s->numRepuestos),
+        static_cast<uint32_t>(s->numOrdenes)
+    };
+    bool correcto =
+        static_cast<bool>(archivo.write(firma, sizeof(firma))) &&
+        static_cast<bool>(archivo.write(
+            reinterpret_cast<const char*>(&VERSION_BINARIO),
+            sizeof(VERSION_BINARIO))) &&
+        escribirTextoBinario(archivo, s->taller.getNombre()) &&
+        escribirTextoBinario(archivo, s->taller.getRif()) &&
+        escribirTextoBinario(archivo, s->taller.getDireccion()) &&
+        escribirTextoBinario(archivo, s->taller.getTelefono()) &&
+        static_cast<bool>(archivo.write(
+            reinterpret_cast<const char*>(cantidades), sizeof(cantidades))) &&
+        escribirEnteroBinario(archivo, s->siguienteIdVehiculo) &&
+        escribirEnteroBinario(archivo, s->siguienteIdMecanico) &&
+        escribirEnteroBinario(archivo, s->siguienteIdRepuesto) &&
+        escribirEnteroBinario(archivo, s->siguienteIdOrden);
+
+    for (int i = 0; correcto && i < s->numVehiculos; ++i) {
+        correcto = guardarVehiculoBinario(archivo, s->vehiculos[i]);
+    }
+    for (int i = 0; correcto && i < s->numMecanicos; ++i) {
+        correcto = guardarMecanicoBinario(archivo, s->mecanicos[i]);
+    }
+    for (int i = 0; correcto && i < s->numRepuestos; ++i) {
+        correcto = guardarRepuestoBinario(archivo, s->repuestos[i]);
+    }
+    for (int i = 0; correcto && i < s->numOrdenes; ++i) {
+        correcto = guardarOrdenBinaria(archivo, s->ordenes[i]);
+    }
+
+    archivo.close();
+    if (!correcto || !archivo) {
+        cerr << "ERROR: No se pudo guardar el archivo binario completo.\n";
+        return false;
+    }
+    return true;
+}
+
+bool cargarSistemaBinario(SistemaTaller* s) {
+    errno = 0;
+    ifstream archivo(ARCHIVO_BINARIO, ios::binary);
+    if (!archivo) {
+        if (errno == ENOENT) {
+            return true;
+        }
+        cerr << "ERROR: No se pudo abrir " << ARCHIVO_BINARIO
+             << " para lectura.\n";
+        return false;
+    }
+
+    const char firmaEsperada[8] = {'T', 'A', 'L', 'L', 'E', 'R', 'B', '1'};
+    char firma[8];
+    uint32_t version;
+    Taller taller;
+    string nombreTaller, rifTaller, direccionTaller, telefonoTaller;
+    uint32_t cantidades[4];
+    int siguienteIdVehiculo, siguienteIdMecanico;
+    int siguienteIdRepuesto, siguienteIdOrden;
+    if (!archivo.read(firma, sizeof(firma)) ||
+        memcmp(firma, firmaEsperada, sizeof(firma)) != 0 ||
+        !archivo.read(reinterpret_cast<char*>(&version), sizeof(version)) ||
+        version != VERSION_BINARIO ||
+        !leerTextoBinario(archivo, nombreTaller, 100) ||
+        !leerTextoBinario(archivo, rifTaller, 20) ||
+        !leerTextoBinario(archivo, direccionTaller, 200) ||
+        !leerTextoBinario(archivo, telefonoTaller, 20) ||
+        !archivo.read(reinterpret_cast<char*>(cantidades), sizeof(cantidades)) ||
+        cantidades[0] > MAX_REGISTROS_BINARIOS ||
+        cantidades[1] > MAX_REGISTROS_BINARIOS ||
+        cantidades[2] > MAX_REGISTROS_BINARIOS ||
+        cantidades[3] > MAX_REGISTROS_BINARIOS ||
+        !leerEnteroBinario(archivo, siguienteIdVehiculo) ||
+        !leerEnteroBinario(archivo, siguienteIdMecanico) ||
+        !leerEnteroBinario(archivo, siguienteIdRepuesto) ||
+        !leerEnteroBinario(archivo, siguienteIdOrden) ||
+        siguienteIdVehiculo <= 0 || siguienteIdMecanico <= 0 ||
+        siguienteIdRepuesto <= 0 || siguienteIdOrden <= 0) {
+        cerr << "ERROR: El archivo binario no tiene un formato válido.\n";
+        return false;
+    }
+    taller.setNombre(nombreTaller.c_str());
+    taller.setRif(rifTaller.c_str());
+    taller.setDireccion(direccionTaller.c_str());
+    taller.setTelefono(telefonoTaller.c_str());
+
+    SistemaTaller temporal;
+    if (!inicializarSistema(&temporal, taller)) {
+        cerr << "ERROR: No hay memoria para cargar el archivo binario.\n";
+        return false;
+    }
+    bool correcto = true;
+    for (uint32_t i = 0; correcto && i < cantidades[0]; ++i) {
+        Vehiculo dato;
+        if (!cargarVehiculoBinario(archivo, dato) ||
+            (temporal.numVehiculos == temporal.capacidadVehiculos &&
+             !ampliarVehiculos(&temporal))) {
+            correcto = false;
+        } else {
+            temporal.vehiculos[temporal.numVehiculos++] = dato;
+        }
+    }
+    for (uint32_t i = 0; correcto && i < cantidades[1]; ++i) {
+        Mecanico dato;
+        if (!cargarMecanicoBinario(archivo, dato) ||
+            (temporal.numMecanicos == temporal.capacidadMecanicos &&
+             !ampliarMecanicos(&temporal))) {
+            correcto = false;
+        } else {
+            temporal.mecanicos[temporal.numMecanicos++] = dato;
+        }
+    }
+    for (uint32_t i = 0; correcto && i < cantidades[2]; ++i) {
+        Repuesto dato;
+        if (!cargarRepuestoBinario(archivo, dato) ||
+            (temporal.numRepuestos == temporal.capacidadRepuestos &&
+             !ampliarRepuestos(&temporal))) {
+            correcto = false;
+        } else {
+            temporal.repuestos[temporal.numRepuestos++] = dato;
+        }
+    }
+    for (uint32_t i = 0; correcto && i < cantidades[3]; ++i) {
+        OrdenServicio dato;
+        if (!cargarOrdenBinaria(archivo, dato)) {
+            correcto = false;
+            continue;
+        }
+        if (temporal.numOrdenes == temporal.capacidadOrdenes &&
+            !ampliarOrdenes(&temporal)) {
+            delete[] dato.getDetalles();
+            correcto = false;
+            continue;
+        }
+        temporal.ordenes[temporal.numOrdenes++] = dato;
+    }
+
+    if (correcto && archivo.peek() != char_traits<char>::eof()) {
+        correcto = false;
+    }
+    if (correcto) {
+        int maxIdVehiculo = 0;
+        int maxIdMecanico = 0;
+        int maxIdRepuesto = 0;
+        int maxIdOrden = 0;
+        for (int i = 0; correcto && i < temporal.numVehiculos; ++i) {
+            const Vehiculo& actual = temporal.vehiculos[i];
+            if (actual.getId() > maxIdVehiculo) {
+                maxIdVehiculo = actual.getId();
+            }
+            for (int j = 0; j < i; ++j) {
+                if (actual.getId() == temporal.vehiculos[j].getId() ||
+                    strcmp(actual.getPlaca(),
+                           temporal.vehiculos[j].getPlaca()) == 0) {
+                    correcto = false;
+                    break;
+                }
+            }
+        }
+        for (int i = 0; correcto && i < temporal.numMecanicos; ++i) {
+            const Mecanico& actual = temporal.mecanicos[i];
+            if (actual.getId() > maxIdMecanico) {
+                maxIdMecanico = actual.getId();
+            }
+            for (int j = 0; j < i; ++j) {
+                if (actual.getId() == temporal.mecanicos[j].getId() ||
+                    strcmp(actual.getCedula(),
+                           temporal.mecanicos[j].getCedula()) == 0) {
+                    correcto = false;
+                    break;
+                }
+            }
+        }
+        for (int i = 0; correcto && i < temporal.numRepuestos; ++i) {
+            const Repuesto& actual = temporal.repuestos[i];
+            if (actual.getId() > maxIdRepuesto) {
+                maxIdRepuesto = actual.getId();
+            }
+            for (int j = 0; j < i; ++j) {
+                if (actual.getId() == temporal.repuestos[j].getId() ||
+                    strcmp(actual.getCodigo(),
+                           temporal.repuestos[j].getCodigo()) == 0) {
+                    correcto = false;
+                    break;
+                }
+            }
+        }
+        for (int i = 0; correcto && i < temporal.numOrdenes; ++i) {
+            OrdenServicio& orden = temporal.ordenes[i];
+            if (orden.getId() > maxIdOrden) {
+                maxIdOrden = orden.getId();
+            }
+            correcto = buscarVehiculoPorID(&temporal, orden.getIdVehiculo()) != nullptr &&
+                       buscarMecanicoPorID(&temporal, orden.getIdMecanico()) != nullptr;
+            for (int j = 0; correcto && j < i; ++j) {
+                correcto = orden.getId() != temporal.ordenes[j].getId();
+            }
+            for (int j = 0; correcto && j < orden.getNumDetalles(); ++j) {
+                correcto = buscarRepuestoPorID(
+                    &temporal, orden.getDetalles()[j].getIdRepuesto()) != nullptr;
+            }
+        }
+        correcto = correcto &&
+                   siguienteIdVehiculo > maxIdVehiculo &&
+                   siguienteIdMecanico > maxIdMecanico &&
+                   siguienteIdRepuesto > maxIdRepuesto &&
+                   siguienteIdOrden > maxIdOrden;
+    }
+    if (!correcto) {
+        liberarSistema(&temporal);
+        cerr << "ERROR: El archivo binario está incompleto o contiene datos inválidos.\n";
+        return false;
+    }
+
+    temporal.siguienteIdVehiculo = siguienteIdVehiculo;
+    temporal.siguienteIdMecanico = siguienteIdMecanico;
+    temporal.siguienteIdRepuesto = siguienteIdRepuesto;
+    temporal.siguienteIdOrden = siguienteIdOrden;
+    liberarSistema(s);
+    *s = temporal;
+    cout << "Datos cargados desde " << ARCHIVO_BINARIO << ".\n";
+    return true;
+}
+
 int main() {
     // El fuente es UTF-8; MinGW convierte sus literales a CP1252 al compilar.
 #ifdef _WIN32
@@ -2244,17 +2798,19 @@ int main() {
     }
 #endif
 
-    Taller taller = {};
-    copiarTexto(taller.nombre, sizeof(taller.nombre), "Autoservicio El Lago");
-    copiarTexto(taller.rif, sizeof(taller.rif), "J-00000000-0");
-    copiarTexto(taller.direccion, sizeof(taller.direccion),
-                "Dirección pendiente de configurar");
-    copiarTexto(taller.telefono, sizeof(taller.telefono),
-                "Teléfono pendiente");
+    Taller taller;
+    taller.setNombre("Autoservicio El Lago");
+    taller.setRif("J-00000000-0");
+    taller.setDireccion("Dirección pendiente de configurar");
+    taller.setTelefono("Teléfono pendiente");
 
     SistemaTaller sistema = {};
     if (!inicializarSistema(&sistema, taller)) {
         cerr << "ERROR: No fue posible reservar la memoria inicial del sistema.\n";
+        return 1;
+    }
+    if (!cargarSistemaBinario(&sistema)) {
+        liberarSistema(&sistema);
         return 1;
     }
 
@@ -2262,7 +2818,7 @@ int main() {
     while (!salir) {
         cout << "\n============================================\n"
              << "   SISTEMA DE GESTIÓN DE TALLER MECÁNICO\n"
-             << "   Taller: " << sistema.taller.nombre << '\n'
+             << "   Taller: " << sistema.taller.getNombre() << '\n'
              << "============================================\n"
              << "1. Gestión de vehículos\n"
              << "2. Gestión de mecánicos\n"
@@ -2279,7 +2835,7 @@ int main() {
             case 3: menuInventario(&sistema); break;
             case 4: menuOrdenes(&sistema); break;
             case 0:
-                if (confirmar("salir del programa (los datos en memoria se perderán)")) {
+                if (confirmar("salir del programa y guardar los datos")) {
                     salir = true;
                 }
                 break;
@@ -2288,7 +2844,11 @@ int main() {
         }
     }
 
+    bool guardado = guardarSistemaBinario(&sistema);
+    if (guardado) {
+        cout << "Datos guardados en " << ARCHIVO_BINARIO << ".\n";
+    }
     liberarSistema(&sistema);
     cout << "Memoria liberada. Hasta luego.\n";
-    return 0;
+    return guardado ? 0 : 1;
 }
