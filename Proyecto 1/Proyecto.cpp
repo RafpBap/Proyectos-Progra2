@@ -1399,16 +1399,9 @@ void mostrarVehiculo(Vehiculo* vehiculo) {
         cout << "No se encontró el vehículo solicitado.\n";
         return;
     }
-<<<<<<< HEAD
-    cout << "Vehículo #" << vehiculo->getId() << " | " << vehiculo->getPlaca()
-         << " | " << vehiculo->getMarca() << " " << vehiculo->getModelo()
-         << " | Año " << vehiculo->getAnio() << " | "
-         << vehiculo->getKilometraje() << " km\n"
-=======
     cout << "Vehículo #" << vehiculo->getId() << " | " << vehiculo->getPlaca() << " | "
          << vehiculo->getMarca() << " " << vehiculo->getModelo() << " | Año "
          << vehiculo->getAnio() << " | " << vehiculo->getKilometraje() << " km\n"
->>>>>>> d378b8f9f72f43766e43fe310738c89ec6d33211
          << "  Propietario: " << vehiculo->getNombrePropietario()
          << " | Cédula/RIF: " << vehiculo->getCedulaPropietario()
          << " | Teléfono: " << vehiculo->getTelefonoPropietario()
@@ -1424,19 +1417,10 @@ void mostrarListaVehiculos(Vehiculo** vehiculos, int cantidad) {
          << setw(25) << "Vehículo" << setw(7) << "Año"
          << setw(12) << "Km" << "Propietario\n";
     for (int i = 0; i < cantidad; ++i) {
-<<<<<<< HEAD
-        string nombre = string(vehiculos[i]->getMarca()) + " " +
-                        vehiculos[i]->getModelo();
-        cout << left << setw(5) << vehiculos[i]->getId() << setw(10)
-             << vehiculos[i]->getPlaca() << setw(25) << nombre << setw(7)
-             << vehiculos[i]->getAnio() << setw(12)
-             << vehiculos[i]->getKilometraje()
-=======
         string nombre = string(vehiculos[i]->getMarca()) + " " + vehiculos[i]->getModelo();
         cout << left << setw(5) << vehiculos[i]->getId() << setw(10)
              << vehiculos[i]->getPlaca() << setw(25) << nombre << setw(7)
              << vehiculos[i]->getAnio() << setw(12) << vehiculos[i]->getKilometraje()
->>>>>>> d378b8f9f72f43766e43fe310738c89ec6d33211
              << vehiculos[i]->getNombrePropietario() << '\n';
     }
     cout << "Total de vehículos: " << cantidad << '\n';
@@ -1444,15 +1428,6 @@ void mostrarListaVehiculos(Vehiculo** vehiculos, int cantidad) {
 
 bool leerDatosVehiculo(Vehiculo& datos, bool& cancelado, bool incluirPlaca) {
     datos = Vehiculo();
-<<<<<<< HEAD
-    char placa[10] = {};
-    char marca[50] = {};
-    char modelo[50] = {};
-    char nombrePropietario[100] = {};
-    char cedulaPropietario[20] = {};
-    char telefonoPropietario[20] = {};
-    int anio = 0;
-=======
     char placa[10] = "";
     char marca[50] = "";
     char modelo[50] = "";
@@ -1461,24 +1436,17 @@ bool leerDatosVehiculo(Vehiculo& datos, bool& cancelado, bool incluirPlaca) {
     char telefonoPropietario[20] = "";
     int anio = 0;
 
->>>>>>> d378b8f9f72f43766e43fe310738c89ec6d33211
     if (incluirPlaca) {
         if (!leerCampoRegistro("Placa (6-7 caracteres): ", placa,
                                sizeof(placa), cancelado)) {
             return false;
         }
-<<<<<<< HEAD
-        string placaNormalizada = mayusculas(placa);
-        copiarTexto(placa, sizeof(placa), placaNormalizada.c_str());
-=======
         string placaMayuscula = mayusculas(placa);
         copiarTexto(placa, sizeof(placa), placaMayuscula.c_str());
->>>>>>> d378b8f9f72f43766e43fe310738c89ec6d33211
         if (!placaValida(placa)) {
             cout << "ERROR: La placa debe ser alfanumérica y tener 6 o 7 caracteres.\n";
             return false;
         }
-        datos.setPlaca(placa);
     }
     if (!leerCampoRegistro("Marca: ", marca, sizeof(marca), cancelado) ||
         !leerCampoRegistro("Modelo: ", modelo, sizeof(modelo), cancelado) ||
@@ -1486,30 +1454,19 @@ bool leerDatosVehiculo(Vehiculo& datos, bool& cancelado, bool incluirPlaca) {
         !leerCampoRegistro("Nombre del propietario: ", nombrePropietario,
                            sizeof(nombrePropietario), cancelado) ||
         !leerCampoRegistro("Cédula/RIF del propietario: ",
-<<<<<<< HEAD
-                           cedulaPropietario,
-                           sizeof(cedulaPropietario), cancelado) ||
-        !leerCampoRegistro("Teléfono del propietario: ",
-                           telefonoPropietario,
-                           sizeof(telefonoPropietario), cancelado)) {
-=======
                            cedulaPropietario, sizeof(cedulaPropietario),
                            cancelado) ||
         !leerCampoRegistro("Teléfono del propietario: ",
                            telefonoPropietario, sizeof(telefonoPropietario),
                            cancelado)) {
->>>>>>> d378b8f9f72f43766e43fe310738c89ec6d33211
         return false;
     }
     if (anio < 1950 || anio > 2027 || !cedulaValida(cedulaPropietario)) {
         cout << "ERROR: Verifique el año y la cédula/RIF ingresados.\n";
         return false;
     }
-<<<<<<< HEAD
-=======
 
     datos.setPlaca(placa);
->>>>>>> d378b8f9f72f43766e43fe310738c89ec6d33211
     datos.setMarca(marca);
     datos.setModelo(modelo);
     datos.setAnio(anio);
@@ -1698,15 +1655,9 @@ void mostrarListaMecanicos(Mecanico** lista, int cantidad,
          << setw(18) << "Cédula" << setw(16) << "Especialidad"
          << "Órdenes abiertas\n";
     for (int i = 0; i < cantidad; ++i) {
-<<<<<<< HEAD
-        cout << left << setw(5) << lista[i]->getId() << setw(24)
-             << lista[i]->getNombre() << setw(18) << lista[i]->getCedula()
-             << setw(16) << lista[i]->getEspecialidad()
-=======
         cout << left << setw(5) << lista[i]->getId() << setw(24) << lista[i]->getNombre()
              << setw(18) << lista[i]->getCedula() << setw(16)
              << lista[i]->getEspecialidad()
->>>>>>> d378b8f9f72f43766e43fe310738c89ec6d33211
              << contarOrdenesAbiertasMecanico(s, lista[i]->getId()) << '\n';
     }
 }
@@ -1723,14 +1674,9 @@ void menuMecanicos(SistemaTaller* s) {
         if (opcion == 1) {
             Mecanico datos = {};
             bool cancelado = false;
-<<<<<<< HEAD
-            char nombre[100] = {};
-            char cedula[20] = {};
-=======
             char nombre[100] = "";
             char cedula[20] = "";
             char especialidadTexto[20] = "";
->>>>>>> d378b8f9f72f43766e43fe310738c89ec6d33211
             if (!leerCampoRegistro("Nombre completo: ", nombre,
                                    sizeof(nombre), cancelado) ||
                 !leerCampoRegistro("Cédula: ", cedula,
@@ -1745,18 +1691,10 @@ void menuMecanicos(SistemaTaller* s) {
                 return;
             }
             especialidad = mayusculas(recortar(especialidad).c_str());
-<<<<<<< HEAD
-            datos.setNombre(nombre);
-            datos.setCedula(cedula);
-            datos.setEspecialidad(especialidad.c_str());
-            if (!especialidadValida(datos.getEspecialidad()) ||
-                !cedulaValida(datos.getCedula())) {
-=======
             copiarTexto(especialidadTexto, sizeof(especialidadTexto),
                         especialidad.c_str());
             if (!especialidadValida(especialidadTexto) ||
                 !cedulaValida(cedula)) {
->>>>>>> d378b8f9f72f43766e43fe310738c89ec6d33211
                 cout << "ERROR: La cédula o especialidad no es válida.\n";
                 continue;
             }
@@ -1776,12 +1714,7 @@ void menuMecanicos(SistemaTaller* s) {
             } else if (r != EXITO) {
                 cout << "ERROR: No se pudo registrar el mecánico.\n";
             } else {
-<<<<<<< HEAD
-                cout << "Mecánico #" << creado->getId() << " ("
-                     << creado->getNombre()
-=======
                 cout << "Mecánico #" << creado->getId() << " (" << creado->getNombre()
->>>>>>> d378b8f9f72f43766e43fe310738c89ec6d33211
                      << ") registrado.\n";
             }
         } else if (opcion == 2) {
@@ -1793,14 +1726,8 @@ void menuMecanicos(SistemaTaller* s) {
             if (m == nullptr) {
                 cout << "No existe un mecánico con ID " << id << ".\n";
             } else {
-<<<<<<< HEAD
-                cout << "Mecánico #" << m->getId() << " - " << m->getNombre()
-                     << " | " << m->getCedula() << " | "
-                     << m->getEspecialidad()
-=======
                 cout << "Mecánico #" << m->getId() << " - " << m->getNombre() << " | "
                      << m->getCedula() << " | " << m->getEspecialidad()
->>>>>>> d378b8f9f72f43766e43fe310738c89ec6d33211
                      << " | Órdenes abiertas: "
                      << contarOrdenesAbiertasMecanico(s, m->getId()) << '\n';
             }
@@ -1828,20 +1755,10 @@ void mostrarRepuestos(Repuesto** lista, int cantidad) {
          << setw(32) << "Nombre" << setw(12) << "Precio"
          << setw(9) << "Stock" << "Estado\n";
     for (int i = 0; i < cantidad; ++i) {
-<<<<<<< HEAD
-        cout << left << setw(5) << lista[i]->getId() << setw(16)
-             << lista[i]->getCodigo() << setw(32) << lista[i]->getNombre()
-             << fixed << setprecision(2) << setw(12) << lista[i]->getPrecio()
-             << setw(9) << lista[i]->getStock()
-             << (lista[i]->getStock() <= lista[i]->getStockMinimo()
-                     ? "BAJO STOCK"
-                     : "OK")
-=======
         cout << left << setw(5) << lista[i]->getId() << setw(16) << lista[i]->getCodigo()
              << setw(32) << lista[i]->getNombre() << fixed << setprecision(2)
              << setw(12) << lista[i]->getPrecio() << setw(9) << lista[i]->getStock()
              << (lista[i]->getStock() <= lista[i]->getStockMinimo() ? "BAJO STOCK" : "OK")
->>>>>>> d378b8f9f72f43766e43fe310738c89ec6d33211
              << '\n';
     }
 }
@@ -1859,17 +1776,10 @@ void menuInventario(SistemaTaller* s) {
         if (opcion == 1) {
             Repuesto datos = {};
             bool cancelado = false;
-<<<<<<< HEAD
-            char codigo[20] = {};
-            char nombre[100] = {};
-            char marca[50] = {};
-            float precio = 0;
-=======
             char codigo[20] = "";
             char nombre[100] = "";
             char marca[50] = "";
             float precio = 0.0f;
->>>>>>> d378b8f9f72f43766e43fe310738c89ec6d33211
             int stock = 0;
             int stockMinimo = 0;
             if (!leerCampoRegistro("Código único: ", codigo,
@@ -1910,14 +1820,8 @@ void menuInventario(SistemaTaller* s) {
             } else if (r != EXITO) {
                 cout << "ERROR: No se pudo registrar el repuesto.\n";
             } else {
-<<<<<<< HEAD
-                cout << "Repuesto #" << creado->getId() << " ("
-                     << creado->getCodigo() << " - " << creado->getNombre()
-                     << ") registrado.\n";
-=======
                 cout << "Repuesto #" << creado->getId() << " (" << creado->getCodigo()
                      << " - " << creado->getNombre() << ") registrado.\n";
->>>>>>> d378b8f9f72f43766e43fe310738c89ec6d33211
             }
         } else if (opcion == 2) {
             cout << "1) ID  2) Código  3) Nombre parcial\n";
@@ -1978,12 +1882,7 @@ void menuInventario(SistemaTaller* s) {
             Resultado estado = registrarEntradaRepuesto(s, id, cantidad);
             if (estado == EXITO) {
                 cout << "Entrada registrada para " << r->getCodigo() << " - "
-<<<<<<< HEAD
-                     << r->getNombre() << ". Stock actual: " << r->getStock()
-                     << ".\n";
-=======
                      << r->getNombre() << ". Stock actual: " << r->getStock() << ".\n";
->>>>>>> d378b8f9f72f43766e43fe310738c89ec6d33211
             } else {
                 cout << "ERROR: No se pudo registrar la entrada (verifique el ID, "
                      "la cantidad y el límite de stock).\n";
@@ -2058,16 +1957,9 @@ void mostrarOrden(OrdenServicio* orden, SistemaTaller* s) {
     }
     cout << '\n';
     if (vehiculo != nullptr) {
-<<<<<<< HEAD
-        cout << "Vehículo: " << vehiculo->getPlaca() << " - "
-             << vehiculo->getMarca() << " " << vehiculo->getModelo() << " ("
-             << orden->getKilometrajeIngreso() << " km)\nDueño: "
-             << vehiculo->getNombrePropietario() << '\n';
-=======
         cout << "Vehículo: " << vehiculo->getPlaca() << " - " << vehiculo->getMarca()
              << " " << vehiculo->getModelo() << " (" << orden->getKilometrajeIngreso()
              << " km)\nDueño: " << vehiculo->getNombrePropietario() << '\n';
->>>>>>> d378b8f9f72f43766e43fe310738c89ec6d33211
     }
     if (mecanico != nullptr) {
         cout << "Mecánico: " << mecanico->getNombre() << " ("
@@ -2079,19 +1971,6 @@ void mostrarOrden(OrdenServicio* orden, SistemaTaller* s) {
          << setw(12) << "Total" << '\n';
     float totalRepuestos = 0;
     for (int i = 0; i < orden->getNumDetalles(); ++i) {
-<<<<<<< HEAD
-        const DetalleOrden& detalle = orden->getDetalles()[i];
-        Repuesto* r = buscarRepuestoPorID(s, detalle.getIdRepuesto());
-        float parcial =
-            detalle.getCantidad() * detalle.getPrecioUnitario();
-        totalRepuestos += parcial;
-        cout << left << setw(16)
-             << (r == nullptr ? "NO DISPONIBLE" : r->getCodigo())
-             << setw(32)
-             << (r == nullptr ? "Repuesto eliminado" : r->getNombre())
-             << right << setw(7) << detalle.getCantidad() << setw(12)
-             << fixed << setprecision(2) << detalle.getPrecioUnitario()
-=======
         Repuesto* r = buscarRepuestoPorID(s, orden->getDetalles()[i].getIdRepuesto());
         float parcial =
             orden->getDetalles()[i].getCantidad() * orden->getDetalles()[i].getPrecioUnitario();
@@ -2100,7 +1979,6 @@ void mostrarOrden(OrdenServicio* orden, SistemaTaller* s) {
              << setw(32) << (r == nullptr ? "Repuesto eliminado" : r->getNombre())
              << right << setw(7) << orden->getDetalles()[i].getCantidad() << setw(12)
              << fixed << setprecision(2) << orden->getDetalles()[i].getPrecioUnitario()
->>>>>>> d378b8f9f72f43766e43fe310738c89ec6d33211
              << setw(12) << parcial << '\n';
     }
     cout << "Repuestos:   " << fixed << setprecision(2) << totalRepuestos
@@ -2120,13 +1998,8 @@ void mostrarListaOrdenes(OrdenServicio** lista, int cantidad,
     for (int i = 0; i < cantidad; ++i) {
         Vehiculo* v = buscarVehiculoPorID(s, lista[i]->getIdVehiculo());
         Mecanico* m = buscarMecanicoPorID(s, lista[i]->getIdMecanico());
-<<<<<<< HEAD
-        cout << left << setw(8) << lista[i]->getId() << setw(14)
-             << lista[i]->getEstado() << setw(12) << lista[i]->getFechaApertura()
-=======
         cout << left << setw(8) << lista[i]->getId() << setw(14) << lista[i]->getEstado()
              << setw(12) << lista[i]->getFechaApertura()
->>>>>>> d378b8f9f72f43766e43fe310738c89ec6d33211
              << setw(12) << (v == nullptr ? "N/D" : v->getPlaca())
              << setw(24) << (m == nullptr ? "N/D" : m->getNombre())
              << fixed << setprecision(2) << calcularTotalOrden(lista[i]) << '\n';
@@ -2209,12 +2082,7 @@ void menuAgregarRepuestoOrden(SistemaTaller* s) {
              << "'. Disponible: " << repuesto->getStock()
              << ", solicitado: " << cantidad << ".\n";
     } else if (r == ESTADO_INVALIDO && orden != nullptr) {
-<<<<<<< HEAD
-        cout << "ERROR: La orden #" << orden->getId() << " está "
-             << orden->getEstado()
-=======
         cout << "ERROR: La orden #" << orden->getId() << " está " << orden->getEstado()
->>>>>>> d378b8f9f72f43766e43fe310738c89ec6d33211
              << " y no puede modificarse.\n";
     } else {
         cout << "ERROR: No se pudo agregar el repuesto; compruebe los IDs, "
@@ -2235,12 +2103,7 @@ void menuQuitarRepuestoOrden(SistemaTaller* s) {
              << repuesto->getNombre() << " retirada de la orden #" << orden->getId()
              << "; unidades devueltas al inventario.\n";
     } else if (r == ESTADO_INVALIDO && orden != nullptr) {
-<<<<<<< HEAD
-        cout << "ERROR: La orden #" << orden->getId() << " está "
-             << orden->getEstado()
-=======
         cout << "ERROR: La orden #" << orden->getId() << " está " << orden->getEstado()
->>>>>>> d378b8f9f72f43766e43fe310738c89ec6d33211
              << " y no puede modificarse.\n";
     } else {
         cout << "ERROR: No se pudo quitar esa línea (verifique los IDs y el estado).\n";
@@ -2935,11 +2798,7 @@ int main() {
     }
 #endif
 
-<<<<<<< HEAD
-    Taller taller = {};
-=======
     Taller taller;
->>>>>>> d378b8f9f72f43766e43fe310738c89ec6d33211
     taller.setNombre("Autoservicio El Lago");
     taller.setRif("J-00000000-0");
     taller.setDireccion("Dirección pendiente de configurar");
