@@ -1,0 +1,14 @@
+id,codigo,nombre,marca,precio,stock,stockMinimo,fechaRegistro
+1,FILT-ACE-FR,Filtro de aceite,Fram,18.50,20,5,2026-01-10
+2,FILT-ACE-WIX,Filtro de aceite,Wix,16.75,18,5,2026-01-10
+3,FILT-AIR-KN,Filtro de aire,K&N,42.00,12,3,2026-01-10
+4,BUJIA-NGK-BKR6E,Bujia BKR6E,NGK,9.25,30,8,2026-01-11
+5,BUJIA-BOSCH-FR7,Bujia FR7DC,Bosch,10.50,24,6,2026-01-11
+6,PAST-FREN-TX,Pastilla de freno delantera,Textar,55.00,16,4,2026-01-12
+7,DISCO-BREMBO-280,Disco de freno 280 mm,Brembo,68.00,10,3,2026-01-12
+8,AMORT-MONROE-F,Amortiguador delantero,Monroe,95.75,8,2,2026-01-13
+9,AMORT-KYB-T,Amortiguador trasero,KYB,88.50,8,2,2026-01-13
+10,BAT-MOTOMASTER-48,Bateria 12V 48Ah,MotorMaster,120.00,7,2,2026-01-14
+11,ALT-BOSCH-90,Alternador 90A,Bosch,210.00,5,1,2026-01-14
+12,CORREA-GATES-6PK,Correa serpentina 6PK,Gates,32.80,14,4,2026-01-15
+13,ACEITE-CASTROL-5W30,Aceite sintetico 5W-30 1L,Castrol,14.90,40,10,2026-01-15

@@ -1,4 +1,5 @@
 #include <cctype>
+#include <cfloat>
 #include <cerrno>
 #include <climits>
 #include <clocale>
@@ -13,6 +14,7 @@
 #include <sstream>
 #include <stdexcept>
 #include <string>
+#include <vector>
 #include <utility>
 
 #ifdef _WIN32
@@ -2866,6 +2868,251 @@ bool cargarSistemaBinario(SistemaTaller* s) {
     return true;
 }
 
+string recortarCSV(string texto) {
+    size_t inicio = 0;
+    while (inicio < texto.size() &&
+           isspace(static_cast<unsigned char>(texto[inicio]))) {
+        ++inicio;
+    }
+    size_t fin = texto.size();
+    while (fin > inicio &&
+           isspace(static_cast<unsigned char>(texto[fin - 1]))) {
+        --fin;
+    }
+    return texto.substr(inicio, fin - inicio);
+}
+
+vector<string> separarCSV(const string& linea) {
+    vector<string> campos;
+    string actual;
+    bool comillas = false;
+    for (size_t i = 0; i < linea.size(); ++i) {
+        char caracter = linea[i];
+        if (caracter == '"' ) {
+            if (comillas && i + 1 < linea.size() && linea[i + 1] == '"') {
+                actual += '"';
+                ++i;
+            } else {
+                comillas = !comillas;
+            }
+        } else if (caracter == ',' && !comillas) {
+            campos.push_back(recortarCSV(actual));
+            actual.clear();
+        } else {
+            actual += caracter;
+        }
+    }
+    campos.push_back(recortarCSV(actual));
+    return campos;
+}
+
+bool enteroCSV(const string& texto, int& valor) {
+    if (texto.empty()) {
+        return false;
+    }
+    char* fin = nullptr;
+    errno = 0;
+    long convertido = strtol(texto.c_str(), &fin, 10);
+    if (errno != 0 || fin == texto.c_str() || *fin != '\0' ||
+        convertido < INT_MIN || convertido > INT_MAX) {
+        return false;
+    }
+    valor = static_cast<int>(convertido);
+    return true;
+}
+
+bool flotanteCSV(const string& texto, float& valor) {
+    if (texto.empty()) {
+        return false;
+    }
+    istringstream entrada(texto);
+    float convertido;
+    entrada.imbue(locale::classic());
+    if (!(entrada >> convertido) || !entrada.eof() ||
+        !isfinite(convertido) || convertido < -FLT_MAX ||
+        convertido > FLT_MAX) {
+        return false;
+    }
+    valor = convertido;
+    return true;
+}
+
+bool cargarVehiculosCSV(SistemaTaller* s, const char* ruta) {
+    ifstream archivo(ruta);
+    if (!archivo) {
+        return false;
+    }
+    string linea;
+    getline(archivo, linea);
+    int cargados = 0;
+    while (getline(archivo, linea)) {
+        if (recortarCSV(linea).empty()) {
+            continue;
+        }
+        vector<string> c = separarCSV(linea);
+        if (c.size() != 10) {
+            archivo.close();
+            cerr << "ERROR: Formato invalido en " << ruta << ".\n";
+            return false;
+        }
+        int id, anio, kilometraje;
+        if (!enteroCSV(c[0], id) || !enteroCSV(c[4], anio) ||
+            !enteroCSV(c[5], kilometraje)) {
+            cerr << "ERROR: Datos numericos invalidos en " << ruta << ".\n";
+            return false;
+        }
+        Vehiculo v;
+        v.setId(id);
+        v.setPlaca(c[1].c_str());
+        v.setMarca(c[2].c_str());
+        v.setModelo(c[3].c_str());
+        v.setAnio(anio);
+        v.setKilometraje(kilometraje);
+        v.setNombrePropietario(c[6].c_str());
+        v.setCedulaPropietario(c[7].c_str());
+        v.setTelefonoPropietario(c[8].c_str());
+        v.setFechaRegistro(c[9].c_str());
+        if (!placaValida(v.getPlaca()) || !textoNoVacio(v.getMarca()) ||
+            !textoNoVacio(v.getModelo()) || anio < 1950 || anio > 2027 ||
+            !textoNoVacio(v.getNombrePropietario()) ||
+            !cedulaValida(v.getCedulaPropietario()) ||
+            !textoNoVacio(v.getTelefonoPropietario()) || kilometraje < 0 ||
+            buscarVehiculoPorPlaca(s, v.getPlaca()) != nullptr) {
+            cerr << "ERROR: Vehiculo invalido o duplicado en " << ruta << ".\n";
+            return false;
+        }
+        if (s->numVehiculos == s->capacidadVehiculos && !ampliarVehiculos(s)) {
+            return false;
+        }
+        s->vehiculos[s->numVehiculos++] = v;
+        if (id >= s->siguienteIdVehiculo) {
+            s->siguienteIdVehiculo = id + 1;
+        }
+        ++cargados;
+    }
+    cout << cargados << " vehiculos cargados desde " << ruta << ".\n";
+    return true;
+}
+
+bool cargarMecanicosCSV(SistemaTaller* s, const char* ruta) {
+    ifstream archivo(ruta);
+    if (!archivo) {
+        return false;
+    }
+    string linea;
+    getline(archivo, linea);
+    int cargados = 0;
+    while (getline(archivo, linea)) {
+        if (recortarCSV(linea).empty()) {
+            continue;
+        }
+        vector<string> c = separarCSV(linea);
+        if (c.size() != 5) {
+            cerr << "ERROR: Formato invalido en " << ruta << ".\n";
+            return false;
+        }
+        int id;
+        if (!enteroCSV(c[0], id)) {
+            cerr << "ERROR: ID invalido en " << ruta << ".\n";
+            return false;
+        }
+        Mecanico m;
+        m.setId(id);
+        m.setNombre(c[1].c_str());
+        m.setCedula(c[2].c_str());
+        m.setEspecialidad(c[3].c_str());
+        m.setFechaIngreso(c[4].c_str());
+        if (id <= 0 || !textoNoVacio(m.getNombre()) ||
+            !cedulaValida(m.getCedula()) ||
+            !especialidadValida(m.getEspecialidad()) ||
+            buscarMecanicoPorCedula(s, m.getCedula()) != nullptr) {
+            cerr << "ERROR: Mecanico invalido o duplicado en " << ruta << ".\n";
+            return false;
+        }
+        if (s->numMecanicos == s->capacidadMecanicos && !ampliarMecanicos(s)) {
+            return false;
+        }
+        s->mecanicos[s->numMecanicos++] = m;
+        if (id >= s->siguienteIdMecanico) {
+            s->siguienteIdMecanico = id + 1;
+        }
+        ++cargados;
+    }
+    cout << cargados << " mecanicos cargados desde " << ruta << ".\n";
+    return true;
+}
+
+bool cargarRepuestosCSV(SistemaTaller* s, const char* ruta) {
+    ifstream archivo(ruta);
+    if (!archivo) {
+        return false;
+    }
+    string linea;
+    getline(archivo, linea);
+    int cargados = 0;
+    while (getline(archivo, linea)) {
+        if (recortarCSV(linea).empty()) {
+            continue;
+        }
+        vector<string> c = separarCSV(linea);
+        if (c.size() != 8) {
+            cerr << "ERROR: Formato invalido en " << ruta << ".\n";
+            return false;
+        }
+        int id, stock, stockMinimo;
+        float precio;
+        if (!enteroCSV(c[0], id) || !flotanteCSV(c[4], precio) ||
+            !enteroCSV(c[5], stock) || !enteroCSV(c[6], stockMinimo)) {
+            cerr << "ERROR: Datos numericos invalidos en " << ruta
+                 << " (fila: " << linea << ").\n";
+            return false;
+        }
+        Repuesto r;
+        r.setId(id);
+        r.setCodigo(c[1].c_str());
+        r.setNombre(c[2].c_str());
+        r.setMarca(c[3].c_str());
+        r.setPrecio(precio);
+        r.setStock(stock);
+        r.setStockMinimo(stockMinimo);
+        r.setFechaRegistro(c[7].c_str());
+        if (id <= 0 || !textoNoVacio(r.getCodigo()) ||
+            !textoNoVacio(r.getNombre()) || !textoNoVacio(r.getMarca()) ||
+            !isfinite(r.getPrecio()) || r.getPrecio() <= 0 ||
+            r.getStock() < 0 || r.getStockMinimo() < 0 ||
+            buscarRepuestoPorCodigo(s, r.getCodigo()) != nullptr) {
+            cerr << "ERROR: Repuesto invalido o duplicado en " << ruta << ".\n";
+            return false;
+        }
+        if (s->numRepuestos == s->capacidadRepuestos && !ampliarRepuestos(s)) {
+            return false;
+        }
+        s->repuestos[s->numRepuestos++] = r;
+        if (id >= s->siguienteIdRepuesto) {
+            s->siguienteIdRepuesto = id + 1;
+        }
+        ++cargados;
+    }
+    cout << cargados << " repuestos cargados desde " << ruta << ".\n";
+    return true;
+}
+
+bool cargarDatosInicialesCSV(SistemaTaller* s) {
+    if (s == nullptr ||
+        (s->numVehiculos != 0 || s->numMecanicos != 0 ||
+         s->numRepuestos != 0 || s->numOrdenes != 0)) {
+        return true;
+    }
+    bool completo = true;
+    completo = cargarVehiculosCSV(s, "Datos\\vehiculos.csv") && completo;
+    completo = cargarMecanicosCSV(s, "Datos\\mecanicos.csv") && completo;
+    completo = cargarRepuestosCSV(s, "Datos\\repuestos.csv") && completo;
+    if (!completo) {
+        cerr << "ADVERTENCIA: Los datos iniciales CSV no se cargaron completos.\n";
+    }
+    return completo;
+}
+
 int main() {
     // El fuente es UTF-8; MinGW convierte sus literales a CP1252 al compilar.
 #ifdef _WIN32
@@ -2911,6 +3158,7 @@ int main() {
         liberarSistema(&sistema);
         return 1;
     }
+    cargarDatosInicialesCSV(&sistema);
 
     bool salir = false;
     while (!salir) {

@@ -1,0 +1,9 @@
+id,placa,marca,modelo,anio,kilometraje,nombrePropietario,cedulaPropietario,telefonoPropietario,fechaRegistro
+1,ABC12D,Toyota,Corolla,2022,35000,Rafael Pérez,V-14567891,04141234567,2026-02-01
+2,DEF34G,Chevrolet,Captiva,2021,48000,María González,V-16789012,04241239876,2026-02-02
+3,GHI56J,Ford,Explorer,2020,62000,José Martínez,V-18901235,04161234598,2026-02-03
+4,JKL78M,Honda,Civic,2023,22000,Luisa Rodríguez,V-20123457,04121567890,2026-02-04
+5,MNO90P,Nissan,Frontier,2019,85000,Pedro Hernández,V-22345679,04241567834,2026-02-05
+6,PQR12S,Kia,Picanto,2024,14000,Andrea Torres,V-24567891,04141876543,2026-02-06
+7,STU34V,Hyundai,Tucson,2022,41000,Luis Castillo,V-26789013,04121112233,2026-02-07
+8,VWX56Y,Mazda,CX-5,2021,53000,Carmen Rojas,V-28901235,04241666777,2026-02-08
