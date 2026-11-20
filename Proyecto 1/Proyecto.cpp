@@ -11,6 +11,7 @@
 #include <iostream>
 #include <new>
 #include <sstream>
+#include <stdexcept>
 #include <string>
 #include <utility>
 
@@ -261,6 +262,78 @@ public:
         capacidadDetalles = 0;
     }
 
+    OrdenServicio(const OrdenServicio& otra)
+        : Registro(otra), idVehiculo(otra.idVehiculo),
+          idMecanico(otra.idMecanico), kilometrajeIngreso(otra.kilometrajeIngreso),
+          manoObra(otra.manoObra), detalles(nullptr),
+          numDetalles(otra.numDetalles), capacidadDetalles(otra.capacidadDetalles) {
+        copiarTexto(fechaApertura, sizeof(fechaApertura), otra.fechaApertura);
+        copiarTexto(fechaCierre, sizeof(fechaCierre), otra.fechaCierre);
+        copiarTexto(estado, sizeof(estado), otra.estado);
+        copiarTexto(descripcionFalla, sizeof(descripcionFalla),
+                    otra.descripcionFalla);
+        if (numDetalles > capacidadDetalles ||
+            (numDetalles > 0 && otra.detalles == nullptr)) {
+            throw logic_error("Estado invalido al copiar una orden de servicio.");
+        }
+        if (capacidadDetalles > 0) {
+            detalles = new DetalleOrden[capacidadDetalles]();
+            for (int i = 0; i < numDetalles; ++i) {
+                detalles[i] = otra.detalles[i];
+            }
+        }
+    }
+
+    OrdenServicio(OrdenServicio&& otra) noexcept
+        : Registro(otra), idVehiculo(otra.idVehiculo),
+          idMecanico(otra.idMecanico), kilometrajeIngreso(otra.kilometrajeIngreso),
+          manoObra(otra.manoObra), detalles(otra.detalles),
+          numDetalles(otra.numDetalles), capacidadDetalles(otra.capacidadDetalles) {
+        copiarTexto(fechaApertura, sizeof(fechaApertura), otra.fechaApertura);
+        copiarTexto(fechaCierre, sizeof(fechaCierre), otra.fechaCierre);
+        copiarTexto(estado, sizeof(estado), otra.estado);
+        copiarTexto(descripcionFalla, sizeof(descripcionFalla),
+                    otra.descripcionFalla);
+        otra.detalles = nullptr;
+        otra.numDetalles = 0;
+        otra.capacidadDetalles = 0;
+    }
+
+    OrdenServicio& operator=(const OrdenServicio& otra) {
+        if (this != &otra) {
+            OrdenServicio copia(otra);
+            *this = std::move(copia);
+        }
+        return *this;
+    }
+
+    OrdenServicio& operator=(OrdenServicio&& otra) noexcept {
+        if (this != &otra) {
+            delete[] detalles;
+            setId(otra.getId());
+            idVehiculo = otra.idVehiculo;
+            idMecanico = otra.idMecanico;
+            copiarTexto(fechaApertura, sizeof(fechaApertura), otra.fechaApertura);
+            copiarTexto(fechaCierre, sizeof(fechaCierre), otra.fechaCierre);
+            copiarTexto(estado, sizeof(estado), otra.estado);
+            copiarTexto(descripcionFalla, sizeof(descripcionFalla),
+                        otra.descripcionFalla);
+            kilometrajeIngreso = otra.kilometrajeIngreso;
+            manoObra = otra.manoObra;
+            detalles = otra.detalles;
+            numDetalles = otra.numDetalles;
+            capacidadDetalles = otra.capacidadDetalles;
+            otra.detalles = nullptr;
+            otra.numDetalles = 0;
+            otra.capacidadDetalles = 0;
+        }
+        return *this;
+    }
+
+    ~OrdenServicio() {
+        delete[] detalles;
+    }
+
     int getIdVehiculo() const { return idVehiculo; }
     int getIdMecanico() const { return idMecanico; }
     const char* getFechaApertura() const { return fechaApertura; }
@@ -269,12 +342,80 @@ public:
     const char* getDescripcionFalla() const { return descripcionFalla; }
     int getKilometrajeIngreso() const { return kilometrajeIngreso; }
     float getManoObra() const { return manoObra; }
-    DetalleOrden* getDetalles() { return detalles; }
-    const DetalleOrden* getDetalles() const { return detalles; }
     int getNumDetalles() const { return numDetalles; }
-    int getCapacidadDetalles() const { return capacidadDetalles; }
+    const DetalleOrden& getDetalle(int indice) const {
+        if (indice < 0 || indice >= numDetalles) {
+            throw out_of_range("Indice de detalle de orden fuera de rango.");
+        }
+        return detalles[indice];
+    }
     static size_t capacidadMaximaDescripcion() {
         return sizeof(OrdenServicio().descripcionFalla);
+    }
+
+    bool reservarDetalles(int capacidad) {
+        if (capacidad < numDetalles || capacidad < 0) {
+            return false;
+        }
+        if (capacidad == capacidadDetalles) {
+            return true;
+        }
+        if (capacidad == 0) {
+            delete[] detalles;
+            detalles = nullptr;
+            capacidadDetalles = 0;
+            return true;
+        }
+        DetalleOrden* nuevos = new (nothrow) DetalleOrden[capacidad]();
+        if (nuevos == nullptr) {
+            return false;
+        }
+        for (int i = 0; i < numDetalles; ++i) {
+            nuevos[i] = detalles[i];
+        }
+        delete[] detalles;
+        detalles = nuevos;
+        capacidadDetalles = capacidad;
+        return true;
+    }
+
+    bool agregarDetalle(const DetalleOrden& detalle) {
+        if (numDetalles == capacidadDetalles) {
+            if (capacidadDetalles > INT_MAX / 2 ||
+                !reservarDetalles(capacidadDetalles == 0 ? 2
+                                                         : capacidadDetalles * 2)) {
+                return false;
+            }
+        }
+        detalles[numDetalles++] = detalle;
+        return true;
+    }
+
+    bool ampliarDetalles() {
+        if (capacidadDetalles > INT_MAX / 2) {
+            return false;
+        }
+        return reservarDetalles(capacidadDetalles == 0 ? 2
+                                                       : capacidadDetalles * 2);
+    }
+
+    bool establecerCantidadDetalle(int indice, int cantidad) {
+        if (indice < 0 || indice >= numDetalles || cantidad < 0) {
+            return false;
+        }
+        detalles[indice].setCantidad(cantidad);
+        return true;
+    }
+
+    bool quitarDetalle(int indice) {
+        if (indice < 0 || indice >= numDetalles) {
+            return false;
+        }
+        for (int i = indice; i + 1 < numDetalles; ++i) {
+            detalles[i] = detalles[i + 1];
+        }
+        detalles[--numDetalles] = DetalleOrden();
+        return true;
     }
 
     void setIdVehiculo(int valor) { idVehiculo = valor; }
@@ -291,9 +432,6 @@ public:
     }
     void setKilometrajeIngreso(int valor) { kilometrajeIngreso = valor; }
     void setManoObra(float valor) { manoObra = valor; }
-    void setDetalles(DetalleOrden* valor) { detalles = valor; }
-    void setNumDetalles(int valor) { numDetalles = valor; }
-    void setCapacidadDetalles(int valor) { capacidadDetalles = valor; }
 };
 
 struct SistemaTaller {
@@ -495,12 +633,6 @@ void liberarSistema(SistemaTaller* s) {
     if (s == nullptr) {
         return;
     }
-    for (int i = 0; i < s->numOrdenes; ++i) {
-        delete[] s->ordenes[i].getDetalles();
-        s->ordenes[i].setDetalles(nullptr);
-        s->ordenes[i].setNumDetalles(0);
-        s->ordenes[i].setCapacidadDetalles(0);
-    }
     delete[] s->vehiculos;
     delete[] s->mecanicos;
     delete[] s->repuestos;
@@ -577,31 +709,13 @@ bool ampliarOrdenes(SistemaTaller* s) {
     if (nuevos == nullptr) {
         return false;
     }
-    // La copia conserva la propiedad de cada arreglo de detalles en la orden.
+    // El movimiento transfiere la propiedad de los detalles a la nueva reserva.
     for (int i = 0; i < s->numOrdenes; ++i) {
-        nuevos[i] = s->ordenes[i];
+        nuevos[i] = std::move(s->ordenes[i]);
     }
     delete[] s->ordenes;
     s->ordenes = nuevos;
     s->capacidadOrdenes = nuevaCapacidad;
-    return true;
-}
-
-bool ampliarDetalles(OrdenServicio* orden) {
-    if (orden == nullptr || orden->getCapacidadDetalles() > INT_MAX / 2) {
-        return false;
-    }
-    int nuevaCapacidad = orden->getCapacidadDetalles() * 2;
-    DetalleOrden* nuevos = new (nothrow) DetalleOrden[nuevaCapacidad]();
-    if (nuevos == nullptr) {
-        return false;
-    }
-    for (int i = 0; i < orden->getNumDetalles(); ++i) {
-        nuevos[i] = orden->getDetalles()[i];
-    }
-    delete[] orden->getDetalles();
-    orden->setDetalles(nuevos);
-    orden->setCapacidadDetalles(nuevaCapacidad);
     return true;
 }
 
@@ -984,7 +1098,7 @@ Resultado eliminarRepuesto(SistemaTaller* s, int id) {
     }
     for (int i = 0; i < s->numOrdenes; ++i) {
         for (int j = 0; j < s->ordenes[i].getNumDetalles(); ++j) {
-            if (s->ordenes[i].getDetalles()[j].getIdRepuesto() == id) {
+            if (s->ordenes[i].getDetalle(j).getIdRepuesto() == id) {
                 return TIENE_REFERENCIAS;
             }
         }
@@ -1050,12 +1164,10 @@ Resultado abrirOrden(SistemaTaller* s, int idVehiculo, int idMecanico,
     if (s->numOrdenes == s->capacidadOrdenes && !ampliarOrdenes(s)) {
         return SIN_MEMORIA;
     }
-    DetalleOrden* detalles = new (nothrow) DetalleOrden[2]();
-    if (detalles == nullptr) {
+    OrdenServicio orden = {};
+    if (!orden.reservarDetalles(2)) {
         return SIN_MEMORIA;
     }
-
-    OrdenServicio orden = {};
     orden.setId(s->siguienteIdOrden++);
     orden.setIdVehiculo(idVehiculo);
     orden.setIdMecanico(idMecanico);
@@ -1067,10 +1179,7 @@ Resultado abrirOrden(SistemaTaller* s, int idVehiculo, int idMecanico,
     orden.setDescripcionFalla(falla);
     orden.setKilometrajeIngreso(kilometraje);
     orden.setManoObra(0);
-    orden.setDetalles(detalles);
-    orden.setNumDetalles(0);
-    orden.setCapacidadDetalles(2);
-    s->ordenes[s->numOrdenes] = orden;
+    s->ordenes[s->numOrdenes] = std::move(orden);
     if (creada != nullptr) {
         *creada = &s->ordenes[s->numOrdenes];
     }
@@ -1096,23 +1205,21 @@ Resultado agregarRepuestoAOrden(SistemaTaller* s, int idOrden,
         return STOCK_INSUFICIENTE;
     }
     for (int i = 0; i < orden->getNumDetalles(); ++i) {
-        if (orden->getDetalles()[i].getIdRepuesto() == idRepuesto) {
-            if (orden->getDetalles()[i].getCantidad() > INT_MAX - cantidad) {
+        const DetalleOrden& detalleExistente = orden->getDetalle(i);
+        if (detalleExistente.getIdRepuesto() == idRepuesto) {
+            if (detalleExistente.getCantidad() > INT_MAX - cantidad) {
                 return DESBORDAMIENTO;
             }
-            orden->getDetalles()[i].setCantidad(
-                orden->getDetalles()[i].getCantidad() + cantidad);
+            orden->establecerCantidadDetalle(
+                i, detalleExistente.getCantidad() + cantidad);
             repuesto->setStock(repuesto->getStock() - cantidad);
             return EXITO;
         }
     }
-    if (orden->getNumDetalles() == orden->getCapacidadDetalles() &&
-        !ampliarDetalles(orden)) {
+    DetalleOrden detalle(idRepuesto, cantidad, repuesto->getPrecio());
+    if (!orden->agregarDetalle(detalle)) {
         return SIN_MEMORIA;
     }
-    DetalleOrden detalle(idRepuesto, cantidad, repuesto->getPrecio());
-    orden->getDetalles()[orden->getNumDetalles()] = detalle;
-    orden->setNumDetalles(orden->getNumDetalles() + 1);
     repuesto->setStock(repuesto->getStock() - cantidad);
     return EXITO;
 }
@@ -1128,7 +1235,7 @@ Resultado quitarRepuestoDeOrden(SistemaTaller* s, int idOrden,
     }
     int posicion = -1;
     for (int i = 0; i < orden->getNumDetalles(); ++i) {
-        if (orden->getDetalles()[i].getIdRepuesto() == idRepuesto) {
+        if (orden->getDetalle(i).getIdRepuesto() == idRepuesto) {
             posicion = i;
             break;
         }
@@ -1139,16 +1246,12 @@ Resultado quitarRepuestoDeOrden(SistemaTaller* s, int idOrden,
     Repuesto* repuesto = buscarRepuestoPorID(s, idRepuesto);
     if (repuesto == nullptr ||
         repuesto->getStock() >
-            INT_MAX - orden->getDetalles()[posicion].getCantidad()) {
+            INT_MAX - orden->getDetalle(posicion).getCantidad()) {
         return DESBORDAMIENTO;
     }
     repuesto->setStock(repuesto->getStock() +
-                       orden->getDetalles()[posicion].getCantidad());
-    for (int i = posicion; i + 1 < orden->getNumDetalles(); ++i) {
-        orden->getDetalles()[i] = orden->getDetalles()[i + 1];
-    }
-    orden->setNumDetalles(orden->getNumDetalles() - 1);
-    orden->getDetalles()[orden->getNumDetalles()] = DetalleOrden();
+                       orden->getDetalle(posicion).getCantidad());
+    orden->quitarDetalle(posicion);
     return EXITO;
 }
 
@@ -1185,17 +1288,17 @@ Resultado anularOrden(SistemaTaller* s, int idOrden) {
     }
     for (int i = 0; i < orden->getNumDetalles(); ++i) {
         Repuesto* repuesto =
-            buscarRepuestoPorID(s, orden->getDetalles()[i].getIdRepuesto());
+            buscarRepuestoPorID(s, orden->getDetalle(i).getIdRepuesto());
         if (repuesto == nullptr || repuesto->getStock() >
-            INT_MAX - orden->getDetalles()[i].getCantidad()) {
+            INT_MAX - orden->getDetalle(i).getCantidad()) {
             return DESBORDAMIENTO;
         }
     }
     for (int i = 0; i < orden->getNumDetalles(); ++i) {
         Repuesto* repuesto =
-            buscarRepuestoPorID(s, orden->getDetalles()[i].getIdRepuesto());
+            buscarRepuestoPorID(s, orden->getDetalle(i).getIdRepuesto());
         repuesto->setStock(repuesto->getStock() +
-                           orden->getDetalles()[i].getCantidad());
+                           orden->getDetalle(i).getCantidad());
     }
     orden->setEstado("ANULADA");
     return EXITO;
@@ -1207,8 +1310,8 @@ float calcularTotalOrden(const OrdenServicio* orden) {
     }
     float total = orden->getManoObra();
     for (int i = 0; i < orden->getNumDetalles(); ++i) {
-        total += orden->getDetalles()[i].getCantidad() *
-                 orden->getDetalles()[i].getPrecioUnitario();
+        total += orden->getDetalle(i).getCantidad() *
+                 orden->getDetalle(i).getPrecioUnitario();
     }
     return total;
 }
@@ -1971,14 +2074,15 @@ void mostrarOrden(OrdenServicio* orden, SistemaTaller* s) {
          << setw(12) << "Total" << '\n';
     float totalRepuestos = 0;
     for (int i = 0; i < orden->getNumDetalles(); ++i) {
-        Repuesto* r = buscarRepuestoPorID(s, orden->getDetalles()[i].getIdRepuesto());
+        const DetalleOrden& detalle = orden->getDetalle(i);
+        Repuesto* r = buscarRepuestoPorID(s, detalle.getIdRepuesto());
         float parcial =
-            orden->getDetalles()[i].getCantidad() * orden->getDetalles()[i].getPrecioUnitario();
+            detalle.getCantidad() * detalle.getPrecioUnitario();
         totalRepuestos += parcial;
         cout << left << setw(16) << (r == nullptr ? "NO DISPONIBLE" : r->getCodigo())
              << setw(32) << (r == nullptr ? "Repuesto eliminado" : r->getNombre())
-             << right << setw(7) << orden->getDetalles()[i].getCantidad() << setw(12)
-             << fixed << setprecision(2) << orden->getDetalles()[i].getPrecioUnitario()
+             << right << setw(7) << detalle.getCantidad() << setw(12)
+             << fixed << setprecision(2) << detalle.getPrecioUnitario()
              << setw(12) << parcial << '\n';
     }
     cout << "Repuestos:   " << fixed << setprecision(2) << totalRepuestos
@@ -2440,9 +2544,7 @@ bool guardarOrdenBinaria(ostream& archivo, const OrdenServicio& o) {
         !escribirEnteroBinario(archivo, o.getKilometrajeIngreso()) ||
         !escribirFlotanteBinario(archivo, o.getManoObra()) ||
         o.getNumDetalles() < 0 ||
-        static_cast<uint32_t>(o.getNumDetalles()) > MAX_REGISTROS_BINARIOS ||
-        o.getNumDetalles() > o.getCapacidadDetalles() ||
-        (o.getNumDetalles() > 0 && o.getDetalles() == nullptr)) {
+        static_cast<uint32_t>(o.getNumDetalles()) > MAX_REGISTROS_BINARIOS) {
         return false;
     }
     uint32_t cantidad = static_cast<uint32_t>(o.getNumDetalles());
@@ -2450,7 +2552,7 @@ bool guardarOrdenBinaria(ostream& archivo, const OrdenServicio& o) {
         return false;
     }
     for (int i = 0; i < o.getNumDetalles(); ++i) {
-        const DetalleOrden& d = o.getDetalles()[i];
+        const DetalleOrden& d = o.getDetalle(i);
         if (!escribirEnteroBinario(archivo, d.getIdRepuesto()) ||
             !escribirEnteroBinario(archivo, d.getCantidad()) ||
             !escribirFlotanteBinario(archivo, d.getPrecioUnitario())) {
@@ -2483,8 +2585,7 @@ bool cargarOrdenBinaria(istream& archivo, OrdenServicio& o) {
     }
 
     int capacidad = cantidadDetalles < 2 ? 2 : cantidadDetalles;
-    DetalleOrden* detalles = new (nothrow) DetalleOrden[capacidad]();
-    if (detalles == nullptr) {
+    if (!o.reservarDetalles(capacidad)) {
         return false;
     }
     for (int i = 0; i < cantidadDetalles; ++i) {
@@ -2494,10 +2595,11 @@ bool cargarOrdenBinaria(istream& archivo, OrdenServicio& o) {
             !leerEnteroBinario(archivo, cantidad) ||
             !leerFlotanteBinario(archivo, precio) || idRepuesto <= 0 ||
             cantidad <= 0 || !isfinite(precio) || precio <= 0) {
-            delete[] detalles;
             return false;
         }
-        detalles[i] = DetalleOrden(idRepuesto, cantidad, precio);
+        if (!o.agregarDetalle(DetalleOrden(idRepuesto, cantidad, precio))) {
+            return false;
+        }
     }
     o.setId(id);
     o.setIdVehiculo(idVehiculo);
@@ -2508,9 +2610,6 @@ bool cargarOrdenBinaria(istream& archivo, OrdenServicio& o) {
     o.setDescripcionFalla(falla.c_str());
     o.setKilometrajeIngreso(kilometraje);
     o.setManoObra(manoObra);
-    o.setDetalles(detalles);
-    o.setNumDetalles(cantidadDetalles);
-    o.setCapacidadDetalles(capacidad);
     return true;
 }
 
@@ -2674,11 +2773,10 @@ bool cargarSistemaBinario(SistemaTaller* s) {
         }
         if (temporal.numOrdenes == temporal.capacidadOrdenes &&
             !ampliarOrdenes(&temporal)) {
-            delete[] dato.getDetalles();
             correcto = false;
             continue;
         }
-        temporal.ordenes[temporal.numOrdenes++] = dato;
+        temporal.ordenes[temporal.numOrdenes++] = std::move(dato);
     }
 
     if (correcto && archivo.peek() != char_traits<char>::eof()) {
@@ -2743,7 +2841,7 @@ bool cargarSistemaBinario(SistemaTaller* s) {
             }
             for (int j = 0; correcto && j < orden.getNumDetalles(); ++j) {
                 correcto = buscarRepuestoPorID(
-                    &temporal, orden.getDetalles()[j].getIdRepuesto()) != nullptr;
+                    &temporal, orden.getDetalle(j).getIdRepuesto()) != nullptr;
             }
         }
         correcto = correcto &&
