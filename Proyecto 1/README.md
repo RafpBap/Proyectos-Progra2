@@ -144,7 +144,7 @@ Todas reciben `SistemaTaller* s` como primer parámetro. Un `s` nulo se trata co
 | `listarOrdenesPorEstado(s, estado, &cant)` | Órdenes con el estado dado. | `OrdenServicio**` o `nullptr` |
 | `listarOrdenesPorVehiculo(s, idVeh, &cant)` | Historial de un vehículo. | `OrdenServicio**` o `nullptr` |
 
-Funciones de soporte de memoria: `inicializarSistema`, `liberarSistema` (libera también cada arreglo `detalles`), `ampliarVehiculos`, `ampliarMecanicos`, `ampliarRepuestos`, `ampliarOrdenes` y `ampliarDetalles`. Todas usan `new (nothrow)` y devuelven `false` en vez de dejar el sistema inconsistente.
+Funciones de soporte de memoria: `inicializarSistema`, `liberarSistema`, `ampliarVehiculos`, `ampliarMecanicos`, `ampliarRepuestos` y `ampliarOrdenes`. Las reservas de los arreglos del sistema usan `new (nothrow)` y devuelven `false` si no hay memoria. `OrdenServicio` administra su arreglo `detalles`: `reservarDetalles` y `agregarDetalle` también usan `new (nothrow)`, y el destructor libera el arreglo. Sus operaciones de copia hacen una copia profunda; las de movimiento transfieren la propiedad.
 
 ## Preguntas de análisis
 
@@ -169,14 +169,14 @@ Un detalle de diseño: si ya existe la línea del repuesto y se agregan más uni
 
 ### 3. ¿Qué pasa con los detalles cuando crece el arreglo de órdenes?
 
-Cada `OrdenServicio` guarda un puntero `detalles` a su propio arreglo dinámico. Cuando `ampliarOrdenes` duplica el arreglo de órdenes, `nuevos[i] = s->ordenes[i]` hace una **copia superficial**: copia el puntero `detalles`, `numDetalles` y `capacidadDetalles`, pero no los datos de los detalles. Luego `delete[] s->ordenes` libera solo el arreglo de órdenes. Como `OrdenServicio` no tiene destructor, no se liberan los detalles, y el puntero copiado en el arreglo nuevo pasa a ser el único dueño. El resultado es que los detalles **no se copian, no se pierden y no se liberan dos veces**.
+Cada `OrdenServicio` es dueña de su arreglo dinámico `detalles` y su destructor lo libera. La copia de una orden crea un arreglo independiente con sus propios detalles; el movimiento, en cambio, transfiere el puntero y deja la orden original vacía. Cuando `ampliarOrdenes` crea un arreglo mayor, mueve las órdenes al nuevo arreglo y luego libera el anterior. Así no se comparte accidentalmente la propiedad ni se liberan los mismos detalles dos veces.
 
 Consecuencias:
 
-- La orden cambia de dirección, pero sus `DetalleOrden` no se mueven, así que sus punteros siguen válidos.
+- La orden cambia de dirección al crecer el arreglo, pero conserva sus detalles al transferir su propiedad.
 - Un `OrdenServicio*` obtenido antes del redimensionamiento queda colgante, igual que en la pregunta 1.
-- `liberarSistema` recorre las órdenes y hace `delete[]` de cada `detalles` antes de liberar el arreglo de órdenes.
-- Es un caso aparte del crecimiento de `detalles`: `ampliarDetalles` duplica el arreglo de una sola orden (de 2 a 4, y así) y deja `orden->detalles` apuntando al nuevo. Solo se invalidan los punteros a `DetalleOrden`, no el puntero a la orden.
+- `liberarSistema` libera el arreglo de órdenes con `delete[]`; el destructor de cada orden libera sus propios detalles.
+- `agregarDetalle` amplía automáticamente el arreglo de detalles cuando se llena (de 2 a 4, y así). La clase no expone el puntero del arreglo; los detalles se consultan por índice y se modifican mediante sus operaciones.
 
 En la prueba, la orden #1 recibe 3 repuestos distintos (la capacidad de `detalles` pasa de 2 a 4) y después se abre la orden #5, que fuerza el paso de 4 a 8 órdenes. La orden #1 se muestra con sus tres líneas intactas, y el programa termina sin errores de memoria.
 
