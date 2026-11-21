@@ -2,11 +2,12 @@
 #include <cfloat>
 #include <cerrno>
 #include <climits>
-#include <clocale>
+#include <cstdlib>
 #include <cmath>
 #include <cstdint>
 #include <cstring>
 #include <ctime>
+#include <clocale>
 #include <fstream>
 #include <iomanip>
 #include <iostream>
@@ -17,13 +18,13 @@
 #include <vector>
 #include <utility>
 
-#ifdef _WIN32
-#include <windows.h>
-#endif
-
 using namespace std;
 
 void copiarTexto(char* destino, size_t capacidad, const char* origen);
+
+void limpiarTerminal() {
+    system("cls");
+}
 
 class Taller {
 private:
@@ -499,12 +500,27 @@ void copiarTexto(char* destino, size_t capacidad, const char* origen) {
         destino[0] = '\0';
         return;
     }
+    // Convierte las letras acentuadas UTF-8 a bytes de Windows-1252.
     size_t i = 0;
-    while (i + 1 < capacidad && origen[i] != '\0') {
-        destino[i] = origen[i];
-        ++i;
+    size_t j = 0;
+    while (j + 1 < capacidad && origen[i] != '\0') {
+        unsigned char primero = static_cast<unsigned char>(origen[i]);
+        if ((primero == 0xC2 || primero == 0xC3) && origen[i + 1] != '\0') {
+            unsigned char segundo =
+                static_cast<unsigned char>(origen[i + 1]);
+            if (segundo >= 0x80 && segundo <= 0xBF) {
+                unsigned char caracter = static_cast<unsigned char>(
+                    ((primero & 0x1F) << 6) | (segundo & 0x3F));
+                if (caracter >= 0xA0) {
+                    destino[j++] = static_cast<char>(caracter);
+                    i += 2;
+                    continue;
+                }
+            }
+        }
+        destino[j++] = origen[i++];
     }
-    destino[i] = '\0';
+    destino[j] = '\0';
 }
 
 string normalizarTexto(const char* texto) {
@@ -1620,6 +1636,7 @@ void menuBuscarVehiculo(SistemaTaller* s) {
     if (!leerEntero("Opción: ", opcion)) {
         return;
     }
+    limpiarTerminal();
     if (opcion == 1) {
         int id;
         if (leerId("vehículo", id)) {
@@ -1738,6 +1755,7 @@ void menuVehiculos(SistemaTaller* s) {
         if (!leerEntero("Opción: ", opcion)) {
             return;
         }
+        limpiarTerminal();
         switch (opcion) {
             case 1: menuRegistrarVehiculo(s); break;
             case 2: menuBuscarVehiculo(s); break;
@@ -1776,6 +1794,7 @@ void menuMecanicos(SistemaTaller* s) {
         if (!leerEntero("Opción: ", opcion)) {
             return;
         }
+        limpiarTerminal();
         if (opcion == 1) {
             Mecanico datos = {};
             bool cancelado = false;
@@ -1878,6 +1897,7 @@ void menuInventario(SistemaTaller* s) {
         if (!leerEntero("Opción: ", opcion)) {
             return;
         }
+        limpiarTerminal();
         if (opcion == 1) {
             Repuesto datos = {};
             bool cancelado = false;
@@ -1934,6 +1954,7 @@ void menuInventario(SistemaTaller* s) {
             if (!leerEntero("Buscar por: ", tipo)) {
                 return;
             }
+            limpiarTerminal();
             if (tipo == 1) {
                 int id;
                 if (!leerId("repuesto", id)) {
@@ -2282,6 +2303,7 @@ void menuListarOrdenes(SistemaTaller* s) {
     if (!leerEntero("Filtro: ", opcion)) {
         return;
     }
+    limpiarTerminal();
     int cantidad = 0;
     OrdenServicio** lista = nullptr;
     if (opcion == 1) {
@@ -2337,6 +2359,7 @@ void menuOrdenes(SistemaTaller* s) {
         if (!leerEntero("Opción: ", opcion)) {
             return;
         }
+        limpiarTerminal();
         switch (opcion) {
             case 1: menuAbrirOrden(s); break;
             case 2: menuAgregarRepuestoOrden(s); break;
@@ -2990,7 +3013,7 @@ bool cargarVehiculosCSV(SistemaTaller* s, const char* ruta) {
         }
         ++cargados;
     }
-    cout << cargados << " vehiculos cargados desde " << ruta << ".\n";
+    cout << cargados << " vehículos cargados desde vehiculos.csv.\n";
     return true;
 }
 
@@ -3038,7 +3061,7 @@ bool cargarMecanicosCSV(SistemaTaller* s, const char* ruta) {
         }
         ++cargados;
     }
-    cout << cargados << " mecanicos cargados desde " << ruta << ".\n";
+    cout << cargados << " mecánicos cargados desde mecanicos.csv.\n";
     return true;
 }
 
@@ -3093,55 +3116,63 @@ bool cargarRepuestosCSV(SistemaTaller* s, const char* ruta) {
         }
         ++cargados;
     }
-    cout << cargados << " repuestos cargados desde " << ruta << ".\n";
+    cout << cargados << " repuestos cargados desde repuestos.csv.\n";
     return true;
 }
 
-bool cargarDatosInicialesCSV(SistemaTaller* s) {
+bool cargarDatosDesdeCSV(SistemaTaller* s) {
     if (s == nullptr ||
         (s->numVehiculos != 0 || s->numMecanicos != 0 ||
          s->numRepuestos != 0 || s->numOrdenes != 0)) {
-        return true;
+        cout << "No se cargaron los CSV: el sistema ya tiene datos registrados.\n";
+        return false;
     }
+
+    auto buscarCSV = [](const char* nombre) -> string {
+        string candidata = string("Datos\\") + nombre;
+        ifstream prueba(candidata);
+        if (prueba) {
+            return candidata;
+        }
+        candidata = string("Proyecto 1\\Datos\\") + nombre;
+        prueba.close();
+        prueba.open(candidata);
+        if (prueba) {
+            return candidata;
+        }
+        candidata = string("..\\Proyecto 1\\Datos\\") + nombre;
+        prueba.close();
+        prueba.open(candidata);
+        if (prueba) {
+            return candidata;
+        }
+        return "";
+    };
+
+    string rutaVehiculos = buscarCSV("vehiculos.csv");
+    string rutaMecanicos = buscarCSV("mecanicos.csv");
+    string rutaRepuestos = buscarCSV("repuestos.csv");
+    if (rutaVehiculos.empty() || rutaMecanicos.empty() || rutaRepuestos.empty()) {
+        cerr << "ERROR: No se encontraron los archivos CSV en la carpeta Datos.\n";
+        cerr << "Copie vehiculos.csv, mecanicos.csv y repuestos.csv junto al ejecutable.\n";
+        return false;
+    }
+
     bool completo = true;
-    completo = cargarVehiculosCSV(s, "Datos\\vehiculos.csv") && completo;
-    completo = cargarMecanicosCSV(s, "Datos\\mecanicos.csv") && completo;
-    completo = cargarRepuestosCSV(s, "Datos\\repuestos.csv") && completo;
+    completo = cargarVehiculosCSV(s, rutaVehiculos.c_str()) && completo;
+    completo = cargarMecanicosCSV(s, rutaMecanicos.c_str()) && completo;
+    completo = cargarRepuestosCSV(s, rutaRepuestos.c_str()) && completo;
     if (!completo) {
-        cerr << "ADVERTENCIA: Los datos iniciales CSV no se cargaron completos.\n";
+        cerr << "ADVERTENCIA: Los datos CSV no se cargaron completos.\n";
     }
     return completo;
 }
 
 int main() {
-    // El fuente es UTF-8; MinGW convierte sus literales a CP1252 al compilar.
-#ifdef _WIN32
     if (setlocale(LC_ALL, ".1252") == nullptr) {
-#else
-    if (setlocale(LC_ALL, "") == nullptr) {
-#endif
-        cerr << "ERROR: No fue posible configurar la locale del sistema.\n";
+        cerr << "ERROR: No fue posible configurar la locale Windows-1252.\n";
         return 1;
     }
-#ifdef _WIN32
-    HANDLE entrada = GetStdHandle(STD_INPUT_HANDLE);
-    DWORD modoEntrada;
-    if (entrada != INVALID_HANDLE_VALUE &&
-        GetConsoleMode(entrada, &modoEntrada) &&
-        !SetConsoleCP(1252)) {
-        cerr << "ERROR: No fue posible configurar la entrada de consola para Windows-1252.\n";
-        return 1;
-    }
-
-    HANDLE salida = GetStdHandle(STD_OUTPUT_HANDLE);
-    DWORD modoSalida;
-    if (salida != INVALID_HANDLE_VALUE &&
-        GetConsoleMode(salida, &modoSalida) &&
-        !SetConsoleOutputCP(1252)) {
-        cerr << "ERROR: No fue posible configurar la salida de consola para Windows-1252.\n";
-        return 1;
-    }
-#endif
 
     Taller taller;
     taller.setNombre("Autoservicio El Lago");
@@ -3158,7 +3189,6 @@ int main() {
         liberarSistema(&sistema);
         return 1;
     }
-    cargarDatosInicialesCSV(&sistema);
 
     bool salir = false;
     while (!salir) {
@@ -3170,16 +3200,19 @@ int main() {
              << "2. Gestión de mecánicos\n"
              << "3. Inventario de repuestos\n"
              << "4. Órdenes de servicio\n"
+             << "8. Cargar datos desde CSV\n"
              << "0. Salir\n";
         int opcion;
         if (!leerEntero("Seleccione una opción: ", opcion)) {
             break;
         }
+        limpiarTerminal();
         switch (opcion) {
             case 1: menuVehiculos(&sistema); break;
             case 2: menuMecanicos(&sistema); break;
             case 3: menuInventario(&sistema); break;
             case 4: menuOrdenes(&sistema); break;
+            case 8: cargarDatosDesdeCSV(&sistema); break;
             case 0:
                 if (confirmar("salir del programa y guardar los datos")) {
                     salir = true;
