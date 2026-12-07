@@ -1,0 +1,29 @@
+1
+1
+TST901
+Toyota
+Corolla
+2025
+12000
+Caso Uno
+V-9001
+0414-9000001
+1
+1
+TST902
+Ford
+Fiesta
+2024
+13000
+Caso Dos
+V-9002
+0414-9000002
+1
+1
+TST903
+Nissan
+Sentra
+2023
+14000
+Caso Tres
+0

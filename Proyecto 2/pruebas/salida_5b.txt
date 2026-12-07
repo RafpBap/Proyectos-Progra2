@@ -1,0 +1,52 @@
+
+===== SISTEMA DE GESTION DE TALLER =====
+Taller: Autoservicio El Lago
+
+1. Gestion de Vehiculos
+2. Gestion de Mecanicos
+3. Inventario de Repuestos
+4. Ordenes de Servicio
+5. Reportes
+6. Mantenimiento
+0. Salir
+Opcion: 
+1. Registrar
+2. Listar
+3. Entrada
+4. Cambiar precio
+5. Eliminar
+Opcion: 1 - ACE-001 Repuesto 1 | 26
+2 - FIL-002 Repuesto 2 | 26
+3 - BUJ-003 Repuesto 3 | 32
+4 - PAST-004 Repuesto 4 | 10
+5 - BAT-005 Repuesto 5 | 34
+6 - COR-006 Repuesto 6 | 34
+7 - AMO-007 Repuesto 7 | 40
+8 - FRE-008 Repuesto 8 | 40
+9 - ACEITE09 Repuesto 9 | 44
+10 - FILTRO10 Repuesto 10 | 45
+11 - BOMB11 Repuesto 11 | 49
+12 - LLAN12 Repuesto 12 | 50
+13 - DISC13 Repuesto 13 | 54
+14 - SEN14 Repuesto 14 | 56
+15 - VALV15 Repuesto 15 | 58
+
+1. Gestion de Vehiculos
+2. Gestion de Mecanicos
+3. Inventario de Repuestos
+4. Ordenes de Servicio
+5. Reportes
+6. Mantenimiento
+0. Salir
+Opcion: 
+1. Integridad
+2. Backup
+Opcion: 
+1. Gestion de Vehiculos
+2. Gestion de Mecanicos
+3. Inventario de Repuestos
+4. Ordenes de Servicio
+5. Reportes
+6. Mantenimiento
+0. Salir
+Opcion: Hasta luego.
