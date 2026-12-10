@@ -1,0 +1,2 @@
+=> 4 - PAST-004 Repuesto 4 | 32
+<= 4 - PAST-004 Repuesto 4 | 10

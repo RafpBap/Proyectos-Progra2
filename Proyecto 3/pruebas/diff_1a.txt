@@ -1,0 +1,3 @@
+=> Opcion: Placa: Marca: Modelo: Anio: Kilometraje: Propietario: Cedula propietario: Telefono: 
+<= Opcion: Placa: Marca: Modelo: Anio: Kilometraje: Propietario: Cedula propietario: Telefono: Operacion completada.
+<= 

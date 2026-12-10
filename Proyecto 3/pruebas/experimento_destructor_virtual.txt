@@ -1,0 +1,19 @@
+Experiment: user-defined destructor in Vehiculo
+Exit code: 
+1
+In file included from C:\Users\TECNO\Proyectos\Programacion\repositorios de github\Proyectos Progra2\TallerMecanico_v3\vehiculos\Vehiculo.cpp:1:
+C:\Users\TECNO\Proyectos\Programacion\repositorios de github\Proyectos Progra2\TallerMecanico_v3\vehiculos\Vehiculo.hpp:57:53: error: static assertion failed: Vehiculo debe ser trivialmente copiable
+   57 | static_assert(std::is_trivially_copyable<Vehiculo>::value, "Vehiculo debe ser trivialmente copiable");
+      |               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~
+
+Experiment: virtual function in Vehiculo
+Exit code: 
+1
+In file included from C:\Users\TECNO\Proyectos\Programacion\repositorios de github\Proyectos Progra2\TallerMecanico_v3\vehiculos\Vehiculo.cpp:1:
+C:\Users\TECNO\Proyectos\Programacion\repositorios de github\Proyectos Progra2\TallerMecanico_v3\vehiculos\Vehiculo.hpp:56:32: error: static assertion failed: Vehiculo debe conservar el formato binario del Proyecto 2
+   56 | static_assert(sizeof(Vehiculo) == 288, "Vehiculo debe conservar el formato binario del Proyecto 2");
+      |               ~~~~~~~~~~~~~~~~~^~~~~~
+  • the comparison reduces to '(296 == 288)'
+C:\Users\TECNO\Proyectos\Programacion\repositorios de github\Proyectos Progra2\TallerMecanico_v3\vehiculos\Vehiculo.hpp:57:53: error: static assertion failed: Vehiculo debe ser trivialmente copiable
+   57 | static_assert(std::is_trivially_copyable<Vehiculo>::value, "Vehiculo debe ser trivialmente copiable");
+      |               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~

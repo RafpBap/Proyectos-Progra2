@@ -1,0 +1,21 @@
+--- make clean ---
+powershell -NoProfile -Command "Get-ChildItem -Recurse -File | Where-Object { $_.Extension -eq '.o' -or $_.Extension -eq '.d' -or $_.Name -eq 'taller.exe' } | Remove-Item -Force"
+--- make ---
+g++ -std=c++17 -Wall -Wextra -MMD -MP -c main.cpp -o main.o
+g++ -std=c++17 -Wall -Wextra -MMD -MP -c taller/OperacionesTaller.cpp -o taller/OperacionesTaller.o
+g++ -std=c++17 -Wall -Wextra -MMD -MP -c taller/Taller.cpp -o taller/Taller.o
+g++ -std=c++17 -Wall -Wextra -MMD -MP -c vehiculos/OperacionesVehiculos.cpp -o vehiculos/OperacionesVehiculos.o
+g++ -std=c++17 -Wall -Wextra -MMD -MP -c vehiculos/Vehiculo.cpp -o vehiculos/Vehiculo.o
+g++ -std=c++17 -Wall -Wextra -MMD -MP -c mecanicos/Mecanico.cpp -o mecanicos/Mecanico.o
+g++ -std=c++17 -Wall -Wextra -MMD -MP -c mecanicos/OperacionesMecanicos.cpp -o mecanicos/OperacionesMecanicos.o
+g++ -std=c++17 -Wall -Wextra -MMD -MP -c repuestos/OperacionesRepuestos.cpp -o repuestos/OperacionesRepuestos.o
+g++ -std=c++17 -Wall -Wextra -MMD -MP -c repuestos/Repuesto.cpp -o repuestos/Repuesto.o
+g++ -std=c++17 -Wall -Wextra -MMD -MP -c ordenes/DetalleOrden.cpp -o ordenes/DetalleOrden.o
+g++ -std=c++17 -Wall -Wextra -MMD -MP -c ordenes/OperacionesOrdenes.cpp -o ordenes/OperacionesOrdenes.o
+g++ -std=c++17 -Wall -Wextra -MMD -MP -c ordenes/OrdenServicio.cpp -o ordenes/OrdenServicio.o
+g++ -std=c++17 -Wall -Wextra -MMD -MP -c persistencia/GestorArchivos.cpp -o persistencia/GestorArchivos.o
+g++ -std=c++17 -Wall -Wextra -MMD -MP -c interfaz/Interfaz.cpp -o interfaz/Interfaz.o
+g++ -std=c++17 -Wall -Wextra -MMD -MP -c utilidades/Formatos.cpp -o utilidades/Formatos.o
+g++ -std=c++17 -Wall -Wextra -MMD -MP -c utilidades/Validaciones.cpp -o utilidades/Validaciones.o
+g++ main.o taller/OperacionesTaller.o taller/Taller.o vehiculos/OperacionesVehiculos.o vehiculos/Vehiculo.o mecanicos/Mecanico.o mecanicos/OperacionesMecanicos.o repuestos/OperacionesRepuestos.o repuestos/Repuesto.o ordenes/DetalleOrden.o ordenes/OperacionesOrdenes.o ordenes/OrdenServicio.o persistencia/GestorArchivos.o interfaz/Interfaz.o utilidades/Formatos.o utilidades/Validaciones.o -o taller.exe
+Exit code: 0

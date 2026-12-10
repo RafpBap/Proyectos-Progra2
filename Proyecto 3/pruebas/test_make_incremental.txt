@@ -1,0 +1,5 @@
+Command: make after changing repuestos/Repuesto.cpp
+Exit code: 
+0
+g++ -std=c++17 -Wall -Wextra -MMD -MP -c repuestos/Repuesto.cpp -o repuestos/Repuesto.o
+g++ main.o taller/OperacionesTaller.o taller/Taller.o vehiculos/OperacionesVehiculos.o vehiculos/Vehiculo.o mecanicos/Mecanico.o mecanicos/OperacionesMecanicos.o repuestos/OperacionesRepuestos.o repuestos/Repuesto.o ordenes/DetalleOrden.o ordenes/OperacionesOrdenes.o ordenes/OrdenServicio.o persistencia/GestorArchivos.o interfaz/Interfaz.o utilidades/Formatos.o utilidades/Validaciones.o -o taller.exe

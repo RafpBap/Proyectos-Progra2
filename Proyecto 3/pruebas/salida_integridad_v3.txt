@@ -1,0 +1,32 @@
+
+===== SISTEMA DE GESTION DE TALLER =====
+Taller: Autoservicio El Lago
+
+1. Gestion de Vehiculos
+2. Gestion de Mecanicos
+3. Inventario de Repuestos
+4. Ordenes de Servicio
+5. Reportes
+6. Mantenimiento
+0. Salir
+Opcion: 
+1. Integridad
+2. Backup
+Opcion: 
+REPORTE DE INTEGRIDAD DEL SISTEMA
+Vehiculos verificados : 8
+Mecanicos verificados : 4
+Repuestos verificados : 15
+Ordenes verificadas    : 10
+
+Problemas encontrados : 0
+Estado: SISTEMA INTEGRO
+
+1. Gestion de Vehiculos
+2. Gestion de Mecanicos
+3. Inventario de Repuestos
+4. Ordenes de Servicio
+5. Reportes
+6. Mantenimiento
+0. Salir
+Opcion: Hasta luego.

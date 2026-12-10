@@ -1,0 +1,150 @@
+
+===== SISTEMA DE GESTION DE TALLER =====
+Taller: Autoservicio El Lago
+
+1. Gestion de Vehiculos
+2. Gestion de Mecanicos
+3. Inventario de Repuestos
+4. Ordenes de Servicio
+5. Reportes
+6. Mantenimiento
+0. Salir
+Opcion: 
+1. Registrar
+2. Buscar por placa
+3. Buscar por ID
+4. Listar activos
+5. Eliminar
+Opcion: Placa: Marca: Modelo: Anio: Kilometraje: Propietario: Cedula propietario: Telefono: Operacion completada.
+
+1. Gestion de Vehiculos
+2. Gestion de Mecanicos
+3. Inventario de Repuestos
+4. Ordenes de Servicio
+5. Reportes
+6. Mantenimiento
+0. Salir
+Opcion: 
+1. Registrar
+2. Buscar por placa
+3. Buscar por ID
+4. Listar activos
+5. Eliminar
+Opcion: Placa: Marca: Modelo: Anio: Kilometraje: Propietario: Cedula propietario: Telefono: Operacion completada.
+
+1. Gestion de Vehiculos
+2. Gestion de Mecanicos
+3. Inventario de Repuestos
+4. Ordenes de Servicio
+5. Reportes
+6. Mantenimiento
+0. Salir
+Opcion: 
+1. Registrar
+2. Buscar por placa
+3. Buscar por ID
+4. Listar activos
+5. Eliminar
+Opcion: Placa: Marca: Modelo: Anio: Kilometraje: Propietario: Cedula propietario: Telefono: Operacion completada.
+
+1. Gestion de Vehiculos
+2. Gestion de Mecanicos
+3. Inventario de Repuestos
+4. Ordenes de Servicio
+5. Reportes
+6. Mantenimiento
+0. Salir
+Opcion: 
+1. Registrar
+2. Buscar por placa
+3. Buscar por ID
+4. Listar activos
+5. Eliminar
+Opcion: Placa: Marca: Modelo: Anio: Kilometraje: Propietario: Cedula propietario: Telefono: Operacion completada.
+
+1. Gestion de Vehiculos
+2. Gestion de Mecanicos
+3. Inventario de Repuestos
+4. Ordenes de Servicio
+5. Reportes
+6. Mantenimiento
+0. Salir
+Opcion: 
+1. Registrar
+2. Buscar por placa
+3. Buscar por ID
+4. Listar activos
+5. Eliminar
+Opcion: Placa: Marca: Modelo: Anio: Kilometraje: Propietario: Cedula propietario: Telefono: Operacion completada.
+
+1. Gestion de Vehiculos
+2. Gestion de Mecanicos
+3. Inventario de Repuestos
+4. Ordenes de Servicio
+5. Reportes
+6. Mantenimiento
+0. Salir
+Opcion: 
+1. Registrar
+2. Buscar por placa
+3. Buscar por ID
+4. Listar activos
+5. Eliminar
+Opcion: Placa: Marca: Modelo: Anio: Kilometraje: Propietario: Cedula propietario: Telefono: Operacion completada.
+
+1. Gestion de Vehiculos
+2. Gestion de Mecanicos
+3. Inventario de Repuestos
+4. Ordenes de Servicio
+5. Reportes
+6. Mantenimiento
+0. Salir
+Opcion: 
+1. Registrar
+2. Buscar por placa
+3. Buscar por ID
+4. Listar activos
+5. Eliminar
+Opcion: ID: Operacion completada.
+
+1. Gestion de Vehiculos
+2. Gestion de Mecanicos
+3. Inventario de Repuestos
+4. Ordenes de Servicio
+5. Reportes
+6. Mantenimiento
+0. Salir
+Opcion: 
+1. Registrar
+2. Buscar por placa
+3. Buscar por ID
+4. Listar activos
+5. Eliminar
+Opcion: ID: Posicion de lectura: 1168 bytes
+Operacion completada.
+5 - TEST05 - Cliente Cinco
+
+1. Gestion de Vehiculos
+2. Gestion de Mecanicos
+3. Inventario de Repuestos
+4. Ordenes de Servicio
+5. Reportes
+6. Mantenimiento
+0. Salir
+Opcion: 
+1. Registrar
+2. Buscar por placa
+3. Buscar por ID
+4. Listar activos
+5. Eliminar
+Opcion: ID: Posicion de lectura: 592 bytes
+El registro ya fue dado de baja.
+
+1. Gestion de Vehiculos
+2. Gestion de Mecanicos
+3. Inventario de Repuestos
+4. Ordenes de Servicio
+5. Reportes
+6. Mantenimiento
+0. Salir
+Opcion: Hasta luego.

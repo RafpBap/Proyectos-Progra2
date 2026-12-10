@@ -1,0 +1,28 @@
+
+===== SISTEMA DE GESTION DE TALLER =====
+Taller: Autoservicio El Lago
+
+1. Gestion de Vehiculos
+2. Gestion de Mecanicos
+3. Inventario de Repuestos
+4. Ordenes de Servicio
+5. Reportes
+6. Mantenimiento
+0. Salir
+Opcion: 
+1. Abrir
+2. Agregar repuesto
+3. Quitar repuesto
+4. Cerrar
+5. Anular
+6. Ver/total
+Opcion: ID orden: Operacion completada.
+
+1. Gestion de Vehiculos
+2. Gestion de Mecanicos
+3. Inventario de Repuestos
+4. Ordenes de Servicio
+5. Reportes
+6. Mantenimiento
+0. Salir
+Opcion: Hasta luego.

@@ -1,0 +1,11 @@
+Command: g++ -std=c++17 -Wall -Wextra -c vehiculos/Vehiculo.cpp
+Exit code: 
+1
+In file included from C:\Users\TECNO\Proyectos\Programacion\repositorios de github\Proyectos Progra2\TallerMecanico_v3\vehiculos\Vehiculo.cpp:1:
+C:\Users\TECNO\Proyectos\Programacion\repositorios de github\Proyectos Progra2\TallerMecanico_v3\vehiculos\Vehiculo.hpp:57:32: error: static assertion failed: Vehiculo debe conservar el formato binario del Proyecto 2
+   57 | static_assert(sizeof(Vehiculo) == 288, "Vehiculo debe conservar el formato binario del Proyecto 2");
+      |               ~~~~~~~~~~~~~~~~~^~~~~~
+  • the comparison reduces to '(320 == 288)'
+C:\Users\TECNO\Proyectos\Programacion\repositorios de github\Proyectos Progra2\TallerMecanico_v3\vehiculos\Vehiculo.hpp:58:53: error: static assertion failed: Vehiculo debe ser trivialmente copiable
+   58 | static_assert(std::is_trivially_copyable<Vehiculo>::value, "Vehiculo debe ser trivialmente copiable");
+      |               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~

@@ -1,0 +1,15 @@
+Command: g++ -std=c++17 -Wall -Wextra -c main.cpp
+Exit code: 
+1
+C:\Users\TECNO\Proyectos\Programacion\repositorios de github\Proyectos Progra2\TallerMecanico_v3\main.cpp: In function 'int main()':
+C:\Users\TECNO\Proyectos\Programacion\repositorios de github\Proyectos Progra2\TallerMecanico_v3\main.cpp:8:18: error: use of deleted function 'Validaciones::Validaciones()'
+    8 |     Validaciones v;
+      |                  ^
+In file included from C:\Users\TECNO\Proyectos\Programacion\repositorios de github\Proyectos Progra2\TallerMecanico_v3\main.cpp:4:
+C:\Users\TECNO\Proyectos\Programacion\repositorios de github\Proyectos Progra2\TallerMecanico_v3\utilidades/Validaciones.hpp:6:5: note: declared here
+    6 |     Validaciones() = delete;
+      |     ^~~~~~~~~~~~
+C:\Users\TECNO\Proyectos\Programacion\repositorios de github\Proyectos Progra2\TallerMecanico_v3\main.cpp:8:18: note: use '-fdiagnostics-all-candidates' to display considered candidates
+    8 |     Validaciones v;
+      |                  ^
+C:\Users\TECNO\Proyectos\Programacion\repositorios de github\Proyectos Progra2\TallerMecanico_v3\main.cpp:8:18: warning: unused variable 'v' [-Wunused-variable]

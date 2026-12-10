@@ -1,0 +1,21 @@
+6
+2
+6
+1
+1
+1
+TRO147
+Toyota
+Roto
+2025
+17000
+Vehiculo restaurado
+V-147
+0414-1470000
+4
+1
+1
+1
+17000
+Orden que debe quedar rota
+0

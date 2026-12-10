@@ -1,0 +1,8 @@
+=> Opcion: ID orden: ID repuesto: Cantidad: ID inexistente.
+=> Opcion: ID orden: ID repuesto: Cantidad: ID inexistente.
+=> 3 - CC333CC - Cliente 3 - 15000 km
+<= Opcion: Cantidad: ID repuesto: ID orden: Operacion completada.
+<= Opcion: Cantidad: ID repuesto: ID orden: Operacion completada.
+<= 9 - TST901 - Caso Uno - 12000 km
+<= 10 - TST902 - Caso Dos - 13000 km
+<= 11 - TST903 - Caso Tres - 14000 km

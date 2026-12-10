@@ -1,0 +1,6 @@
+=> FILTRO10 Repuesto 10 - 3 unidades
+=> ACEITE09 Repuesto 9 - 2 unidades
+=> LLAN12 Repuesto 12 - 2 unidades
+=> BOMB11 Repuesto 11 - 1 unidades
+=> Luis Fuenmayor | ordenes 1 | mano obra 65.00 | repuestos 327.75
+<= Luis Fuenmayor | ordenes 0 | mano obra 0.00 | repuestos 0.00

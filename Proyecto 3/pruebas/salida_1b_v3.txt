@@ -1,0 +1,36 @@
+
+===== SISTEMA DE GESTION DE TALLER =====
+Taller: Autoservicio El Lago
+
+1. Gestion de Vehiculos
+2. Gestion de Mecanicos
+3. Inventario de Repuestos
+4. Ordenes de Servicio
+5. Reportes
+6. Mantenimiento
+0. Salir
+Opcion: 
+1. Registrar
+2. Buscar por placa
+3. Buscar por ID
+4. Listar activos
+5. Eliminar
+Opcion: 1 - AA111AA - Cliente 1 - 10000 km
+2 - BB222BB - Cliente 2 - 12500 km
+3 - CC333CC - Cliente 3 - 15000 km
+4 - DD444DD - Cliente 4 - 17500 km
+5 - EE555EE - Cliente 5 - 20000 km
+6 - FF666FF - Cliente 6 - 22500 km
+7 - GG777GG - Cliente 7 - 25000 km
+8 - HH888HH - Cliente 8 - 27500 km
+9 - TST901 - Caso Uno - 12000 km
+10 - TST902 - Caso Dos - 13000 km
+
+1. Gestion de Vehiculos
+2. Gestion de Mecanicos
+3. Inventario de Repuestos
+4. Ordenes de Servicio
+5. Reportes
+6. Mantenimiento
+0. Salir
+Opcion: Hasta luego.

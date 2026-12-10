@@ -1,0 +1,65 @@
+
+===== SISTEMA DE GESTION DE TALLER =====
+Taller: Autoservicio El Lago
+
+1. Gestion de Vehiculos
+2. Gestion de Mecanicos
+3. Inventario de Repuestos
+4. Ordenes de Servicio
+5. Reportes
+6. Mantenimiento
+0. Salir
+Opcion: 
+1. Historial vehiculo
+2. Repuestos mas utilizados
+3. Facturacion mecanicos
+Opcion: Placa: 
+Vehiculo AA111AA - Cliente 1
+Orden 1 | 2026-12-06 | Jose Perez | ABIERTA | 119.75
+Orden 8 | 2026-12-06 | Ana Villalobos | CERRADA | 75.00
+Total facturado cerrado: 75.00
+
+1. Gestion de Vehiculos
+2. Gestion de Mecanicos
+3. Inventario de Repuestos
+4. Ordenes de Servicio
+5. Reportes
+6. Mantenimiento
+0. Salir
+Opcion: 
+1. Historial vehiculo
+2. Repuestos mas utilizados
+3. Facturacion mecanicos
+Opcion: 
+Repuestos mas utilizados en ordenes cerradas:
+FILTRO10 Repuesto 10 - 3 unidades
+ACEITE09 Repuesto 9 - 2 unidades
+LLAN12 Repuesto 12 - 2 unidades
+BOMB11 Repuesto 11 - 1 unidades
+
+1. Gestion de Vehiculos
+2. Gestion de Mecanicos
+3. Inventario de Repuestos
+4. Ordenes de Servicio
+5. Reportes
+6. Mantenimiento
+0. Salir
+Opcion: 
+1. Historial vehiculo
+2. Repuestos mas utilizados
+3. Facturacion mecanicos
+Opcion: 
+Reporte por mecanico
+Jose Perez | ordenes 1 | mano obra 70.00 | repuestos 0.00
+Ana Villalobos | ordenes 1 | mano obra 75.00 | repuestos 0.00
+Luis Fuenmayor | ordenes 1 | mano obra 65.00 | repuestos 327.75
+Maria Gomez (BAJA) | ordenes 0 | mano obra 0.00 | repuestos 0.00
+
+1. Gestion de Vehiculos
+2. Gestion de Mecanicos
+3. Inventario de Repuestos
+4. Ordenes de Servicio
+5. Reportes
+6. Mantenimiento
+0. Salir
+Opcion: Hasta luego.

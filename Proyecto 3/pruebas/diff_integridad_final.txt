@@ -1,0 +1,3 @@
+=> REPORTE DE INTEGRIDAD DEL SISTEMA
+=> 
+<= ROTO: Resumen de integridad

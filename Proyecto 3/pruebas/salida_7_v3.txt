@@ -1,0 +1,76 @@
+
+===== SISTEMA DE GESTION DE TALLER =====
+Taller: Autoservicio El Lago
+
+1. Gestion de Vehiculos
+2. Gestion de Mecanicos
+3. Inventario de Repuestos
+4. Ordenes de Servicio
+5. Reportes
+6. Mantenimiento
+0. Salir
+Opcion: 
+1. Integridad
+2. Backup
+Opcion: Backup creado en backup_2026-12-10_02-01
+
+1. Gestion de Vehiculos
+2. Gestion de Mecanicos
+3. Inventario de Repuestos
+4. Ordenes de Servicio
+5. Reportes
+6. Mantenimiento
+0. Salir
+Opcion: 
+1. Integridad
+2. Backup
+Opcion: 
+REPORTE DE INTEGRIDAD DEL SISTEMA
+Vehiculos verificados : 8
+Mecanicos verificados : 4
+Repuestos verificados : 15
+Ordenes verificadas    : 10
+
+Problemas encontrados : 0
+Estado: SISTEMA INTEGRO
+
+1. Gestion de Vehiculos
+2. Gestion de Mecanicos
+3. Inventario de Repuestos
+4. Ordenes de Servicio
+5. Reportes
+6. Mantenimiento
+0. Salir
+Opcion: 
+1. Registrar
+2. Buscar por placa
+3. Buscar por ID
+4. Listar activos
+5. Eliminar
+Opcion: Placa: Marca: Modelo: Anio: Kilometraje: Propietario: Cedula propietario: Telefono: Operacion completada.
+
+1. Gestion de Vehiculos
+2. Gestion de Mecanicos
+3. Inventario de Repuestos
+4. Ordenes de Servicio
+5. Reportes
+6. Mantenimiento
+0. Salir
+Opcion: 
+1. Abrir
+2. Agregar repuesto
+3. Quitar repuesto
+4. Cerrar
+5. Anular
+6. Ver/total
+Opcion: ID vehiculo: ID mecanico: Falla: Kilometraje: Entrada invalida.
+Kilometraje: Datos invalidos.
+
+1. Gestion de Vehiculos
+2. Gestion de Mecanicos
+3. Inventario de Repuestos
+4. Ordenes de Servicio
+5. Reportes
+6. Mantenimiento
+0. Salir
+Opcion: Hasta luego.

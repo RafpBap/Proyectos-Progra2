@@ -1,0 +1,5 @@
+Experiment: contarActivos template definition moved from the header to GestorArchivos.cpp
+Exit code: 
+1
+C:/msys64/mingw64/bin/../lib/gcc/x86_64-w64-mingw32/16.1.0/../../../../x86_64-w64-mingw32/bin/ld.exe: C:\Users\TECNO\AppData\Local\Temp\cc6ycA1M.o:probe_template.cpp:(.text+0x18): undefined reference to `int GestorArchivos::contarActivos<Vehiculo>(char const*)'
+collect2.exe: error: ld returned 1 exit status

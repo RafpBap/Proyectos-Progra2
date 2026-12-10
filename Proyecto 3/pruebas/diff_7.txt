@@ -1,0 +1,10 @@
+=> Opcion: Backup creado en backup_2026-12-10_02-01
+=> REPORTE DE INTEGRIDAD DEL SISTEMA
+=> Vehiculos verificados : 8
+=> Opcion: ID vehiculo: ID mecanico: Falla: Kilometraje: Entrada invalida.
+=> Kilometraje: Datos invalidos.
+=> 
+<= Opcion: Backup creado en backup_2026-12-06_17-45
+<= ROTO: Resumen de integridad
+<= Vehiculos verificados : 11
+<= Opcion: Kilometraje: Falla: ID mecanico: ID vehiculo: ID inexistente.
