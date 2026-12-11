@@ -1,5 +1,12 @@
 # Proyecto 3 - Taller mecanico modular
 
+## Integrantes
+
+| Nombre | Cédula |
+|--------|--------|
+| Andrés Carmenates | 32.175.642 |
+| Rafael Baptista | 33.105.275 |
+
 ## Compilar y ejecutar
 
 Requiere MinGW/MSYS2 con `g++` y GNU Make. Desde la raiz del repositorio:
